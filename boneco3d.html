@@ -37,7 +37,19 @@
     scene.background = new THREE.Color(0xdfe7f1);
 
     const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
-    camera.position.set(3.2, 2.4, 6);
+    // Câmera afastada: distância calculada para o corpo todo caber na tela
+    const ALTURA_VISIVEL = 6;   // altura (em unidades da cena) que deve caber na tela, com folga
+    const LARGURA_VISIVEL = 5;  // largura mínima visível (braços, sombra)
+    function enquadrar() {
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const distAltura = (ALTURA_VISIVEL / 2) / Math.tan(vFov / 2);
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+      const distLargura = (LARGURA_VISIVEL / 2) / Math.tan(hFov / 2);
+      const dist = Math.max(distAltura, distLargura);
+      const dir = new THREE.Vector3(0.45, 0.25, 1).normalize();
+      camera.position.copy(dir.multiplyScalar(dist)).add(new THREE.Vector3(0, 1.7, 0));
+    }
+    enquadrar();
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -47,12 +59,12 @@
     document.body.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 1.6, 0);
+    controls.target.set(0, 1.7, 0);
     controls.enableDamping = true;
     controls.autoRotate = true;
     controls.autoRotateSpeed = 1.5;
     controls.minDistance = 3;
-    controls.maxDistance = 14;
+    controls.maxDistance = 30;
     controls.update();
 
     // ---------- Luzes ----------
@@ -66,7 +78,7 @@
 
     // ---------- Chão ----------
     const chao = new THREE.Mesh(
-      new THREE.CircleGeometry(5, 64),
+      new THREE.CircleGeometry(12, 64),
       new THREE.MeshStandardMaterial({ color: 0xc9d5e3, roughness: 1 })
     );
     chao.rotation.x = -Math.PI / 2;
@@ -185,6 +197,7 @@
       camera.aspect = innerWidth / innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(innerWidth, innerHeight);
+      enquadrar();
     });
   </script>
 </body>
