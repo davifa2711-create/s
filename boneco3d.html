@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boneco Geométrico 3D</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7f1; font-family: system-ui, sans-serif; }
+    #info {
+      position: absolute; top: 12px; left: 0; right: 0; text-align: center;
+      color: #333; pointer-events: none;
+    }
+    #info h1 { margin: 0; font-size: 1.3rem; }
+    #info p { margin: 4px 0 0; font-size: 0.9rem; color: #555; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="info">
+    <h1>Boneco 3D com formas geométricas</h1>
+    <p>Arraste para girar · role para aproximar</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ---------- Cena, câmera, renderizador ----------
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xdfe7f1);
+
+    const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+    camera.position.set(3.2, 2.4, 6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.6, 0);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.5;
+    controls.minDistance = 3;
+    controls.maxDistance = 14;
+    controls.update();
+
+    // ---------- Luzes ----------
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.9));
+    const sol = new THREE.DirectionalLight(0xffffff, 1.6);
+    sol.position.set(4, 8, 5);
+    sol.castShadow = true;
+    sol.shadow.mapSize.set(2048, 2048);
+    Object.assign(sol.shadow.camera, { left: -4, right: 4, top: 6, bottom: -2 });
+    scene.add(sol);
+
+    // ---------- Chão ----------
+    const chao = new THREE.Mesh(
+      new THREE.CircleGeometry(5, 64),
+      new THREE.MeshStandardMaterial({ color: 0xc9d5e3, roughness: 1 })
+    );
+    chao.rotation.x = -Math.PI / 2;
+    chao.receiveShadow = true;
+    scene.add(chao);
+
+    // ---------- Materiais ----------
+    const mat = (color, roughness = 0.6) => new THREE.MeshStandardMaterial({ color, roughness });
+    const pele    = mat(0xf2c39b);
+    const azul    = mat(0x2f6fdc, 0.5);   // camisa
+    const preto   = mat(0x161616, 0.7);   // shorts
+    const cabelo  = mat(0x3b2414, 0.8);
+    const sapato  = mat(0x6b4226, 0.5);
+    const branco  = mat(0xffffff, 0.3);
+    const pupila  = mat(0x111111, 0.3);
+    const boca    = mat(0x8a3b2a, 0.6);
+    const botao   = mat(0xe8f0ff, 0.3);
+
+    // Ajudante: cria malha, posiciona e adiciona a um grupo
+    function peca(geo, material, x, y, z, pai) {
+      const m = new THREE.Mesh(geo, material);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      pai.add(m);
+      return m;
+    }
+
+    const boneco = new THREE.Group();
+    scene.add(boneco);
+
+    // ---------- Pernas (cilindros) ----------
+    for (const x of [-0.22, 0.22]) {
+      peca(new THREE.CylinderGeometry(0.11, 0.1, 0.75, 32), pele, x, 0.48, 0, boneco);
+      // Sapato (meia esfera achatada)
+      const s = peca(new THREE.SphereGeometry(0.17, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), sapato, x, 0.06, 0.06, boneco);
+      s.scale.set(1, 0.8, 1.5);
+    }
+
+    // ---------- Shorts preto (cilindros) ----------
+    peca(new THREE.CylinderGeometry(0.45, 0.45, 0.35, 40), preto, 0, 1.25, 0, boneco);  // quadril
+    for (const x of [-0.22, 0.22]) {
+      peca(new THREE.CylinderGeometry(0.2, 0.19, 0.4, 32), preto, x, 0.98, 0, boneco);  // pernas do shorts
+    }
+
+    // ---------- Camisa azul (cilindro do tronco) ----------
+    peca(new THREE.CylinderGeometry(0.48, 0.46, 1.0, 40), azul, 0, 1.9, 0, boneco);
+    // Ombros (esferas)
+    for (const x of [-0.5, 0.5]) peca(new THREE.SphereGeometry(0.2, 32, 16), azul, x, 2.3, 0, boneco);
+    // Botões (cilindros achatados)
+    for (const y of [2.15, 1.9, 1.65]) {
+      const b = peca(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 20), botao, 0, y, 0.475, boneco);
+      b.rotation.x = Math.PI / 2;
+    }
+    // Gola (cone)
+    const gola = peca(new THREE.ConeGeometry(0.22, 0.2, 3), botao, 0, 2.33, 0.36, boneco);
+    gola.rotation.set(Math.PI, 0, 0);
+
+    // ---------- Braços: grupo com pivô no ombro (para acenar) ----------
+    const bracos = [];
+    for (const lado of [-1, 1]) {
+      const ombro = new THREE.Group();
+      ombro.position.set(0.62 * lado, 2.3, 0);
+      boneco.add(ombro);
+      peca(new THREE.CylinderGeometry(0.16, 0.15, 0.35, 32), azul, 0, -0.12, 0, ombro);  // manga
+      peca(new THREE.CapsuleGeometry(0.09, 0.6, 8, 24), pele, 0, -0.55, 0, ombro);        // braço (tubo)
+      peca(new THREE.SphereGeometry(0.13, 32, 16), pele, 0, -0.95, 0, ombro);             // mão
+      ombro.rotation.z = 0.12 * lado;
+      bracos.push(ombro);
+    }
+
+    // ---------- Pescoço (cilindro) ----------
+    peca(new THREE.CylinderGeometry(0.12, 0.13, 0.25, 24), pele, 0, 2.5, 0, boneco);
+
+    // ---------- Cabeça (esfera) ----------
+    const cabeca = new THREE.Group();
+    cabeca.position.set(0, 2.95, 0);
+    boneco.add(cabeca);
+    peca(new THREE.SphereGeometry(0.45, 48, 32), pele, 0, 0, 0, cabeca);
+    // Cabelo (meia esfera um pouco maior)
+    const cab = peca(new THREE.SphereGeometry(0.47, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2.4), cabelo, 0, 0.02, -0.02, cabeca);
+    // Orelhas (esferas)
+    for (const x of [-0.45, 0.45]) {
+      const o = peca(new THREE.SphereGeometry(0.09, 20, 12), pele, x, -0.02, 0, cabeca);
+      o.scale.set(0.6, 1, 1);
+    }
+    // Olhos (esferas)
+    for (const x of [-0.16, 0.16]) {
+      peca(new THREE.SphereGeometry(0.075, 24, 16), branco, x, 0.05, 0.39, cabeca);
+      peca(new THREE.SphereGeometry(0.035, 16, 12), pupila, x, 0.05, 0.46, cabeca);
+    }
+    // Nariz (cone)
+    const nariz = peca(new THREE.ConeGeometry(0.06, 0.15, 24), pele, 0, -0.06, 0.48, cabeca);
+    nariz.rotation.x = Math.PI / 2;
+    // Boca (pedaço de toro = arco)
+    const sorriso = peca(new THREE.TorusGeometry(0.13, 0.02, 12, 32, Math.PI), boca, 0, -0.15, 0.41, cabeca);
+    sorriso.rotation.set(-0.25, 0, Math.PI);
+
+    // ---------- Animação ----------
+    const relogio = new THREE.Clock();
+    function animar() {
+      const t = relogio.getElapsedTime();
+      // Braço direito acenando, cabeça balançando de leve
+      bracos[1].rotation.z = 2.6 + Math.sin(t * 4) * 0.3;
+      bracos[0].rotation.x = Math.sin(t * 1.5) * 0.08;
+      cabeca.rotation.z = Math.sin(t * 2) * 0.06;
+      boneco.position.y = Math.abs(Math.sin(t * 2)) * 0.02;
+
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animar);
+    }
+    animar();
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>
