@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boneco Geométrico</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #eef2f7;
+      font-family: system-ui, sans-serif;
+      color: #333;
+    }
+    h1 { font-size: 1.4rem; margin: 16px 0 8px; }
+    svg { width: min(90vw, 420px); height: auto; }
+  </style>
+</head>
+<body>
+  <h1>Boneco com formas geométricas</h1>
+
+  <svg viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Pele: esfera e cilindros -->
+      <radialGradient id="peleEsfera" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#ffe0c2"/>
+        <stop offset="100%" stop-color="#d9a074"/>
+      </radialGradient>
+      <linearGradient id="peleTubo" x1="0" x2="1">
+        <stop offset="0%" stop-color="#d9a074"/>
+        <stop offset="45%" stop-color="#ffe0c2"/>
+        <stop offset="100%" stop-color="#c48b60"/>
+      </linearGradient>
+      <!-- Camisa azul -->
+      <linearGradient id="azul" x1="0" x2="1">
+        <stop offset="0%" stop-color="#1c4fa8"/>
+        <stop offset="45%" stop-color="#4f8ff0"/>
+        <stop offset="100%" stop-color="#163f88"/>
+      </linearGradient>
+      <!-- Shorts preto -->
+      <linearGradient id="preto" x1="0" x2="1">
+        <stop offset="0%" stop-color="#0b0b0b"/>
+        <stop offset="45%" stop-color="#3a3a3a"/>
+        <stop offset="100%" stop-color="#050505"/>
+      </linearGradient>
+      <linearGradient id="sapato" x1="0" x2="1">
+        <stop offset="0%" stop-color="#5a3a22"/>
+        <stop offset="50%" stop-color="#8a5a36"/>
+        <stop offset="100%" stop-color="#4a2e1a"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Sombra no chão (elipse) -->
+    <ellipse cx="150" cy="500" rx="90" ry="10" fill="#000" opacity="0.15"/>
+
+    <!-- ===== PERNAS (cilindros de pele) ===== -->
+    <rect x="112" y="350" width="26" height="120" fill="url(#peleTubo)"/>
+    <rect x="162" y="350" width="26" height="120" fill="url(#peleTubo)"/>
+
+    <!-- Sapatos (semicírculos + retângulo) -->
+    <path d="M100 492 A25 22 0 0 1 150 492 Z" fill="url(#sapato)"/>
+    <path d="M150 492 A25 22 0 0 1 200 492 Z" fill="url(#sapato)"/>
+
+    <!-- ===== SHORTS PRETOS (cilindro + 2 tubos) ===== -->
+    <!-- Pernas do shorts -->
+    <rect x="104" y="320" width="42" height="60" fill="url(#preto)"/>
+    <ellipse cx="125" cy="380" rx="21" ry="6" fill="#1a1a1a"/>
+    <rect x="154" y="320" width="42" height="60" fill="url(#preto)"/>
+    <ellipse cx="175" cy="380" rx="21" ry="6" fill="#1a1a1a"/>
+    <!-- Quadril (cilindro) -->
+    <rect x="100" y="290" width="100" height="45" fill="url(#preto)"/>
+    <ellipse cx="150" cy="335" rx="50" ry="8" fill="url(#preto)"/>
+
+    <!-- ===== BRAÇOS (tubos de pele) ===== -->
+    <rect x="62" y="170" width="20" height="110" rx="10" fill="url(#peleTubo)"/>
+    <rect x="218" y="170" width="20" height="110" rx="10" fill="url(#peleTubo)"/>
+    <!-- Mãos (círculos) -->
+    <circle cx="72" cy="288" r="14" fill="url(#peleEsfera)"/>
+    <circle cx="228" cy="288" r="14" fill="url(#peleEsfera)"/>
+
+    <!-- Mangas (cilindros azuis curtos) -->
+    <rect x="58" y="150" width="28" height="50" rx="6" fill="url(#azul)"/>
+    <ellipse cx="72" cy="200" rx="14" ry="4" fill="#163f88"/>
+    <rect x="214" y="150" width="28" height="50" rx="6" fill="url(#azul)"/>
+    <ellipse cx="228" cy="200" rx="14" ry="4" fill="#163f88"/>
+
+    <!-- ===== CAMISA AZUL (cilindro do tronco) ===== -->
+    <rect x="95" y="150" width="110" height="150" fill="url(#azul)"/>
+    <ellipse cx="150" cy="300" rx="55" ry="9" fill="url(#azul)"/>
+    <ellipse cx="150" cy="150" rx="55" ry="12" fill="#3a78dc"/>
+    <!-- Ombros (círculos) -->
+    <circle cx="95" cy="162" r="16" fill="#2d66c4"/>
+    <circle cx="205" cy="162" r="16" fill="#2d66c4"/>
+    <!-- Botões (círculos) -->
+    <circle cx="150" cy="190" r="4" fill="#dfe9ff"/>
+    <circle cx="150" cy="220" r="4" fill="#dfe9ff"/>
+    <circle cx="150" cy="250" r="4" fill="#dfe9ff"/>
+    <!-- Gola (triângulos) -->
+    <polygon points="132,146 150,170 150,146" fill="#e8f0ff"/>
+    <polygon points="168,146 150,170 150,146" fill="#d2e0fb"/>
+
+    <!-- ===== PESCOÇO (cilindro) ===== -->
+    <rect x="138" y="118" width="24" height="30" fill="url(#peleTubo)"/>
+    <ellipse cx="150" cy="148" rx="12" ry="4" fill="#c48b60"/>
+
+    <!-- ===== CABEÇA (esfera) ===== -->
+    <circle cx="150" cy="80" r="48" fill="url(#peleEsfera)"/>
+    <!-- Cabelo (semicírculo) -->
+    <path d="M102 76 A48 48 0 0 1 198 76 Q150 52 102 76 Z" fill="#3b2414"/>
+    <!-- Orelhas (círculos) -->
+    <circle cx="102" cy="84" r="9" fill="#e5b088"/>
+    <circle cx="198" cy="84" r="9" fill="#e5b088"/>
+    <!-- Olhos (círculos) -->
+    <circle cx="133" cy="82" r="7" fill="#fff"/>
+    <circle cx="167" cy="82" r="7" fill="#fff"/>
+    <circle cx="134" cy="83" r="3.5" fill="#222"/>
+    <circle cx="168" cy="83" r="3.5" fill="#222"/>
+    <!-- Nariz (triângulo) -->
+    <polygon points="150,88 145,102 155,102" fill="#d99a6c"/>
+    <!-- Boca (arco) -->
+    <path d="M136 110 Q150 122 164 110" stroke="#8a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+</body>
+</html>
