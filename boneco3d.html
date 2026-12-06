@@ -150,6 +150,35 @@
       bracos.push(ombro);
     }
 
+    // ---------- Arma (pistola de formas geométricas) na mão direita ----------
+    // Construída "em pé": cano para a frente (+z), cabo para baixo (-y).
+    const metal   = mat(0x2b2b2e, 0.35);
+    const cinza   = mat(0x55575c, 0.4);
+    const arma = new THREE.Group();
+    // Ferrolho (caixa) por cima da mão
+    peca(new THREE.BoxGeometry(0.1, 0.12, 0.42), metal, 0, 0.13, 0.1, arma);
+    // Cano (cilindro)
+    const cano = peca(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 20), cinza, 0, 0.13, 0.36, arma);
+    cano.rotation.x = Math.PI / 2;
+    // Cabo (caixa inclinada), passando pela mão
+    const cabo = peca(new THREE.BoxGeometry(0.085, 0.26, 0.12), metal, 0, -0.02, -0.04, arma);
+    cabo.rotation.x = -0.25;
+    // Guarda-mato (meio toro) e gatilho (caixinha)
+    const guarda = peca(new THREE.TorusGeometry(0.055, 0.012, 8, 24, Math.PI), cinza, 0, 0.07, 0.1, arma);
+    guarda.rotation.set(Math.PI, Math.PI / 2, 0);
+    peca(new THREE.BoxGeometry(0.015, 0.05, 0.015), cinza, 0, 0.04, 0.08, arma);
+    // Mira (caixinha)
+    peca(new THREE.BoxGeometry(0.02, 0.03, 0.03), cinza, 0, 0.205, 0.28, arma);
+
+    // Braço direito estendido para a frente; a arma é girada ao contrário
+    // para ficar "em pé" no mundo, presa na mão.
+    const bracoArma = bracos[1];
+    bracoArma.rotation.set(-Math.PI / 2, 0, 0);
+    arma.position.set(0, -0.95, 0);
+    arma.rotation.x = Math.PI / 2;
+    arma.scale.setScalar(1.4);
+    bracoArma.add(arma);
+
     // ---------- Pescoço (cilindro) ----------
     peca(new THREE.CylinderGeometry(0.12, 0.13, 0.25, 24), pele, 0, 2.5, 0, boneco);
 
@@ -182,7 +211,8 @@
     function animar() {
       const t = relogio.getElapsedTime();
       // Braço direito acenando, cabeça balançando de leve
-      bracos[1].rotation.z = 2.6 + Math.sin(t * 4) * 0.3;
+      // Braço da arma apontando para a frente, com leve balanço
+      bracos[1].rotation.x = -Math.PI / 2 + Math.sin(t * 1.2) * 0.03;
       bracos[0].rotation.x = Math.sin(t * 1.5) * 0.08;
       cabeca.rotation.z = Math.sin(t * 2) * 0.06;
       boneco.position.y = Math.abs(Math.sin(t * 2)) * 0.02;
