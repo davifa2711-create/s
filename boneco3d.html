@@ -273,8 +273,12 @@
       const falando = !audio.paused;
       const alvo = falando ? alvoBoca(audio.currentTime) : 0;
       abertura += (alvo - abertura) * 0.35;
+      if (!falando && abertura < 0.1) abertura = 0;
       bocaAberta.scale.y = 0.05 + abertura * 1.1;
-      sorriso.visible = abertura < 0.15;
+      // Só uma boca por vez: sorriso quando fechada, boca aberta quando falando
+      const bocaFechada = abertura < 0.15;
+      sorriso.visible = bocaFechada;
+      bocaAberta.visible = !bocaFechada;
       if (falando) {
         const n = ALINHAMENTO.e.filter(x => x <= audio.currentTime + 0.05).length;
         legenda.textContent = texto.slice(0, Math.max(n, 1));
