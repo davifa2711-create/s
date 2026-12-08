@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boneco 3D – Evangelista</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b2a17; font-family: system-ui, sans-serif; }
+  #ui { position: fixed; top: 16px; left: 16px; color: #fff; background: rgba(0,0,0,.45); padding: 12px 16px; border-radius: 10px; max-width: 280px; }
+  #ui h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 1px; }
+  #ui p { margin: 0 0 10px; font-size: 13px; opacity: .8; }
+  #ui label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+  #ui input[type=number] { width: 56px; }
+  #ui button { margin-top: 6px; padding: 6px 10px; border: 0; border-radius: 6px; background: #1f8f4a; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <h1>EVANGELISTA</h1>
+  <p>Arraste para girar · role para zoom</p>
+  <label>Número <input id="num" type="number" min="0" max="99" value="8"></label>
+  <label>Tom de pele <input id="skin" type="color" value="#b7835a"></label>
+  <label>Cabelo <input id="hair" type="color" value="#1c140f"></label>
+  <label>Girar sozinho <input id="spin" type="checkbox" checked></label>
+  <button id="kick">⚽ Chutar</button>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const PLAYER_NAME = 'EVANGELISTA';
+const GREEN = 0x0b6b34, DARK_GREEN = 0x064522, WHITE = 0xf4f4f4;
+
+// ---------- cena ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b2a17);
+scene.fog = new THREE.Fog(0x0b2a17, 12, 30);
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(3.2, 2.6, 5.2);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.4, 0);
+controls.enableDamping = true;
+controls.minDistance = 2.5;
+controls.maxDistance = 12;
+controls.maxPolarAngle = Math.PI * 0.52;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x1a3a22, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(4, 8, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = sun.shadow.camera.bottom = -4;
+sun.shadow.camera.right = sun.shadow.camera.top = 4;
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0x88ffbb, 0.6);
+rim.position.set(-5, 4, -5);
+scene.add(rim);
+
+// ---------- gramado / base ----------
+const grassTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#2f8a3c' : '#2a7d36'; g.fillRect(0, i * 64, 512, 64); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); return t;
+})();
+const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.25, 0.25, 48),
+  new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.6, roughness: 0.3 }));
+pedestal.position.y = 0.125; pedestal.castShadow = pedestal.receiveShadow = true; scene.add(pedestal);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.03, 12, 64), new THREE.MeshStandardMaterial({ color: GREEN, emissive: GREEN, emissiveIntensity: 0.6 }));
+ring.rotation.x = Math.PI / 2; ring.position.y = 0.25; scene.add(ring);
+
+// ---------- materiais ----------
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
+const skinMat = mat(0xb7835a, { roughness: 0.55 });
+const hairMat = mat(0x1c140f, { roughness: 0.9 });
+const shortsMat = mat(WHITE);
+const sockMat = mat(GREEN);
+const bootMat = mat(0x111111, { roughness: 0.3, metalness: 0.2 });
+const eyeMat = mat(0x111111, { roughness: 0.2 });
+const eyeWhiteMat = mat(0xffffff, { roughness: 0.3 });
+
+// camisa com nome e número em textura
+const shirtCanvas = document.createElement('canvas'); shirtCanvas.width = 1024; shirtCanvas.height = 512;
+const shirtTex = new THREE.CanvasTexture(shirtCanvas); shirtTex.colorSpace = THREE.SRGBColorSpace;
+function drawShirt(num) {
+  const g = shirtCanvas.getContext('2d'), W = 1024, H = 512;
+  g.fillStyle = '#0b6b34'; g.fillRect(0, 0, W, H);
+  // listras sutis
+  g.fillStyle = 'rgba(0,0,0,0.08)';
+  for (let x = 0; x < W; x += 48) g.fillRect(x, 0, 24, H);
+  // gola/barra
+  g.fillStyle = '#f4f4f4'; g.fillRect(0, H - 18, W, 18);
+  // FRENTE (u 0.25 central) – número pequeno
+  g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = 'bold 90px Arial Black, Arial, sans-serif';
+  g.fillText(String(num), W * 0.08, H * 0.38); // frente = u≈0 (+z)
+  // COSTAS = u 0.5 (-z)
+  g.font = 'bold 64px Arial Black, Arial, sans-serif';
+  g.fillText(PLAYER_NAME, W * 0.5, H * 0.22);
+  g.font = 'bold 230px Arial Black, Arial, sans-serif';
+  g.lineWidth = 10; g.strokeStyle = '#064522';
+  g.strokeText(String(num), W * 0.5, H * 0.6);
+  g.fillText(String(num), W * 0.5, H * 0.6);
+  shirtTex.needsUpdate = true;
+}
+drawShirt(8);
+const shirtMat = mat(0xffffff, { map: shirtTex });
+const sleeveMat = mat(GREEN);
+
+// ---------- boneco ----------
+const add = (parent, geo, material, x = 0, y = 0, z = 0) => {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+};
+const player = new THREE.Group(); player.position.y = 0.25; scene.add(player);
+
+// pernas (pivô no quadril)
+function makeLeg(side) {
+  const hip = new THREE.Group(); hip.position.set(0.17 * side, 1.05, 0); player.add(hip);
+  add(hip, new THREE.CylinderGeometry(0.14, 0.13, 0.32, 20), shortsMat, 0, -0.12, 0);     // short
+  add(hip, new THREE.CylinderGeometry(0.1, 0.09, 0.28, 16), skinMat, 0, -0.38, 0);        // coxa/joelho
+  add(hip, new THREE.CylinderGeometry(0.095, 0.075, 0.42, 16), sockMat, 0, -0.72, 0);     // meião
+  add(hip, new THREE.TorusGeometry(0.088, 0.018, 8, 20), mat(WHITE), 0, -0.53, 0).rotation.x = Math.PI / 2;
+  const boot = add(hip, new THREE.BoxGeometry(0.17, 0.11, 0.32), bootMat, 0, -0.97, 0.06);
+  boot.geometry.translate(0, 0, 0);
+  add(hip, new THREE.BoxGeometry(0.172, 0.03, 0.06), mat(0x2ee66b, { emissive: 0x0a5, emissiveIntensity: .3 }), 0, -0.95, 0.2);
+  return hip;
+}
+const legL = makeLeg(-1), legR = makeLeg(1);
+
+// tronco
+const torso = add(player, new THREE.CylinderGeometry(0.34, 0.3, 0.72, 32, 1, true), shirtMat, 0, 1.38, 0);
+torso.material.side = THREE.DoubleSide;
+add(player, new THREE.SphereGeometry(0.34, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), sleeveMat, 0, 1.74, 0).scale.y = 0.45;
+add(player, new THREE.CylinderGeometry(0.3, 0.3, 0.05, 32), mat(WHITE), 0, 1.03, 0); // barra
+// gola V branca
+const collar = add(player, new THREE.TorusGeometry(0.12, 0.025, 8, 24, Math.PI), mat(WHITE), 0, 1.82, 0.04);
+collar.rotation.x = Math.PI / 2 + 0.25; collar.rotation.z = Math.PI;
+
+// braços (pivô no ombro)
+function makeArm(side) {
+  const sh = new THREE.Group(); sh.position.set(0.42 * side, 1.66, 0); player.add(sh);
+  add(sh, new THREE.SphereGeometry(0.12, 20, 16), sleeveMat);
+  add(sh, new THREE.CylinderGeometry(0.115, 0.1, 0.24, 16), sleeveMat, 0, -0.12, 0);
+  add(sh, new THREE.TorusGeometry(0.1, 0.015, 8, 20), mat(WHITE), 0, -0.24, 0).rotation.x = Math.PI / 2;
+  add(sh, new THREE.CylinderGeometry(0.075, 0.065, 0.46, 16), skinMat, 0, -0.47, 0);
+  add(sh, new THREE.SphereGeometry(0.08, 16, 12), skinMat, 0, -0.73, 0);
+  sh.rotation.z = 0.12 * side;
+  return sh;
+}
+const armL = makeArm(-1), armR = makeArm(1);
+
+// pescoço e cabeça
+add(player, new THREE.CylinderGeometry(0.09, 0.1, 0.16, 16), skinMat, 0, 1.86, 0);
+const head = new THREE.Group(); head.position.set(0, 2.12, 0); player.add(head);
+add(head, new THREE.SphereGeometry(0.27, 32, 24), skinMat).scale.set(0.92, 1.05, 0.95);
+// cabelo curto (calota)
+const hair = add(head, new THREE.SphereGeometry(0.285, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), hairMat, 0, 0.03, -0.01);
+hair.scale.set(0.93, 1.05, 0.97);
+// barba curta
+const beard = add(head, new THREE.SphereGeometry(0.262, 32, 16, -Math.PI * 0.35, Math.PI * 0.7, Math.PI * 0.6, Math.PI * 0.3), hairMat, 0, 0, 0.005);
+beard.scale.set(0.93, 1.05, 0.96);
+// orelhas
+[-1, 1].forEach(s => add(head, new THREE.SphereGeometry(0.06, 12, 10), skinMat, 0.25 * s, -0.01, 0).scale.set(0.5, 1, 0.8));
+// olhos, sobrancelhas, nariz, boca
+[-1, 1].forEach(s => {
+  add(head, new THREE.SphereGeometry(0.04, 16, 12), eyeWhiteMat, 0.09 * s, 0.03, 0.225).scale.z = 0.5;
+  add(head, new THREE.SphereGeometry(0.022, 12, 10), eyeMat, 0.09 * s, 0.03, 0.245);
+  const brow = add(head, new THREE.BoxGeometry(0.09, 0.018, 0.02), hairMat, 0.09 * s, 0.1, 0.24);
+  brow.rotation.z = -0.12 * s;
+});
+add(head, new THREE.ConeGeometry(0.035, 0.08, 12), skinMat, 0, -0.03, 0.27).rotation.x = Math.PI / 2;
+const mouth = add(head, new THREE.TorusGeometry(0.045, 0.01, 8, 16, Math.PI), mat(0x5a2a1e), 0, -0.1, 0.235);
+mouth.rotation.z = Math.PI;
+
+// bola
+const ballTex = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 128);
+  g.fillStyle = '#111';
+  for (let i = 0; i < 12; i++) { g.beginPath(); const x = (i % 6) * 44 + (i > 5 ? 22 : 0), y = i > 5 ? 90 : 36;
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; g.lineTo(x + Math.cos(a) * 13, y + Math.sin(a) * 13); } g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const ball = add(scene, new THREE.SphereGeometry(0.13, 32, 24), mat(0xffffff, { map: ballTex, roughness: 0.4 }), 0.35, 0.38, 0.45);
+const ballHome = ball.position.clone();
+
+// ---------- interação ----------
+const $ = id => document.getElementById(id);
+$('num').addEventListener('input', e => drawShirt(Math.max(0, Math.min(99, +e.target.value || 0))));
+$('skin').addEventListener('input', e => skinMat.color.set(e.target.value));
+$('hair').addEventListener('input', e => hairMat.color.set(e.target.value));
+
+let kickT = -1, ballVel = null;
+$('kick').addEventListener('click', () => { if (kickT < 0) kickT = 0; });
+
+// ---------- animação ----------
+const clock = new THREE.Clock();
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if ($('spin').checked && kickT < 0) player.rotation.y += dt * 0.4;
+
+  // respiração / pose idle
+  torso.scale.set(1 + Math.sin(t * 2) * 0.01, 1, 1 + Math.sin(t * 2) * 0.01);
+  head.rotation.y = Math.sin(t * 0.7) * 0.15;
+  armL.rotation.x = Math.sin(t * 1.5) * 0.05;
+  armR.rotation.x = -Math.sin(t * 1.5) * 0.05;
+
+  if (kickT >= 0) {
+    kickT += dt;
+    const p = kickT;
+    // vira para a bola e chuta com a perna direita
+    if (p < 0.35) legR.rotation.x = THREE.MathUtils.lerp(0, 0.9, p / 0.35);          // recua
+    else if (p < 0.5) legR.rotation.x = THREE.MathUtils.lerp(0.9, -1.1, (p - 0.35) / 0.15); // chuta
+    else if (p < 1.0) legR.rotation.x = THREE.MathUtils.lerp(-1.1, 0, (p - 0.5) / 0.5);
+    armL.rotation.x = -legR.rotation.x * 0.6; armR.rotation.x = legR.rotation.x * 0.4;
+    if (p >= 0.45 && !ballVel) {
+      const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(player.quaternion);
+      ballVel = dir.multiplyScalar(7).add(new THREE.Vector3(0, 4, 0));
+      ball.position.copy(player.position).add(new THREE.Vector3(0.17, 0.13, 0.3).applyQuaternion(player.quaternion));
+    }
+    if (p > 2.2) { kickT = -1; ballVel = null; ball.position.copy(ballHome); legR.rotation.x = 0; }
+  }
+  if (ballVel) {
+    ballVel.y -= 9.8 * dt; ball.position.addScaledVector(ballVel, dt);
+    if (ball.position.y < 0.13) { ball.position.y = 0.13; ballVel.y *= -0.5; ballVel.x *= 0.8; ballVel.z *= 0.8; }
+    ball.rotation.x += dt * 10;
+  } else if (kickT < 0) {
+    // bola orbita junto do boneco, sempre à frente do pé direito
+    const p = new THREE.Vector3(0.17, 0.13, 0.42).applyQuaternion(player.quaternion);
+    ball.position.set(p.x, 0.25 + 0.13, p.z);
+    ball.rotation.y = player.rotation.y;
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
