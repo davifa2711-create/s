@@ -206,6 +206,55 @@ const ballTex = (() => {
 const ball = add(scene, new THREE.SphereGeometry(0.13, 32, 24), mat(0xffffff, { map: ballTex, roughness: 0.4 }), 0.35, 0.38, 0.45);
 const ballHome = ball.position.clone();
 
+// ---------- modo foto (?foto): braços abertos, campo e painel com o nome ----------
+const FOTO = new URLSearchParams(location.search).has('foto');
+if (FOTO) {
+  document.getElementById('ui').style.display = 'none';
+  pedestal.visible = ring.visible = false;
+  player.position.y = 0;
+  ballHome.set(0.45, 0.13, 0.55);
+  // céu
+  const sky = document.createElement('canvas'); sky.width = 2; sky.height = 256;
+  const sg = sky.getContext('2d'), grad = sg.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#5aa6e6'); grad.addColorStop(1, '#d8ecfb');
+  sg.fillStyle = grad; sg.fillRect(0, 0, 2, 256);
+  const skyTex = new THREE.CanvasTexture(sky); skyTex.colorSpace = THREE.SRGBColorSpace;
+  scene.background = skyTex; scene.fog = new THREE.Fog(0xcfe6f7, 25, 60);
+  ground.geometry.dispose(); ground.geometry = new THREE.PlaneGeometry(60, 60);
+  grassTex.repeat.set(12, 12);
+  // linhas do campo
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const line = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), lineMat); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.005, z); scene.add(m); };
+  line(0.1, 40, 0, 0);
+  const circle = new THREE.Mesh(new THREE.RingGeometry(3, 3.1, 96), lineMat);
+  circle.rotation.x = -Math.PI / 2; circle.position.y = 0.006; scene.add(circle);
+  const spot = new THREE.Mesh(new THREE.CircleGeometry(0.15, 24), lineMat);
+  spot.rotation.x = -Math.PI / 2; spot.position.y = 0.007; scene.add(spot);
+  // painel atrás com o nome em verde
+  const bc = document.createElement('canvas'); bc.width = 2048; bc.height = 400;
+  const bg = bc.getContext('2d');
+  bg.fillStyle = '#ffffff'; bg.fillRect(0, 0, 2048, 400);
+  bg.fillStyle = '#0b6b34'; bg.fillRect(0, 0, 2048, 22); bg.fillRect(0, 378, 2048, 22);
+  bg.font = 'bold 260px Arial Black, Arial, sans-serif'; bg.textAlign = 'center'; bg.textBaseline = 'middle';
+  bg.fillStyle = '#0b6b34'; bg.fillText('EVANGELISTA', 1024, 212);
+  const bTex = new THREE.CanvasTexture(bc); bTex.colorSpace = THREE.SRGBColorSpace; bTex.anisotropy = 8;
+  const board = new THREE.Mesh(new THREE.BoxGeometry(12, 2.35, 0.15),
+    [mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), mat(0xdddddd), new THREE.MeshBasicMaterial({ map: bTex }), mat(0xdddddd)]);
+  board.position.set(0, 3.55, -5); board.castShadow = board.receiveShadow = true; scene.add(board);
+  [-5.5, 5.5].forEach(x => { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 0.15), mat(0x333333)); leg.position.set(x, 1.2, -5.1); scene.add(leg); });
+  // arquibancada simples ao fundo
+  for (let i = 0; i < 5; i++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(60, 1, 1.4), mat(i % 2 ? 0x0b6b34 : 0x0e7a3c));
+    step.position.set(0, 0.5 + i, -9 - i * 1.4); scene.add(step);
+  }
+  sun.position.set(3, 9, 7);
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -8; sun.shadow.camera.right = sun.shadow.camera.top = 8;
+  sun.shadow.camera.updateProjectionMatrix();
+  camera.position.set(0, 1.4, 7.2); controls.target.set(0, 2.0, -1);
+  // sorriso
+  mouth.scale.set(1.4, 1.4, 1);
+}
+
 // ---------- interação ----------
 const $ = id => document.getElementById(id);
 $('num').addEventListener('input', e => drawShirt(Math.max(0, Math.min(99, +e.target.value || 0))));
@@ -219,13 +268,14 @@ $('kick').addEventListener('click', () => { if (kickT < 0) kickT = 0; });
 const clock = new THREE.Clock();
 function animate() {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
-  if ($('spin').checked && kickT < 0) player.rotation.y += dt * 0.4;
+  if (!FOTO && $('spin').checked && kickT < 0) player.rotation.y += dt * 0.4;
 
   // respiração / pose idle
   torso.scale.set(1 + Math.sin(t * 2) * 0.01, 1, 1 + Math.sin(t * 2) * 0.01);
   head.rotation.y = Math.sin(t * 0.7) * 0.15;
   armL.rotation.x = Math.sin(t * 1.5) * 0.05;
   armR.rotation.x = -Math.sin(t * 1.5) * 0.05;
+  if (FOTO) { armL.rotation.z = -1.35; armR.rotation.z = 1.35; head.rotation.y = 0; }
 
   if (kickT >= 0) {
     kickT += dt;
@@ -249,7 +299,7 @@ function animate() {
   } else if (kickT < 0) {
     // bola orbita junto do boneco, sempre à frente do pé direito
     const p = new THREE.Vector3(0.17, 0.13, 0.42).applyQuaternion(player.quaternion);
-    ball.position.set(p.x, 0.25 + 0.13, p.z);
+    ball.position.set(p.x, player.position.y + 0.13, p.z);
     ball.rotation.y = player.rotation.y;
   }
 
