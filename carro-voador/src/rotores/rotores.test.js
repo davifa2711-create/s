@@ -260,3 +260,32 @@ test('teto elétrico respeitado em qualquer valor, inclusive abaixo da potência
     }
   }
 });
+
+test('motores redundantes (motores_por_rotor = 2): falha de um enrolamento corta metade; segunda para o rotor', (t) => {
+  const p2 = structuredClone(projeto);
+  p2.rotores.motores_por_rotor = 2;
+  const r = new Rotor(p2, 0, [0, 0, 0]);
+  let s = rodar(r, 480, pairar(Th));
+  assert.equal(s.fracao_potencia, 1);
+  assert.ok(Math.abs(s.T_N - Th) < 1 && s.T_max_N > 3500);
+  const Tmax1 = s.T_max_N;
+  r.falhar();
+  assert.equal(r.falho, false);
+  assert.equal(r.fracao_potencia, 0.5);
+  s = rodar(r, 480, pairar(1e5));
+  t.diagnostic(`1 motor: T_max = ${s.T_N.toFixed(0)} N (antes ${Tmax1.toFixed(0)} N), P = ${s.P_eixo_W.toFixed(0)} W, η = ${s.eta_motor}`);
+  assert.ok(Math.abs(s.P_limite_eixo_W - 55e3) < 1 && Math.abs(s.P_eixo_W - 55e3) < 50);
+  assert.ok(s.T_N > 0.5 * Th && s.saturado && !s.falho && s.Omega_rad_s > 100);
+  assert.ok(Math.abs(s.T_max_N - s.T_N) < 5);
+  assert.equal(s.eta_motor, projeto.rotores.eta_motor_inversor_pico); // carga relativa ao teto reduzido
+  r.falhar();
+  assert.equal(r.falho, true);
+  assert.equal(r.fracao_potencia, 0);
+  s = rodar(r, 240, pairar(Th));
+  assert.ok(s.T_N < 1 && s.P_eixo_W < 1 && s.T_max_N === 0);
+  // padrão (1 motor): uma falha já para o rotor
+  const r1 = new Rotor(projeto, 0, [0, 0, 0]);
+  r1.falhar();
+  assert.equal(r1.falho, true);
+  assert.equal(r1.fracao_potencia, 0);
+});

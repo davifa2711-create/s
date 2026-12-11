@@ -27,8 +27,15 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const r2 = (x) => (Number.isFinite(x) ? Math.round(x * 100) / 100 : x);
 const r3 = (x) => (Number.isFinite(x) ? Math.round(x * 1000) / 1000 : x);
 
-/** Fases da missão. noAr: começa pairando a 15 m (sem desdobrar/decolar). */
-export function fasesMissao(projeto, noAr = false) {
+/**
+ * Fases da missão. noAr: começa pairando a 15 m (sem desdobrar/decolar).
+ * descidaAsa: VARIANTE (não é a missão pedida ao pé da letra): os últimos DIST_DESCIDA_M do cruzeiro são voados
+ * com altitude alvo ALT_DESCIDA_M (descida sustentada pela asa) antes da transição de volta, para não descer
+ * 300 m pairando. A distância total de cruzeiro continua 30 km.
+ */
+export const ALT_DESCIDA_M = 30;     // [m]
+export const DIST_DESCIDA_M = 4000;  // [m]
+export function fasesMissao(projeto, noAr = false, descidaAsa = false) {
   const mr = projeto.missao_referencia;
   const V = mr.V_cruzeiro_m_s, dist = mr.distancia_cruzeiro_m;
   const f = [];
@@ -36,7 +43,10 @@ export function fasesMissao(projeto, noAr = false) {
   f.push(
     { tipo: 'subir', altitude_m: ALT_CRUZ_M, vz_m_s: VZ_SUBIR },
     { tipo: 'transicao_cruzeiro', V_m_s: V, altitude_m: ALT_CRUZ_M },
-    { tipo: 'cruzeiro', V_m_s: V, altitude_m: ALT_CRUZ_M, distancia_m: dist, rumo_rad: 0 },
+    ...(descidaAsa
+      ? [{ tipo: 'cruzeiro', V_m_s: V, altitude_m: ALT_CRUZ_M, distancia_m: dist - DIST_DESCIDA_M, rumo_rad: 0 },
+        { tipo: 'cruzeiro', V_m_s: V, altitude_m: ALT_DESCIDA_M, distancia_m: DIST_DESCIDA_M, rumo_rad: 0 }]
+      : [{ tipo: 'cruzeiro', V_m_s: V, altitude_m: ALT_CRUZ_M, distancia_m: dist, rumo_rad: 0 }]),
     { tipo: 'transicao_pairar' },
     { tipo: 'pousar', vz_m_s: VZ_POUSAR },
     { tipo: 'dobrar' },
@@ -61,8 +71,8 @@ export function versoes() {
 }
 
 /** Roda uma missão e devolve as medidas + a simulação (para gráficos). */
-export function rodarMissao(projeto, vento, { noAr = false, semente = SEMENTE } = {}) {
-  const fases = fasesMissao(projeto, noAr);
+export function rodarMissao(projeto, vento, { noAr = false, descidaAsa = false, semente = SEMENTE } = {}) {
+  const fases = fasesMissao(projeto, noAr, descidaAsa);
   const op = { projeto, fases, vento, semente };
   if (noAr) { op.estadoInicial = { pairando: ALT_DECOLAR_M }; op.bracosAbertos = true; }
   const sim = criarSimulacao(op);
@@ -75,8 +85,9 @@ export function rodarMissao(projeto, vento, { noAr = false, semente = SEMENTE } 
     T_max_C: -Infinity, C_max: 0, P_max_kW: 0, alt_max_m: -Infinity, V_ar_max_m_s: 0,
     limite: { bateu: false, primeiro_t_s: null, fase_primeiro: null, tempo_total_s: 0, por_fase_s: {} },
     esgotada_t_s: null, t_pairar_efetivo_s: 0, E_pairar_efetivo_kWh: 0, caminho_m: 0,
-    bug: [],
+    voltou_ao_chao_t_s: null, parada: null, bug: [],
   };
+  let tChaoSubindo = 0, jaVoou = !noAr ? false : true;
   let ult = null;
   sim.rodar(T_MAX_S, (t) => {
     const fase = t.fase;
@@ -104,6 +115,14 @@ export function rodarMissao(projeto, vento, { noAr = false, semente = SEMENTE } 
     }
     if (ult) m.caminho_m += Math.hypot(t.pos_m[0] - ult[0], t.pos_m[2] - ult[2]);
     ult = t.pos_m.slice();
+    // queda de volta ao chão durante decolar/subir (sem potência para pairar): o piloto não aborta e fica
+    // drenando a bateria no solo; registra e encerra a execução depois de 20 s parado no chão
+    if (!noChao && (t.h_rodas_m ?? 0) > 2) jaVoou = true;
+    if (jaVoou && noChao && (fase === 'subir' || fase === 'decolar')) {
+      if (m.voltou_ao_chao_t_s === null) m.voltou_ao_chao_t_s = r2(t.t_s);
+      tChaoSubindo += dt;
+      if (tChaoSubindo > 20) { m.parada = `encerrada: no chão há 20 s ainda na fase ${fase} (caiu de volta)`; return false; }
+    } else tChaoSubindo = 0;
   });
   const t = sim.tele, pil = sim.piloto;
   const evs = pil.eventos.map((e) => `${r2(e.t_s)} s ${e.texto}`);
@@ -146,6 +165,7 @@ export function rodarMissao(projeto, vento, { noAr = false, semente = SEMENTE } 
       por_fase_s: Object.fromEntries(Object.entries(m.limite.por_fase_s).map(([k, v]) => [k, r2(v)])),
     },
     bateria_esgotada_t_s: m.esgotada_t_s,
+    voltou_ao_chao_t_s: m.voltou_ao_chao_t_s, execucao_encerrada: m.parada,
     pouso_final: pouso, v_toque_m_s: r2(mPouso?.v_toque_m_s ?? null), v_impacto_max_m_s: r2(sim.v_impacto_max_m_s),
     dano: !!sim.dano,
     eventos: evs,
@@ -215,19 +235,21 @@ export function executarA13(op = {}) {
     const v = projeto.versao || 'original';
     const testes = [];
     ventos.forEach((vento, iv) => {
-      const exec = (noAr) => {
-        const { sim, medido, bug } = rodarMissao(projeto, vento, { noAr });
+      const exec = (noAr, descidaAsa = false) => {
+        const { sim, medido, bug } = rodarMissao(projeto, vento, { noAr, descidaAsa });
         const { esperado, aprovado } = avaliar(projeto, medido);
         saida.bugs.push(...bug.map((b) => `${v}/${vento.nome}/${noAr ? 'ar' : 'chao'}: ${b}`));
-        saida.runs.push({ versao: v, vento: vento.nome, noAr, medido, bug, sim: op.manterSim ? sim : undefined });
-        const id = `6.${iv + 1}${noAr ? 'b' : 'a'}`;
-        const base = `a13_t6_${['calmo', 'v5', 'v10'][iv] ?? iv}_${noAr ? 'ar' : 'chao'}`;
+        saida.runs.push({ versao: v, vento: vento.nome, noAr, descidaAsa, medido, bug, sim: op.manterSim ? sim : undefined });
+        const id = `6.${iv + 1}${descidaAsa ? 'c' : noAr ? 'b' : 'a'}`;
+        const base = `a13_t6_${['calmo', 'v5', 'v10'][iv] ?? iv}_${noAr ? 'ar' : 'chao'}${descidaAsa ? '_descida_asa' : ''}`;
         const decolou = !medido.abortado;
-        const grafs = op.graficos !== false && decolou ? graficos(sim, projeto, base, `${v}, ${vento.nome}${noAr ? ', início no ar' : ''}`) : [];
+        const grafs = op.graficos !== false && decolou ? graficos(sim, projeto, base, `${v}, ${vento.nome}${noAr ? ', início no ar' : ''}${descidaAsa ? ', descida com asa' : ''}`) : [];
         let obs = [];
         if (v === 'diag_bateria_folgada') obs.push('DIAGNÓSTICO: cópia do original com bateria.C_max = 12 (só separa o limite de corrente de outros problemas).');
         if (!decolou) obs.push('Não decolou: o piloto aborta no solo porque a potência de pairar estimada excede a potência disponível da bateria.');
         if (noAr) obs.push('Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar.');
+        if (descidaAsa) obs.push(`VARIANTE descida com asa: cruzeiro de ${(30000 - DIST_DESCIDA_M) / 1000} km a 300 m + ${DIST_DESCIDA_M / 1000} km com altitude alvo ${ALT_DESCIDA_M} m antes da transição de volta (evita descer 300 m pairando); não é a missão pedida ao pé da letra.`);
+        if (medido.voltou_ao_chao_t_s !== null) obs.push(`Sem potência para pairar: caiu de volta ao chão em t = ${medido.voltou_ao_chao_t_s} s (v impacto máx ${medido.v_impacto_max_m_s} m/s); ${medido.execucao_encerrada ?? ''}`);
         if (medido.pouso_final === 'corrido') obs.push('Pouso final CORRIDO (pouso_emergencia com a asa): o piloto julgou o pairar inviável ao fim do cruzeiro; a fase "dobrar" não roda.');
         if (medido.limite_bateria.bateu) obs.push(`Bateu no limite da bateria pela 1ª vez em t = ${medido.limite_bateria.primeiro_t_s} s (fase ${medido.limite_bateria.fase_primeiro}), total ${medido.limite_bateria.tempo_total_s} s.`);
         if (medido.bateria_esgotada_t_s !== null) obs.push(`Bateria esgotada (abaixo do mínimo) em t = ${medido.bateria_esgotada_t_s} s.`);
@@ -236,14 +258,17 @@ export function executarA13(op = {}) {
           pedido: 'Teste 6: desdobrar, decolar (15 m), subir a 300 m, transição, cruzeiro 30 km a 55,6 m/s, transição de volta, pouso vertical no destino, dobrar; energia × 30,3 kWh.',
           condicoes: {
             vento_m_s: vento.medio_m_s, W20_m_s: vento.W20_m_s, semente: SEMENTE, inicio: noAr ? 'no ar a 15 m' : 'no chão',
-            fases: fasesMissao(projeto, noAr), soc_inicial: medido.soc_inicial, C_max: projeto.bateria.C_max,
+            fases: fasesMissao(projeto, noAr, descidaAsa), soc_inicial: medido.soc_inicial, C_max: projeto.bateria.C_max,
           },
           medido, esperado, aprovado, criterio: CRITERIO, graficos: grafs, observacoes: obs.join(' '),
         });
         return medido;
       };
       const m0 = exec(false);
-      if (m0.abortado) exec(true);
+      let m1 = m0, noAr = false;
+      if (m0.abortado) { m1 = exec(true); noAr = true; }
+      // variante com descida pela asa, se a missão pedida decolou mas não terminou com pouso vertical
+      if (op.variante !== false && !m1.abortado && m1.voltou_ao_chao_t_s === null && m1.pouso_final !== 'vertical') exec(noAr, true);
     });
     const json = {
       agente: 13, semente: SEMENTE, versao_projeto: v, data: new Date().toISOString(),
@@ -262,7 +287,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(`\n== ${versao} → ${caminho}`);
     console.table(json.testes.map((t) => ({
       id: t.id, vento: t.condicoes.W20_m_s, inicio: t.condicoes.inicio, aprov: t.aprovado, fim: t.medido.fase_final,
-      t_s: t.medido.tempo_total_s, E_kWh: t.medido.energia_total_kWh, reserva: t.medido.reserva_kWh, res_pct: t.medido.reserva_pct_util,
+      t_s: t.medido.tempo_total_s, chao: t.medido.voltou_ao_chao_t_s, E_kWh: t.medido.energia_total_kWh, reserva: t.medido.reserva_kWh, res_pct: t.medido.reserva_pct_util,
       soc: t.medido.soc_final, E_pair: t.medido.energia_fases_pairar_kWh, E_cruz: t.medido.energia_cruzeiro_kWh,
       t_pair_ef: t.medido.tempo_pairar_efetivo_s, dist: t.medido.distancia_horizontal_final_m, Tmax: t.medido.T_bateria_max_C,
       Cmax: t.medido.C_max, lim_t: t.medido.limite_bateria.primeiro_t_s, lim_fase: t.medido.limite_bateria.fase_primeiro,

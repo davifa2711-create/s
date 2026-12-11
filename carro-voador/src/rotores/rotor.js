@@ -163,7 +163,12 @@ export class Rotor {
     this.sigma = pr.solidez; // solidez [-]
     this.kappa = pr.fator_inducao_kappa; // fator de perdas induzidas [-]
     this.sentido = pr.sentido[indice]; // +1 horário visto de cima
-    this.Pmax_eixo_W = pr.Pmax_eixo_W;
+    this.Pmax_eixo_W = pr.Pmax_eixo_W; // potência TOTAL de eixo do rotor com todos os motores bons [W]
+    // Motores redundantes por rotor (enrolamentos/inversores independentes); padrão 1 = comportamento original.
+    this.nMotores = Math.max(1, Math.round(pr.motores_por_rotor ?? 1));
+    this.motoresBons = this.nMotores;
+    this._PmaxEf_W = this.Pmax_eixo_W; // teto de eixo efetivo (segue Pmax·bons/N com atraso τ) [W]
+    this.T_max_N = 0; // empuxo máximo estimado na condição do último passo [N]
     this.etaPico = pr.eta_motor_inversor_pico;
     this.etaParcial = pr.eta_motor_inversor_carga_parcial;
     this.tau = pr.tau_motor_s; // [s]
@@ -234,7 +239,16 @@ export class Rotor {
     return [0, 1, 2].map((k) => lerp(this.posDobrado[k], this.posAberto[k], a) - this.cg_O_m[k]);
   }
 
+  /** Fração de potência disponível: motores bons / N (0 com o rotor parado). */
+  get fracao_potencia() {
+    return this.falho ? 0 : this.motoresBons / this.nMotores;
+  }
+
+  /** Falha de um motor. N = 1: rotor para (falho). N > 1: perde um motor; o teto de eixo cai para
+   *  Pmax·bons/N com o atraso τ e o rotor segue girando; só fica falho quando todos falharem. */
   falhar() {
+    this.motoresBons = Math.max(0, this.motoresBons - 1);
+    if (this.motoresBons > 0) return;
     this.falho = true;
   }
 
@@ -304,9 +318,11 @@ export class Rotor {
   _eixoPorEletrica(P_el) {
     if (Number.isNaN(P_el) || P_el === Infinity) return Infinity;
     if (!(P_el > 0)) return 0;
-    const f = (P) => P / eficienciaMotor(P / this.Pmax_eixo_W, this.etaPico, this.etaParcial);
+    // η pela carga relativa ao teto efetivo (com um enrolamento a menos, a carga relativa sobe)
+    const Pm = Math.max(this._PmaxEf_W, 1); // [W]
+    const f = (P) => P / eficienciaMotor(P / Pm, this.etaPico, this.etaParcial);
     let lo = 0;
-    let hi = this.Pmax_eixo_W;
+    let hi = Pm;
     if (f(hi) <= P_el) return Infinity; // não restringe abaixo de Pmax
     for (let it = 0; it < 50; it++) {
       const m = 0.5 * (lo + hi);
@@ -352,9 +368,11 @@ export class Rotor {
     const a = dt > 0 ? 1 - Math.exp(-dt / this.tau) : 0; // [-]
     this.fatorMotor += ((ativo ? 1 : 0) - this.fatorMotor) * a;
     const fm = this.fatorMotor;
+    // Teto de eixo efetivo com motores redundantes: P ← P + (Pmax·bons/N − P)·(1 − e^(−dt/τ))  [W]
+    this._PmaxEf_W += ((this.Pmax_eixo_W * this.motoresBons) / this.nMotores - this._PmaxEf_W) * a;
 
     // ---- Limites de potência ----
-    const P_lim = Math.min(this.Pmax_eixo_W, this._eixoPorEletrica(Pdisp)); // [W] de eixo
+    const P_lim = Math.min(this._PmaxEf_W, this._eixoPorEletrica(Pdisp)); // [W] de eixo
     const T_cmd = ativo ? T_cmd_san : 0;
     let saturado = false;
     let T_alvo = T_cmd;
@@ -392,7 +410,10 @@ export class Rotor {
     this.angulo_pa_rad = (this.angulo_pa_rad + this.sentido * r.Omega * dt) % (2 * Math.PI);
 
     // ---- Elétrica ----
-    const eta = eficienciaMotor(r.P / this.Pmax_eixo_W, this.etaPico, this.etaParcial);
+    const eta = eficienciaMotor(r.P / Math.max(this._PmaxEf_W, 1), this.etaPico, this.etaParcial);
+
+    // Empuxo máximo estimado na condição atual (ρ, fluxo, efeito solo, teto de potência) para o controle [N]
+    this.T_max_N = ativo ? this._empuxoPorPotencia(P_lim, this.T_teto_N, Vz, Vx, rho, h, fm) : 0;
     let P_el = r.P > 0 ? r.P / eta : 0; // [W]
     if (P_el > Pdisp) P_el = Pdisp; // garantia final (diferença só de arredondamento da bisseção)
 
@@ -426,6 +447,8 @@ export class Rotor {
       delta_rad: this.delta_rad,
       abertura_braco: this.abertura_braco,
       falho: this.falho,
+      fracao_potencia: this.fracao_potencia,
+      T_max_N: this.T_max_N,
       mu: r.mu,
       fator_solo: r.kSolo,
       P_limite_eixo_W: P_lim,
