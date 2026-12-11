@@ -1,0 +1,161 @@
+/* Painel (HUD) do carro voador — agente 10.
+   Importado por painel.js com `import './painel.css'` (o Vite injeta um <style> no <head>).
+   Duas colunas sobre a cena 3D: números à esquerda, gráficos à direita; o centro fica livre. */
+
+.pnl-raiz {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;           /* a cena continua recebendo o mouse no centro */
+  font: 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color: #d6dde6;
+  z-index: 10;
+  --pnl-fundo: rgba(12, 16, 22, 0.72);
+  --pnl-borda: rgba(255, 255, 255, 0.08);
+  --pnl-fraco: #8b96a3;
+  --pnl-ok: #7ee787;
+  --pnl-aviso: #f0b45a;
+  --pnl-alerta: #ff6b61;
+}
+.pnl-raiz.pnl-oculto .pnl-coluna { display: none; }
+
+.pnl-coluna {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  pointer-events: auto;
+}
+.pnl-esq { left: 8px; width: 258px; }
+.pnl-dir { right: 8px; width: 318px; }
+
+.pnl-bloco {
+  background: var(--pnl-fundo);
+  border: 1px solid var(--pnl-borda);
+  border-radius: 6px;
+  padding: 5px 8px 6px;
+  backdrop-filter: blur(3px);
+  flex: none;
+}
+.pnl-titulo {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pnl-fraco);
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Pares rótulo / valor em grade de 2 colunas de pares */
+.pnl-grade {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  column-gap: 6px;
+  row-gap: 1px;
+  align-items: baseline;
+}
+.pnl-grade.pnl-uma { grid-template-columns: auto 1fr; }
+.pnl-rot { color: var(--pnl-fraco); white-space: nowrap; }
+.pnl-val { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pnl-val small { color: var(--pnl-fraco); font-size: 9.5px; margin-left: 2px; }
+
+.pnl-cab { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pnl-etiqueta {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}
+.pnl-etiqueta.pnl-voo { background: rgba(108, 182, 255, 0.22); color: #a9d3ff; }
+.pnl-etiqueta.pnl-estrada { background: rgba(126, 231, 135, 0.18); color: #b5f0bb; }
+
+.pnl-linha-voo { display: flex; gap: 8px; align-items: flex-start; }
+.pnl-horizonte { flex: none; border-radius: 50%; }
+
+/* Barras dos motores */
+.pnl-motor {
+  display: grid;
+  grid-template-columns: 14px 1fr 44px 34px;
+  gap: 5px;
+  align-items: center;
+  height: 15px;
+}
+.pnl-motor .pnl-num { color: var(--pnl-fraco); }
+.pnl-barra {
+  position: relative;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.pnl-barra-enchida {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: #6cb6ff;
+  transition: none;
+}
+.pnl-barra-limite {
+  position: absolute;
+  top: -1px; bottom: -1px;
+  width: 1px;
+  background: #ffffff;
+  opacity: 0.75;
+}
+.pnl-motor.pnl-saturado .pnl-barra-enchida { background: var(--pnl-aviso); }
+.pnl-motor.pnl-falho .pnl-barra { background: repeating-linear-gradient(45deg, rgba(255,107,97,0.35) 0 4px, rgba(255,107,97,0.1) 4px 8px); }
+.pnl-motor.pnl-falho .pnl-barra-enchida { background: var(--pnl-alerta); }
+.pnl-motor .pnl-estado { font-size: 9px; font-weight: 700; text-align: right; }
+.pnl-motor.pnl-saturado .pnl-estado { color: var(--pnl-aviso); }
+.pnl-motor.pnl-falho .pnl-estado { color: var(--pnl-alerta); }
+.pnl-motor .pnl-kw { text-align: right; font-variant-numeric: tabular-nums; }
+.pnl-rodape-motores { margin-top: 3px; display: flex; justify-content: space-between; color: var(--pnl-fraco); }
+.pnl-rodape-motores b { color: #d6dde6; font-weight: 600; }
+
+/* Barra de margem até o estol */
+.pnl-estol {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  margin: 2px 0 4px;
+  overflow: hidden;
+}
+.pnl-estol-enchida { position: absolute; left: 0; top: 0; bottom: 0; width: 0; }
+.pnl-estol-texto {
+  position: absolute; inset: 0;
+  font-size: 9px; line-height: 10px; text-align: center;
+  color: #fff; text-shadow: 0 0 2px #000;
+}
+
+/* Estados de destaque */
+.pnl-aviso { color: var(--pnl-aviso) !important; }
+.pnl-alerta { color: var(--pnl-alerta) !important; font-weight: 700; }
+.pnl-piscar { animation: pnl-piscar 0.8s steps(2, start) infinite; }
+@keyframes pnl-piscar { to { visibility: hidden; } }
+
+/* Gráficos */
+.pnl-grafico { display: block; }
+
+/* Eventos */
+.pnl-eventos { list-style: none; margin: 0; padding: 0; }
+.pnl-eventos li { display: flex; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pnl-eventos li span:first-child { color: var(--pnl-fraco); flex: none; width: 52px; text-align: right; }
+.pnl-eventos li span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.pnl-eventos li.pnl-vazio { color: var(--pnl-fraco); }
+
+.pnl-dica {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--pnl-fraco);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.pnl-raiz:not(.pnl-oculto) .pnl-dica { display: none; }

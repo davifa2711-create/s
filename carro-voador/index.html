@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carro voador elétrico — simulação 3D</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1220; font-family: system-ui, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    #painel { position: fixed; inset: 0; pointer-events: none; }
+    #ajuda { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); color: #e8eef7;
+      background: rgba(10, 16, 28, 0.78); padding: 10px 16px; border-radius: 8px; font-size: 12px; line-height: 1.6; max-width: 900px; }
+    #ajuda.oculto { display: none; }
+    kbd { background: #24324a; border-radius: 3px; padding: 0 4px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="painel"></div>
+  <div id="ajuda">
+    <b>Manual:</b> <kbd>G</kbd> voo/estrada · <kbd>R</kbd>/<kbd>F</kbd> sobe/desce · <kbd>W</kbd>/<kbd>S</kbd> frente/trás (arfagem) ·
+    <kbd>A</kbd>/<kbd>D</kbd> rolagem · <kbd>Q</kbd>/<kbd>E</kbd> guinada · <kbd>T</kbd> transição cruzeiro/pairar ·
+    setas: acelerar, frear, esterçar · <kbd>C</kbd> câmera · <kbd>H</kbd> painel · <kbd>P</kbd> pausa · <kbd>+</kbd>/<kbd>-</kbd> velocidade do tempo<br>
+    <b>Automático:</b> <kbd>1</kbd> pairar 10 m · <kbd>2</kbd> subida 100 m e pouso · <kbd>3</kbd> transição e cruzeiro curto ·
+    <kbd>4</kbd> missão 30 km · <kbd>5</kbd> estrada 100 km/h · <kbd>0</kbd> volta ao manual · <kbd>X</kbd> falha do motor 1 ·
+    <kbd>V</kbd> rajada lateral 10 m/s · <kbd>?</kbd> esconde esta ajuda
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

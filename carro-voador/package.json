@@ -1,0 +1,21 @@
+{
+  "name": "carro-voador-sim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulação 3D de um carro voador elétrico de dois lugares (Three.js + física própria a 240 Hz)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "test": "node --test --test-reporter=spec \"src/**/*.test.js\" \"testes/**/*.test.js\"",
+    "testes:unidade": "node --test \"src/**/*.test.js\"",
+    "testes:sistema": "node --test --test-concurrency=4 \"testes/**/*.test.js\"",
+    "referencia": "node src/referencia/calculos.js"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
