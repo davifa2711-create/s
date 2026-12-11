@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="22" fill="#191919" font-size="14" font-weight="600">T12 — P de eixo do motor mais carregado em pairar × altitude (corrigido)</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="316" text-anchor="end" fill="#666666">60</text>
+<line x1="64" x2="610" y1="257.6" y2="257.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="261.6" text-anchor="end" fill="#666666">70</text>
+<line x1="64" x2="610" y1="203.2" y2="203.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="207.2" text-anchor="end" fill="#666666">80</text>
+<line x1="64" x2="610" y1="148.8" y2="148.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="152.8" text-anchor="end" fill="#666666">90</text>
+<line x1="64" x2="610" y1="94.39999999999998" y2="94.39999999999998" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="98.39999999999998" text-anchor="end" fill="#666666">100</text>
+<line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="44" text-anchor="end" fill="#666666">110</text>
+<line x1="64" x2="64" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="64" y="330" text-anchor="middle" fill="#666666">-2.000</text>
+<line x1="142" x2="142" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="142" y="330" text-anchor="middle" fill="#666666">-1.000</text>
+<line x1="220" x2="220" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="220" y="330" text-anchor="middle" fill="#666666">0</text>
+<line x1="298" x2="298" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="298" y="330" text-anchor="middle" fill="#666666">1.000</text>
+<line x1="376" x2="376" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="376" y="330" text-anchor="middle" fill="#666666">2.000</text>
+<line x1="454" x2="454" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="454" y="330" text-anchor="middle" fill="#666666">3.000</text>
+<line x1="532" x2="532" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="532" y="330" text-anchor="middle" fill="#666666">4.000</text>
+<line x1="610" x2="610" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="610" y="330" text-anchor="middle" fill="#666666">5.000</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
+<text x="337" y="352" text-anchor="middle" fill="#666666">altitude do chão (m)</text>
+<text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">P de eixo (kW)</text>
+<line x1="64" x2="610" y1="40" y2="40" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="35" text-anchor="end" fill="#191919">110 kW</text>
+<path d="M64.0 264.1L142.0 246.2L220.0 227.1L259.0 216.8L298.0 206.5L337.0 195.6L376.0 184.7L415.0 172.7L454.0 160.8L493.0 148.3L532.0 135.2L610.0 108.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 251.6L142.0 233.1L220.0 213.0L259.0 202.7L298.0 191.8L337.0 180.4L376.0 168.4L415.0 156.4L454.0 143.4L493.0 130.3L532.0 116.7L610.0 87.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="618" x2="632" y1="87.328" y2="87.328" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="91.328" fill="#191919">dia quente (ISA+20 °C)</text>
+<line x1="618" x2="632" y1="108" y2="108" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="112" fill="#191919">dia padrão</text>
+</svg>

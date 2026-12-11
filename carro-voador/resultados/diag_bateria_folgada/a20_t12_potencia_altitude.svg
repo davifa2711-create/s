@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="22" fill="#191919" font-size="14" font-weight="600">T12 — potência elétrica de pairar × altitude (diag_bateria_folgada, calmo, bateria ilimitada)</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="316" text-anchor="end" fill="#666666">400</text>
+<line x1="64" x2="610" y1="244" y2="244" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="248" text-anchor="end" fill="#666666">450</text>
+<line x1="64" x2="610" y1="176" y2="176" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="180" text-anchor="end" fill="#666666">500</text>
+<line x1="64" x2="610" y1="108" y2="108" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="112" text-anchor="end" fill="#666666">550</text>
+<line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="44" text-anchor="end" fill="#666666">600</text>
+<line x1="64" x2="64" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="64" y="330" text-anchor="middle" fill="#666666">-2.000</text>
+<line x1="142" x2="142" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="142" y="330" text-anchor="middle" fill="#666666">-1.000</text>
+<line x1="220" x2="220" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="220" y="330" text-anchor="middle" fill="#666666">0</text>
+<line x1="298" x2="298" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="298" y="330" text-anchor="middle" fill="#666666">1.000</text>
+<line x1="376" x2="376" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="376" y="330" text-anchor="middle" fill="#666666">2.000</text>
+<line x1="454" x2="454" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="454" y="330" text-anchor="middle" fill="#666666">3.000</text>
+<line x1="532" x2="532" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="532" y="330" text-anchor="middle" fill="#666666">4.000</text>
+<line x1="610" x2="610" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="610" y="330" text-anchor="middle" fill="#666666">5.000</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
+<text x="337" y="352" text-anchor="middle" fill="#666666">altitude do chão (m)</text>
+<text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">P elétrica total (kW)</text>
+<line x1="64" x2="610" y1="90.79185130608062" y2="90.79185130608062" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="85.79185130608062" text-anchor="end" fill="#191919">bateria 562.7 kW</text>
+<path d="M64.0 310.0L142.0 284.1L220.0 256.5L259.0 242.0L298.0 226.9L337.0 211.2L376.0 202.0L415.0 201.0L454.0 210.3L493.0 215.8L532.0 222.1L610.0 221.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 292.3L142.0 265.2L220.0 236.1L259.0 220.9L298.0 205.1L337.0 201.6L376.0 204.7L415.0 212.6L454.0 219.0L493.0 222.6L532.0 221.2L610.0 221.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="618" x2="632" y1="221.42399999999998" y2="221.42399999999998" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="225.42399999999998" fill="#191919">dia padrão</text>
+<line x1="618" x2="632" y1="237.42399999999998" y2="237.42399999999998" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="241.42399999999998" fill="#191919">dia quente (ISA+20 °C)</text>
+</svg>

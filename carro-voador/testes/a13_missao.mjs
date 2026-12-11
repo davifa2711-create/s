@@ -208,7 +208,7 @@ function graficos(sim, projeto, base, rotulo) {
   g.push(salvarGrafico(`${base}_altitude_V`, {
     titulo: `Missão: altitude e velocidade do ar — ${rotulo}`, x: { rotulo: 't [s]' }, y: { rotulo: 'altitude [m] / V_ar [m/s]' },
     series: [{ nome: 'altitude [m]', x, y: d('altitude') }, { nome: 'V_ar [m/s]', x, y: d('V_ar') }],
-    referencias: [{ y: ALT_CRUZ_M, rotulo: '300 m' }, { y: 55.556, rotulo: '55,6 m/s' }],
+    referencias: [{ y: ALT_CRUZ_M, rotulo: '300 m' }, { y: projeto.missao_referencia.V_cruzeiro_m_s, rotulo: `V cruzeiro ${projeto.missao_referencia.V_cruzeiro_m_s.toFixed(1)} m/s` }],
   }, projeto));
   g.push(salvarGrafico(`${base}_potencia`, {
     titulo: `Missão: potência elétrica total — ${rotulo}`, x: { rotulo: 't [s]' }, y: { rotulo: 'P [kW]' },

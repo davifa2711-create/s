@@ -1,0 +1,6443 @@
+{
+  "agente": 20,
+  "semente": 20261211,
+  "versao_projeto": "corrigido",
+  "data": "2026-12-11T19:02:47.646Z",
+  "criterios": {
+    "perda_alt_pairar_max_m": 1,
+    "fracao_saturado_max": 0.02,
+    "fracao_bateria_limitada_max": 0.02,
+    "profundor_frac_max": 0.8,
+    "margem_estol_min": 0.2,
+    "margem_estatica_min": 0.05,
+    "theta_pp_max_graus": 2,
+    "crescimento_osc_max": 1.5,
+    "v_toque_max_m_s": 1.5,
+    "margem_motor_min": 0.1,
+    "margem_bateria_min": 0
+  },
+  "testes": [
+    {
+      "id": "11.leve.0",
+      "nome": "Cargas: leve (1 ocupante, sem bagagem)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "carga": {
+          "remover": [
+            "ocupante_dir",
+            "margem_bagagem"
+          ]
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1153.8,
+        "cg_O_m": [
+          0.052,
+          -0.129,
+          -0.03
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "189.3 s: Transição: lei de pairar assume (V_ar = 21.8 m/s)",
+          "275.5 s: Toque no solo: v = 0.31 m/s",
+          "277.7 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 288.9,
+          "P_total_max_kW": 301,
+          "P_eletrica_motor_media_kW": [
+            73.4,
+            69.9,
+            73.9,
+            70.4
+          ],
+          "P_eixo_motor_media_kW": [
+            66,
+            62.8,
+            66.5,
+            63.3
+          ],
+          "P_eixo_motor_max_kW": [
+            68.8,
+            65.5,
+            69.3,
+            66
+          ],
+          "empuxo_motor_medio_N": [
+            2872,
+            2779,
+            2886,
+            2793
+          ],
+          "empuxo_dianteiro_N": 5651,
+          "empuxo_traseiro_N": 5679,
+          "diferenca_diant_menos_tras_N": -28,
+          "fracao_empuxo_dianteiro": 0.499,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 66.5,
+          "margem_motor_mais_carregado_frac": 0.37,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 456.6,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.07,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.5,
+          "alfa_max_graus": 6.19,
+          "margem_estol_min": 0.322,
+          "theta_min_graus": -0.02,
+          "theta_max_graus": 6.17,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 301.5,
+          "P_eixo_motor_max_kW": [
+            73,
+            69.6,
+            69.4,
+            66.1
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.7,
+          "V_media_m_s": 50.2,
+          "profundor_equilibrio_graus": 0.91,
+          "profundor_frac_max": 0.036,
+          "profundor_desvio_graus": 0.2,
+          "alfa_medio_graus": 3.17,
+          "alfa_max_graus": 3.22,
+          "margem_estol_media": 0.535,
+          "margem_estol_min": 0.532,
+          "theta_medio_graus": 3.17,
+          "theta_desvio_graus": 0.113,
+          "theta_pp_primeiro_terco_graus": 0.444,
+          "theta_pp_ultimo_terco_graus": 0,
+          "crescimento_oscilacao": 0,
+          "q_rms_graus_s": 0.028,
+          "periodo_aparente_s": null,
+          "altitude_pp_m": 0.12,
+          "P_total_media_kW": 109.3,
+          "P_eixo_motor_max_kW": [
+            46.9,
+            46.2,
+            47.5,
+            46.9
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 46.2,
+          "alfa_max_graus": 9.79,
+          "margem_estol_min": 0.125,
+          "theta_min_graus": -9.58,
+          "theta_max_graus": 19.11,
+          "altitude_min_m": 58.4,
+          "altitude_max_m": 60.1,
+          "P_total_max_kW": 305.6,
+          "P_eixo_motor_max_kW": [
+            95.1,
+            91.6,
+            86.8,
+            84.3
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.87
+        },
+        "energia_total_kWh": 15.823,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 2.99,
+          "profundor_equilibrio_graus": 3.79,
+          "dCm_dalfa_por_rad": -0.34,
+          "dCL_dalfa_por_rad": 4.765,
+          "margem_estatica": 0.071,
+          "ponto_neutro_x_O_m": -0.043,
+          "CL_asa": 0.614,
+          "margem_estol": 0.545,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 288.5,
+          "P_eixo_motor_kW": [
+            65.9,
+            62.7,
+            66.4,
+            63.2
+          ],
+          "fracao_empuxo_dianteiro": 0.499,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.499
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": true,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_leve_potencia_motores.svg"
+      ],
+      "observacoes": "Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.leve.1",
+      "nome": "Cargas: leve (1 ocupante, sem bagagem)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "carga": {
+          "remover": [
+            "ocupante_dir",
+            "margem_bagagem"
+          ]
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1153.8,
+        "cg_O_m": [
+          0.052,
+          -0.129,
+          -0.03
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "194.1 s: Transição: lei de pairar assume (V_ar = 21.7 m/s)",
+          "281.1 s: Toque no solo: v = 0.31 m/s",
+          "283.4 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 285.2,
+          "P_total_max_kW": 305,
+          "P_eletrica_motor_media_kW": [
+            64.3,
+            76.9,
+            80.1,
+            62.4
+          ],
+          "P_eixo_motor_media_kW": [
+            57.6,
+            69.2,
+            72.1,
+            55.8
+          ],
+          "P_eixo_motor_max_kW": [
+            64.6,
+            74.1,
+            76.9,
+            63.2
+          ],
+          "empuxo_motor_medio_N": [
+            2659,
+            3000,
+            3081,
+            2603
+          ],
+          "empuxo_dianteiro_N": 5659,
+          "empuxo_traseiro_N": 5685,
+          "diferenca_diant_menos_tras_N": -26,
+          "fracao_empuxo_dianteiro": 0.499,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 72.1,
+          "margem_motor_mais_carregado_frac": 0.301,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 456.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.42,
+          "theta_medio_graus": 0.02
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.8,
+          "alfa_max_graus": 7.76,
+          "margem_estol_min": 0.226,
+          "theta_min_graus": -1.81,
+          "theta_max_graus": 8.42,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.5,
+          "P_total_max_kW": 293.9,
+          "P_eixo_motor_max_kW": [
+            79.2,
+            75.4,
+            74.2,
+            66.4
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.9,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": 0.88,
+          "profundor_frac_max": 0.035,
+          "profundor_desvio_graus": 2.25,
+          "alfa_medio_graus": 3.11,
+          "alfa_max_graus": 4.92,
+          "margem_estol_media": 0.539,
+          "margem_estol_min": 0.435,
+          "theta_medio_graus": 3.17,
+          "theta_desvio_graus": 1.056,
+          "theta_pp_primeiro_terco_graus": 4.163,
+          "theta_pp_ultimo_terco_graus": 4.843,
+          "crescimento_oscilacao": 1.16,
+          "q_rms_graus_s": 2.595,
+          "periodo_aparente_s": 2.5,
+          "altitude_pp_m": 1.03,
+          "P_total_media_kW": 107.6,
+          "P_eixo_motor_max_kW": [
+            45.1,
+            44.7,
+            45.1,
+            45
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 51.1,
+          "alfa_max_graus": 11.02,
+          "margem_estol_min": 0.069,
+          "theta_min_graus": -0.32,
+          "theta_max_graus": 13.36,
+          "altitude_min_m": 58.6,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 377.6,
+          "P_eixo_motor_max_kW": [
+            107.2,
+            82,
+            80.5,
+            106
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0.002,
+            0.001,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.87
+        },
+        "energia_total_kWh": 15.674,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 2.99,
+          "profundor_equilibrio_graus": 3.79,
+          "dCm_dalfa_por_rad": -0.34,
+          "dCL_dalfa_por_rad": 4.765,
+          "margem_estatica": 0.071,
+          "ponto_neutro_x_O_m": -0.043,
+          "CL_asa": 0.614,
+          "margem_estol": 0.545,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 288.5,
+          "P_eixo_motor_kW": [
+            65.9,
+            62.7,
+            66.4,
+            63.2
+          ],
+          "fracao_empuxo_dianteiro": 0.499,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.499
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_leve_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 4.843° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.leve.2",
+      "nome": "Cargas: leve (1 ocupante, sem bagagem)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "carga": {
+          "remover": [
+            "ocupante_dir",
+            "margem_bagagem"
+          ]
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1153.8,
+        "cg_O_m": [
+          0.052,
+          -0.129,
+          -0.03
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "196.4 s: Transição: lei de pairar assume (V_ar = 21.7 m/s)",
+          "284.6 s: Toque no solo: v = 0.28 m/s",
+          "286.8 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 287.6,
+          "P_total_max_kW": 320.8,
+          "P_eletrica_motor_media_kW": [
+            46.1,
+            96,
+            98.1,
+            45.8
+          ],
+          "P_eixo_motor_media_kW": [
+            40.4,
+            86.4,
+            88.3,
+            40.1
+          ],
+          "P_eixo_motor_max_kW": [
+            58.3,
+            101.8,
+            104.4,
+            59.1
+          ],
+          "empuxo_motor_medio_N": [
+            2187,
+            3557,
+            3608,
+            2175
+          ],
+          "empuxo_dianteiro_N": 5743,
+          "empuxo_traseiro_N": 5784,
+          "diferenca_diant_menos_tras_N": -40,
+          "fracao_empuxo_dianteiro": 0.498,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 88.3,
+          "margem_motor_mais_carregado_frac": 0.051,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 456.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.86,
+          "theta_medio_graus": 0.04
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 41.4,
+          "alfa_max_graus": 9.26,
+          "margem_estol_min": 0.153,
+          "theta_min_graus": -10.07,
+          "theta_max_graus": 17.43,
+          "altitude_min_m": 59.7,
+          "altitude_max_m": 61.1,
+          "P_total_max_kW": 300,
+          "P_eixo_motor_max_kW": [
+            102.6,
+            103.2,
+            102.9,
+            85.2
+          ],
+          "fracao_tempo_saturado": [
+            0.001,
+            0.001,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 60.8,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": 0.83,
+          "profundor_frac_max": 0.033,
+          "profundor_desvio_graus": 4.58,
+          "alfa_medio_graus": 3.02,
+          "alfa_max_graus": 6.63,
+          "margem_estol_media": 0.544,
+          "margem_estol_min": 0.337,
+          "theta_medio_graus": 3.15,
+          "theta_desvio_graus": 2.108,
+          "theta_pp_primeiro_terco_graus": 8.555,
+          "theta_pp_ultimo_terco_graus": 9.751,
+          "crescimento_oscilacao": 1.14,
+          "q_rms_graus_s": 5.157,
+          "periodo_aparente_s": 2.7,
+          "altitude_pp_m": 2.23,
+          "P_total_media_kW": 106.5,
+          "P_eixo_motor_max_kW": [
+            60.6,
+            57.9,
+            63,
+            60.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 52.9,
+          "alfa_max_graus": 11.75,
+          "margem_estol_min": 0.04,
+          "theta_min_graus": -2.52,
+          "theta_max_graus": 11.42,
+          "altitude_min_m": 57.7,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 311.8,
+          "P_eixo_motor_max_kW": [
+            69.2,
+            81.8,
+            81.3,
+            69.2
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.28,
+          "v_impacto_max_m_s": 0.29,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.87
+        },
+        "energia_total_kWh": 15.715,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 2.99,
+          "profundor_equilibrio_graus": 3.79,
+          "dCm_dalfa_por_rad": -0.34,
+          "dCL_dalfa_por_rad": 4.765,
+          "margem_estatica": 0.071,
+          "ponto_neutro_x_O_m": -0.043,
+          "CL_asa": 0.614,
+          "margem_estol": 0.545,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 288.5,
+          "P_eixo_motor_kW": [
+            65.9,
+            62.7,
+            66.4,
+            63.2
+          ],
+          "fracao_empuxo_dianteiro": 0.499,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.499
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_leve_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 9.751° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.max.0",
+      "nome": "Cargas: peso máximo, CG nominal",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "carga": {},
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.056,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "188.5 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "275.2 s: Toque no solo: v = 0.31 m/s",
+          "277.4 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 337.9,
+          "P_total_max_kW": 352.1,
+          "P_eletrica_motor_media_kW": [
+            84.1,
+            84.1,
+            84.1,
+            84.1
+          ],
+          "P_eixo_motor_media_kW": [
+            75.7,
+            75.7,
+            75.7,
+            75.7
+          ],
+          "P_eixo_motor_max_kW": [
+            78.9,
+            78.9,
+            78.9,
+            78.9
+          ],
+          "empuxo_motor_medio_N": [
+            3147,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 75.7,
+          "margem_motor_mais_carregado_frac": 0.282,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.5,
+          "alfa_max_graus": 6.28,
+          "margem_estol_min": 0.311,
+          "theta_min_graus": -0.02,
+          "theta_max_graus": 6.26,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.5,
+          "P_total_max_kW": 352.8,
+          "P_eixo_motor_max_kW": [
+            84,
+            84,
+            79,
+            79
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.7,
+          "V_media_m_s": 50.2,
+          "profundor_equilibrio_graus": 0.05,
+          "profundor_frac_max": 0.002,
+          "profundor_desvio_graus": 0.25,
+          "alfa_medio_graus": 4.06,
+          "alfa_max_graus": 4.12,
+          "margem_estol_media": 0.484,
+          "margem_estol_min": 0.481,
+          "theta_medio_graus": 4.06,
+          "theta_desvio_graus": 0.127,
+          "theta_pp_primeiro_terco_graus": 0.574,
+          "theta_pp_ultimo_terco_graus": 0.001,
+          "crescimento_oscilacao": 0,
+          "q_rms_graus_s": 0.025,
+          "periodo_aparente_s": 36.5,
+          "altitude_pp_m": 0.13,
+          "P_total_media_kW": 115.6,
+          "P_eixo_motor_max_kW": [
+            51.4,
+            51.4,
+            52.3,
+            52.3
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 45.9,
+          "alfa_max_graus": 9.79,
+          "margem_estol_min": 0.125,
+          "theta_min_graus": -9.26,
+          "theta_max_graus": 18.93,
+          "altitude_min_m": 58.5,
+          "altitude_max_m": 60.1,
+          "P_total_max_kW": 354.1,
+          "P_eixo_motor_max_kW": [
+            106.5,
+            106.5,
+            97.9,
+            97.9
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.283,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.86,
+          "profundor_equilibrio_graus": 3.16,
+          "dCm_dalfa_por_rad": -0.452,
+          "dCL_dalfa_por_rad": 4.785,
+          "margem_estatica": 0.094,
+          "ponto_neutro_x_O_m": -0.069,
+          "CL_asa": 0.681,
+          "margem_estol": 0.496,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "fracao_empuxo_dianteiro": 0.5,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.5
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": true,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_max_potencia_motores.svg"
+      ],
+      "observacoes": "Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.max.1",
+      "nome": "Cargas: peso máximo, CG nominal",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "carga": {},
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.056,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "193.7 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "281.8 s: Toque no solo: v = 0.31 m/s",
+          "284.0 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 333.3,
+          "P_total_max_kW": 356.6,
+          "P_eletrica_motor_media_kW": [
+            74.3,
+            91.7,
+            90.6,
+            75.2
+          ],
+          "P_eixo_motor_media_kW": [
+            66.8,
+            82.6,
+            81.5,
+            67.7
+          ],
+          "P_eixo_motor_max_kW": [
+            74.6,
+            87.8,
+            86.5,
+            76.1
+          ],
+          "empuxo_motor_medio_N": [
+            2932,
+            3370,
+            3341,
+            2956
+          ],
+          "empuxo_dianteiro_N": 6302,
+          "empuxo_traseiro_N": 6297,
+          "diferenca_diant_menos_tras_N": 5,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 82.6,
+          "margem_motor_mais_carregado_frac": 0.202,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.28,
+          "theta_medio_graus": 0.02
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.8,
+          "alfa_max_graus": 7.91,
+          "margem_estol_min": 0.218,
+          "theta_min_graus": -1.86,
+          "theta_max_graus": 8.79,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.3,
+          "P_total_max_kW": 344.1,
+          "P_eixo_motor_max_kW": [
+            91.1,
+            89.7,
+            83.8,
+            78
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.9,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": 0.03,
+          "profundor_frac_max": 0.001,
+          "profundor_desvio_graus": 2.24,
+          "alfa_medio_graus": 3.96,
+          "alfa_max_graus": 5.82,
+          "margem_estol_media": 0.49,
+          "margem_estol_min": 0.384,
+          "theta_medio_graus": 4.02,
+          "theta_desvio_graus": 1.058,
+          "theta_pp_primeiro_terco_graus": 4.163,
+          "theta_pp_ultimo_terco_graus": 4.836,
+          "crescimento_oscilacao": 1.16,
+          "q_rms_graus_s": 2.558,
+          "periodo_aparente_s": 2.5,
+          "altitude_pp_m": 1.08,
+          "P_total_media_kW": 113.4,
+          "P_eixo_motor_max_kW": [
+            49.3,
+            49.6,
+            49.3,
+            50.1
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 51.6,
+          "alfa_max_graus": 11.01,
+          "margem_estol_min": 0.069,
+          "theta_min_graus": -1.41,
+          "theta_max_graus": 13.51,
+          "altitude_min_m": 58.4,
+          "altitude_max_m": 60.9,
+          "P_total_max_kW": 439.1,
+          "P_eixo_motor_max_kW": [
+            107.2,
+            102.1,
+            101.5,
+            107.1
+          ],
+          "fracao_tempo_saturado": [
+            0.013,
+            0.014,
+            0.014,
+            0.013
+          ],
+          "fracao_tempo_bateria_limitada": 0.013
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.222,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.86,
+          "profundor_equilibrio_graus": 3.16,
+          "dCm_dalfa_por_rad": -0.452,
+          "dCL_dalfa_por_rad": 4.785,
+          "margem_estatica": 0.094,
+          "ponto_neutro_x_O_m": -0.069,
+          "CL_asa": 0.681,
+          "margem_estol": 0.496,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "fracao_empuxo_dianteiro": 0.5,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.5
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_max_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 4.836° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.max.2",
+      "nome": "Cargas: peso máximo, CG nominal",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "carga": {},
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.056,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "196.1 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "285.2 s: Toque no solo: v = 0.26 m/s",
+          "287.4 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 332.3,
+          "P_total_max_kW": 372.1,
+          "P_eletrica_motor_media_kW": [
+            57.4,
+            108.5,
+            105.5,
+            59.5
+          ],
+          "P_eixo_motor_media_kW": [
+            51,
+            97.6,
+            95,
+            53
+          ],
+          "P_eixo_motor_max_kW": [
+            67.2,
+            106.1,
+            104.7,
+            71.6
+          ],
+          "empuxo_motor_medio_N": [
+            2543,
+            3854,
+            3788,
+            2605
+          ],
+          "empuxo_dianteiro_N": 6397,
+          "empuxo_traseiro_N": 6393,
+          "diferenca_diant_menos_tras_N": 4,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 97.6,
+          "margem_motor_mais_carregado_frac": 0.036,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.3,
+          "theta_medio_graus": 0.03
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 41.4,
+          "alfa_max_graus": 9.45,
+          "margem_estol_min": 0.144,
+          "theta_min_graus": -10.1,
+          "theta_max_graus": 17.65,
+          "altitude_min_m": 59.8,
+          "altitude_max_m": 60.8,
+          "P_total_max_kW": 342.9,
+          "P_eixo_motor_max_kW": [
+            102.9,
+            104,
+            102,
+            94
+          ],
+          "fracao_tempo_saturado": [
+            0.001,
+            0.001,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 60.7,
+          "V_media_m_s": 50.4,
+          "profundor_equilibrio_graus": -0.04,
+          "profundor_frac_max": 0.002,
+          "profundor_desvio_graus": 4.5,
+          "alfa_medio_graus": 3.86,
+          "alfa_max_graus": 7.53,
+          "margem_estol_media": 0.496,
+          "margem_estol_min": 0.286,
+          "theta_medio_graus": 3.99,
+          "theta_desvio_graus": 2.136,
+          "theta_pp_primeiro_terco_graus": 8.608,
+          "theta_pp_ultimo_terco_graus": 9.93,
+          "crescimento_oscilacao": 1.15,
+          "q_rms_graus_s": 5.062,
+          "periodo_aparente_s": 2.7,
+          "altitude_pp_m": 2.35,
+          "P_total_media_kW": 111.7,
+          "P_eixo_motor_max_kW": [
+            65.2,
+            63.7,
+            69.3,
+            68
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 53.6,
+          "alfa_max_graus": 12.13,
+          "margem_estol_min": 0.026,
+          "theta_min_graus": -3.31,
+          "theta_max_graus": 11.07,
+          "altitude_min_m": 58.2,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 360.1,
+          "P_eixo_motor_max_kW": [
+            87.5,
+            90.3,
+            90.5,
+            80.1
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.26,
+          "v_impacto_max_m_s": 0.3,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.145,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.86,
+          "profundor_equilibrio_graus": 3.16,
+          "dCm_dalfa_por_rad": -0.452,
+          "dCL_dalfa_por_rad": 4.785,
+          "margem_estatica": 0.094,
+          "ponto_neutro_x_O_m": -0.069,
+          "CL_asa": 0.681,
+          "margem_estol": 0.496,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "fracao_empuxo_dianteiro": 0.5,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.5
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_max_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 9.93° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_frente_015.0",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem +0,15 m (CG à frente)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "carga": {
+          "deslocamentoCG_m": 0.15
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.082,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "188.4 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "275.2 s: Toque no solo: v = 0.31 m/s",
+          "277.4 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 338,
+          "P_total_max_kW": 352.1,
+          "P_eletrica_motor_media_kW": [
+            86,
+            86,
+            82.2,
+            82.2
+          ],
+          "P_eixo_motor_media_kW": [
+            77.4,
+            77.4,
+            74,
+            74
+          ],
+          "P_eixo_motor_max_kW": [
+            80.7,
+            80.7,
+            77.1,
+            77.1
+          ],
+          "empuxo_motor_medio_N": [
+            3195,
+            3195,
+            3099,
+            3099
+          ],
+          "empuxo_dianteiro_N": 6389,
+          "empuxo_traseiro_N": 6197,
+          "diferenca_diant_menos_tras_N": 192,
+          "fracao_empuxo_dianteiro": 0.508,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 77.4,
+          "margem_motor_mais_carregado_frac": 0.266,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.5,
+          "alfa_max_graus": 6.38,
+          "margem_estol_min": 0.312,
+          "theta_min_graus": -0.02,
+          "theta_max_graus": 6.36,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.5,
+          "P_total_max_kW": 352.8,
+          "P_eixo_motor_max_kW": [
+            85.8,
+            85.8,
+            77.2,
+            77.2
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.7,
+          "V_media_m_s": 50.2,
+          "profundor_equilibrio_graus": -0.99,
+          "profundor_frac_max": 0.039,
+          "profundor_desvio_graus": 0.26,
+          "alfa_medio_graus": 4.13,
+          "alfa_max_graus": 4.19,
+          "margem_estol_media": 0.48,
+          "margem_estol_min": 0.477,
+          "theta_medio_graus": 4.13,
+          "theta_desvio_graus": 0.122,
+          "theta_pp_primeiro_terco_graus": 0.565,
+          "theta_pp_ultimo_terco_graus": 0,
+          "crescimento_oscilacao": 0,
+          "q_rms_graus_s": 0.025,
+          "periodo_aparente_s": null,
+          "altitude_pp_m": 0.11,
+          "P_total_media_kW": 115.9,
+          "P_eixo_motor_max_kW": [
+            51.5,
+            51.5,
+            52.7,
+            52.7
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 45.9,
+          "alfa_max_graus": 9.83,
+          "margem_estol_min": 0.123,
+          "theta_min_graus": -9.51,
+          "theta_max_graus": 19.1,
+          "altitude_min_m": 58.6,
+          "altitude_max_m": 60.1,
+          "P_total_max_kW": 356,
+          "P_eixo_motor_max_kW": [
+            108.8,
+            108.8,
+            96.2,
+            96.2
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.296,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.95,
+          "profundor_equilibrio_graus": 2.07,
+          "dCm_dalfa_por_rad": -0.554,
+          "dCL_dalfa_por_rad": 4.788,
+          "margem_estatica": 0.116,
+          "ponto_neutro_x_O_m": -0.072,
+          "CL_asa": 0.688,
+          "margem_estol": 0.491,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            77.3,
+            77.3,
+            73.9,
+            73.9
+          ],
+          "fracao_empuxo_dianteiro": 0.508,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.508
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": true,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_frente_015_potencia_motores.svg"
+      ],
+      "observacoes": "Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_frente_015.1",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem +0,15 m (CG à frente)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "carga": {
+          "deslocamentoCG_m": 0.15
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.082,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "193.7 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "281.5 s: Toque no solo: v = 0.31 m/s",
+          "283.7 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 333.3,
+          "P_total_max_kW": 356.6,
+          "P_eletrica_motor_media_kW": [
+            75.8,
+            94,
+            88.9,
+            73.1
+          ],
+          "P_eixo_motor_media_kW": [
+            68.3,
+            84.6,
+            80,
+            65.8
+          ],
+          "P_eixo_motor_max_kW": [
+            76.3,
+            89.9,
+            85,
+            74.1
+          ],
+          "empuxo_motor_medio_N": [
+            2973,
+            3423,
+            3300,
+            2902
+          ],
+          "empuxo_dianteiro_N": 6396,
+          "empuxo_traseiro_N": 6203,
+          "diferenca_diant_menos_tras_N": 194,
+          "fracao_empuxo_dianteiro": 0.508,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 84.6,
+          "margem_motor_mais_carregado_frac": 0.183,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.28,
+          "theta_medio_graus": 0.02
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.8,
+          "alfa_max_graus": 7.88,
+          "margem_estol_min": 0.219,
+          "theta_min_graus": -1.87,
+          "theta_max_graus": 8.78,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 344.2,
+          "P_eixo_motor_max_kW": [
+            92.8,
+            91.8,
+            82.2,
+            76.1
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.9,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": -1.03,
+          "profundor_frac_max": 0.041,
+          "profundor_desvio_graus": 2.23,
+          "alfa_medio_graus": 4.05,
+          "alfa_max_graus": 5.91,
+          "margem_estol_media": 0.485,
+          "margem_estol_min": 0.379,
+          "theta_medio_graus": 4.11,
+          "theta_desvio_graus": 1.055,
+          "theta_pp_primeiro_terco_graus": 4.141,
+          "theta_pp_ultimo_terco_graus": 4.823,
+          "crescimento_oscilacao": 1.16,
+          "q_rms_graus_s": 2.556,
+          "periodo_aparente_s": 2.5,
+          "altitude_pp_m": 1.09,
+          "P_total_media_kW": 113.8,
+          "P_eixo_motor_max_kW": [
+            49.3,
+            49.6,
+            49.6,
+            50.4
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 51.5,
+          "alfa_max_graus": 11.01,
+          "margem_estol_min": 0.069,
+          "theta_min_graus": -0.9,
+          "theta_max_graus": 13.42,
+          "altitude_min_m": 58.8,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 409,
+          "P_eixo_motor_max_kW": [
+            107,
+            97.3,
+            89.6,
+            107
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0.001,
+            0.001,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.33,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.213,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.95,
+          "profundor_equilibrio_graus": 2.07,
+          "dCm_dalfa_por_rad": -0.554,
+          "dCL_dalfa_por_rad": 4.788,
+          "margem_estatica": 0.116,
+          "ponto_neutro_x_O_m": -0.072,
+          "CL_asa": 0.688,
+          "margem_estol": 0.491,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            77.3,
+            77.3,
+            73.9,
+            73.9
+          ],
+          "fracao_empuxo_dianteiro": 0.508,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.508
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_frente_015_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 4.823° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_frente_015.2",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem +0,15 m (CG à frente)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "carga": {
+          "deslocamentoCG_m": 0.15
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.082,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "196.1 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "285.2 s: Toque no solo: v = 0.27 m/s",
+          "287.4 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 332.1,
+          "P_total_max_kW": 372.3,
+          "P_eletrica_motor_media_kW": [
+            59.4,
+            110,
+            103,
+            58.3
+          ],
+          "P_eixo_motor_media_kW": [
+            52.9,
+            99,
+            92.7,
+            51.9
+          ],
+          "P_eixo_motor_max_kW": [
+            68.4,
+            106.4,
+            100.9,
+            69.3
+          ],
+          "empuxo_motor_medio_N": [
+            2605,
+            3888,
+            3728,
+            2572
+          ],
+          "empuxo_dianteiro_N": 6493,
+          "empuxo_traseiro_N": 6300,
+          "diferenca_diant_menos_tras_N": 193,
+          "fracao_empuxo_dianteiro": 0.508,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 99,
+          "margem_motor_mais_carregado_frac": 0.033,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.9,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.3,
+          "theta_medio_graus": 0.03
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 41.4,
+          "alfa_max_graus": 9.42,
+          "margem_estol_min": 0.146,
+          "theta_min_graus": -10.12,
+          "theta_max_graus": 17.67,
+          "altitude_min_m": 59.8,
+          "altitude_max_m": 60.7,
+          "P_total_max_kW": 343.3,
+          "P_eixo_motor_max_kW": [
+            102.9,
+            104,
+            98.2,
+            91.6
+          ],
+          "fracao_tempo_saturado": [
+            0.001,
+            0.001,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 60.7,
+          "V_media_m_s": 50.4,
+          "profundor_equilibrio_graus": -1.13,
+          "profundor_frac_max": 0.045,
+          "profundor_desvio_graus": 4.48,
+          "alfa_medio_graus": 3.95,
+          "alfa_max_graus": 7.61,
+          "margem_estol_media": 0.491,
+          "margem_estol_min": 0.282,
+          "theta_medio_graus": 4.08,
+          "theta_desvio_graus": 2.132,
+          "theta_pp_primeiro_terco_graus": 8.557,
+          "theta_pp_ultimo_terco_graus": 9.913,
+          "crescimento_oscilacao": 1.16,
+          "q_rms_graus_s": 5.049,
+          "periodo_aparente_s": 2.7,
+          "altitude_pp_m": 2.36,
+          "P_total_media_kW": 112.1,
+          "P_eixo_motor_max_kW": [
+            65.4,
+            63.9,
+            69.9,
+            68.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 53.5,
+          "alfa_max_graus": 12.13,
+          "margem_estol_min": 0.026,
+          "theta_min_graus": -3.26,
+          "theta_max_graus": 11.14,
+          "altitude_min_m": 58.2,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 360.2,
+          "P_eixo_motor_max_kW": [
+            87.7,
+            94.8,
+            90.7,
+            79.3
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.27,
+          "v_impacto_max_m_s": 0.3,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.158,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.95,
+          "profundor_equilibrio_graus": 2.07,
+          "dCm_dalfa_por_rad": -0.554,
+          "dCL_dalfa_por_rad": 4.788,
+          "margem_estatica": 0.116,
+          "ponto_neutro_x_O_m": -0.072,
+          "CL_asa": 0.688,
+          "margem_estol": 0.491,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            77.3,
+            77.3,
+            73.9,
+            73.9
+          ],
+          "fracao_empuxo_dianteiro": 0.508,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.508
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_frente_015_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 9.913° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_tras_015.0",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem −0,15 m (CG atrás)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "carga": {
+          "deslocamentoCG_m": -0.15
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.031,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "188.5 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "275.3 s: Toque no solo: v = 0.31 m/s",
+          "277.5 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 338,
+          "P_total_max_kW": 352.1,
+          "P_eletrica_motor_media_kW": [
+            82.3,
+            82.3,
+            86,
+            86
+          ],
+          "P_eixo_motor_media_kW": [
+            74,
+            74,
+            77.4,
+            77.4
+          ],
+          "P_eixo_motor_max_kW": [
+            77.1,
+            77.2,
+            80.7,
+            80.7
+          ],
+          "empuxo_motor_medio_N": [
+            3100,
+            3100,
+            3193,
+            3193
+          ],
+          "empuxo_dianteiro_N": 6201,
+          "empuxo_traseiro_N": 6386,
+          "diferenca_diant_menos_tras_N": -186,
+          "fracao_empuxo_dianteiro": 0.493,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 77.4,
+          "margem_motor_mais_carregado_frac": 0.267,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.5,
+          "alfa_max_graus": 6.17,
+          "margem_estol_min": 0.311,
+          "theta_min_graus": -0.02,
+          "theta_max_graus": 6.16,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 352.8,
+          "P_eixo_motor_max_kW": [
+            82.2,
+            82.2,
+            80.8,
+            80.8
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.7,
+          "V_media_m_s": 50.2,
+          "profundor_equilibrio_graus": 1.11,
+          "profundor_frac_max": 0.044,
+          "profundor_desvio_graus": 0.24,
+          "alfa_medio_graus": 3.97,
+          "alfa_max_graus": 4.03,
+          "margem_estol_media": 0.489,
+          "margem_estol_min": 0.486,
+          "theta_medio_graus": 3.97,
+          "theta_desvio_graus": 0.139,
+          "theta_pp_primeiro_terco_graus": 0.645,
+          "theta_pp_ultimo_terco_graus": 0.001,
+          "crescimento_oscilacao": 0,
+          "q_rms_graus_s": 0.033,
+          "periodo_aparente_s": 36.5,
+          "altitude_pp_m": 0.16,
+          "P_total_media_kW": 115.3,
+          "P_eixo_motor_max_kW": [
+            51.3,
+            51.3,
+            52,
+            52
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 46,
+          "alfa_max_graus": 9.79,
+          "margem_estol_min": 0.125,
+          "theta_min_graus": -9.2,
+          "theta_max_graus": 18.86,
+          "altitude_min_m": 58.5,
+          "altitude_max_m": 60.1,
+          "P_total_max_kW": 352.7,
+          "P_eixo_motor_max_kW": [
+            104.3,
+            104.3,
+            99.7,
+            99.7
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.274,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.77,
+          "profundor_equilibrio_graus": 4.28,
+          "dCm_dalfa_por_rad": -0.35,
+          "dCL_dalfa_por_rad": 4.782,
+          "margem_estatica": 0.073,
+          "ponto_neutro_x_O_m": -0.066,
+          "CL_asa": 0.674,
+          "margem_estol": 0.501,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            73.9,
+            73.9,
+            77.3,
+            77.3
+          ],
+          "fracao_empuxo_dianteiro": 0.493,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.493
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": true,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_tras_015_potencia_motores.svg"
+      ],
+      "observacoes": "Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_tras_015.1",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem −0,15 m (CG atrás)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "carga": {
+          "deslocamentoCG_m": -0.15
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.031,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "193.8 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "281.6 s: Toque no solo: v = 0.31 m/s",
+          "283.8 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 333.3,
+          "P_total_max_kW": 356.6,
+          "P_eletrica_motor_media_kW": [
+            72.7,
+            89.5,
+            92.2,
+            77.3
+          ],
+          "P_eixo_motor_media_kW": [
+            65.4,
+            80.6,
+            83,
+            69.5
+          ],
+          "P_eixo_motor_max_kW": [
+            73,
+            85.7,
+            88.1,
+            78.1
+          ],
+          "empuxo_motor_medio_N": [
+            2891,
+            3316,
+            3382,
+            3009
+          ],
+          "empuxo_dianteiro_N": 6208,
+          "empuxo_traseiro_N": 6391,
+          "diferenca_diant_menos_tras_N": -184,
+          "fracao_empuxo_dianteiro": 0.493,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 83,
+          "margem_motor_mais_carregado_frac": 0.199,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.28,
+          "theta_medio_graus": 0.02
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.8,
+          "alfa_max_graus": 7.93,
+          "margem_estol_min": 0.217,
+          "theta_min_graus": -1.85,
+          "theta_max_graus": 8.81,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.3,
+          "P_total_max_kW": 344.1,
+          "P_eixo_motor_max_kW": [
+            89.4,
+            87.6,
+            85.3,
+            80
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.9,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": 1.1,
+          "profundor_frac_max": 0.043,
+          "profundor_desvio_graus": 2.27,
+          "alfa_medio_graus": 3.88,
+          "alfa_max_graus": 5.73,
+          "margem_estol_media": 0.495,
+          "margem_estol_min": 0.389,
+          "theta_medio_graus": 3.94,
+          "theta_desvio_graus": 1.064,
+          "theta_pp_primeiro_terco_graus": 4.215,
+          "theta_pp_ultimo_terco_graus": 4.853,
+          "crescimento_oscilacao": 1.15,
+          "q_rms_graus_s": 2.562,
+          "periodo_aparente_s": 2.5,
+          "altitude_pp_m": 1.09,
+          "P_total_media_kW": 113.1,
+          "P_eixo_motor_max_kW": [
+            49.2,
+            49.5,
+            49.1,
+            49.8
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 51.6,
+          "alfa_max_graus": 11,
+          "margem_estol_min": 0.07,
+          "theta_min_graus": -0.87,
+          "theta_max_graus": 13.44,
+          "altitude_min_m": 58.7,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 425.7,
+          "P_eixo_motor_max_kW": [
+            106.5,
+            89.5,
+            92.9,
+            107.5
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0.002,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.185,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.77,
+          "profundor_equilibrio_graus": 4.28,
+          "dCm_dalfa_por_rad": -0.35,
+          "dCL_dalfa_por_rad": 4.782,
+          "margem_estatica": 0.073,
+          "ponto_neutro_x_O_m": -0.066,
+          "CL_asa": 0.674,
+          "margem_estol": 0.501,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            73.9,
+            73.9,
+            77.3,
+            77.3
+          ],
+          "fracao_empuxo_dianteiro": 0.493,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.493
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_tras_015_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 4.853° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_tras_015.2",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem −0,15 m (CG atrás)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "carga": {
+          "deslocamentoCG_m": -0.15
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.031,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "196.1 s: Transição: lei de pairar assume (V_ar = 22.8 m/s)",
+          "285.3 s: Toque no solo: v = 0.30 m/s",
+          "287.5 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 332.2,
+          "P_total_max_kW": 372,
+          "P_eletrica_motor_media_kW": [
+            56.1,
+            106,
+            107.2,
+            61.4
+          ],
+          "P_eixo_motor_media_kW": [
+            49.8,
+            95.4,
+            96.5,
+            54.8
+          ],
+          "P_eixo_motor_max_kW": [
+            66.1,
+            105.1,
+            106,
+            74
+          ],
+          "empuxo_motor_medio_N": [
+            2504,
+            3798,
+            3826,
+            2660
+          ],
+          "empuxo_dianteiro_N": 6302,
+          "empuxo_traseiro_N": 6486,
+          "diferenca_diant_menos_tras_N": -184,
+          "fracao_empuxo_dianteiro": 0.493,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 96.5,
+          "margem_motor_mais_carregado_frac": 0.037,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.9,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.3,
+          "theta_medio_graus": 0.04
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 41.4,
+          "alfa_max_graus": 9.49,
+          "margem_estol_min": 0.142,
+          "theta_min_graus": -10.05,
+          "theta_max_graus": 17.64,
+          "altitude_min_m": 59.8,
+          "altitude_max_m": 60.8,
+          "P_total_max_kW": 342.7,
+          "P_eixo_motor_max_kW": [
+            102.9,
+            103.4,
+            103.9,
+            96.2
+          ],
+          "fracao_tempo_saturado": [
+            0.001,
+            0.001,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 60.7,
+          "V_media_m_s": 50.4,
+          "profundor_equilibrio_graus": 1.07,
+          "profundor_frac_max": 0.042,
+          "profundor_desvio_graus": 4.57,
+          "alfa_medio_graus": 3.78,
+          "alfa_max_graus": 7.44,
+          "margem_estol_media": 0.501,
+          "margem_estol_min": 0.291,
+          "theta_medio_graus": 3.91,
+          "theta_desvio_graus": 2.141,
+          "theta_pp_primeiro_terco_graus": 8.661,
+          "theta_pp_ultimo_terco_graus": 9.972,
+          "crescimento_oscilacao": 1.15,
+          "q_rms_graus_s": 5.079,
+          "periodo_aparente_s": 2.7,
+          "altitude_pp_m": 2.37,
+          "P_total_media_kW": 111.6,
+          "P_eixo_motor_max_kW": [
+            64.9,
+            63.4,
+            68.8,
+            67.4
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 53.7,
+          "alfa_max_graus": 12.13,
+          "margem_estol_min": 0.026,
+          "theta_min_graus": -3.36,
+          "theta_max_graus": 11,
+          "altitude_min_m": 58.1,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 360.1,
+          "P_eixo_motor_max_kW": [
+            86.2,
+            87.7,
+            91.4,
+            81.2
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.3,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.136,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.77,
+          "profundor_equilibrio_graus": 4.28,
+          "dCm_dalfa_por_rad": -0.35,
+          "dCL_dalfa_por_rad": 4.782,
+          "margem_estatica": 0.073,
+          "ponto_neutro_x_O_m": -0.066,
+          "CL_asa": 0.674,
+          "margem_estol": 0.501,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            73.9,
+            73.9,
+            77.3,
+            77.3
+          ],
+          "fracao_empuxo_dianteiro": 0.493,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.493
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_tras_015_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 9.972° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_frente_030.0",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem +0,30 m (extremo à frente)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "carga": {
+          "deslocamentoCG_m": 0.3
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.107,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "188.3 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "275.1 s: Toque no solo: v = 0.31 m/s",
+          "277.3 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 338.1,
+          "P_total_max_kW": 352.2,
+          "P_eletrica_motor_media_kW": [
+            88,
+            88,
+            80.3,
+            80.3
+          ],
+          "P_eixo_motor_media_kW": [
+            79.2,
+            79.2,
+            72.3,
+            72.3
+          ],
+          "P_eixo_motor_max_kW": [
+            82.6,
+            82.6,
+            75.3,
+            75.3
+          ],
+          "empuxo_motor_medio_N": [
+            3242,
+            3242,
+            3051,
+            3051
+          ],
+          "empuxo_dianteiro_N": 6484,
+          "empuxo_traseiro_N": 6103,
+          "diferenca_diant_menos_tras_N": 381,
+          "fracao_empuxo_dianteiro": 0.515,
+          "motor_mais_carregado": 1,
+          "P_eixo_mais_carregado_kW": 79.2,
+          "margem_motor_mais_carregado_frac": 0.249,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.5,
+          "alfa_max_graus": 6.49,
+          "margem_estol_min": 0.313,
+          "theta_min_graus": -0.02,
+          "theta_max_graus": 6.47,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 352.9,
+          "P_eixo_motor_max_kW": [
+            87.7,
+            87.7,
+            75.5,
+            75.5
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.7,
+          "V_media_m_s": 50.2,
+          "profundor_equilibrio_graus": -2.05,
+          "profundor_frac_max": 0.081,
+          "profundor_desvio_graus": 0.28,
+          "alfa_medio_graus": 4.23,
+          "alfa_max_graus": 4.29,
+          "margem_estol_media": 0.475,
+          "margem_estol_min": 0.471,
+          "theta_medio_graus": 4.23,
+          "theta_desvio_graus": 0.129,
+          "theta_pp_primeiro_terco_graus": 0.601,
+          "theta_pp_ultimo_terco_graus": 0.001,
+          "crescimento_oscilacao": 0,
+          "q_rms_graus_s": 0.026,
+          "periodo_aparente_s": 36.5,
+          "altitude_pp_m": 0.1,
+          "P_total_media_kW": 116.5,
+          "P_eixo_motor_max_kW": [
+            51.6,
+            51.6,
+            53.1,
+            53.1
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 45.8,
+          "alfa_max_graus": 9.84,
+          "margem_estol_min": 0.122,
+          "theta_min_graus": -9.57,
+          "theta_max_graus": 19.13,
+          "altitude_min_m": 58.6,
+          "altitude_max_m": 60.1,
+          "P_total_max_kW": 357.7,
+          "P_eixo_motor_max_kW": [
+            109.4,
+            109.4,
+            94.6,
+            94.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.316,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 4.04,
+          "profundor_equilibrio_graus": 0.99,
+          "dCm_dalfa_por_rad": -0.656,
+          "dCL_dalfa_por_rad": 4.79,
+          "margem_estatica": 0.137,
+          "ponto_neutro_x_O_m": -0.075,
+          "CL_asa": 0.694,
+          "margem_estol": 0.486,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.5,
+          "P_eixo_motor_kW": [
+            79,
+            79,
+            72.2,
+            72.2
+          ],
+          "fracao_empuxo_dianteiro": 0.515,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.515
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": true,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_frente_030_potencia_motores.svg"
+      ],
+      "observacoes": "Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_frente_030.1",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem +0,30 m (extremo à frente)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "carga": {
+          "deslocamentoCG_m": 0.3
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.107,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "193.7 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "281.7 s: Toque no solo: v = 0.31 m/s",
+          "283.9 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 333.5,
+          "P_total_max_kW": 356.7,
+          "P_eletrica_motor_media_kW": [
+            77.4,
+            96.2,
+            87.2,
+            71.1
+          ],
+          "P_eixo_motor_media_kW": [
+            69.7,
+            86.6,
+            78.5,
+            64
+          ],
+          "P_eixo_motor_max_kW": [
+            77.9,
+            92,
+            83.5,
+            72.2
+          ],
+          "empuxo_motor_medio_N": [
+            3014,
+            3477,
+            3259,
+            2849
+          ],
+          "empuxo_dianteiro_N": 6490,
+          "empuxo_traseiro_N": 6108,
+          "diferenca_diant_menos_tras_N": 382,
+          "fracao_empuxo_dianteiro": 0.515,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 86.6,
+          "margem_motor_mais_carregado_frac": 0.164,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.28,
+          "theta_medio_graus": 0.02
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.8,
+          "alfa_max_graus": 7.86,
+          "margem_estol_min": 0.221,
+          "theta_min_graus": -1.87,
+          "theta_max_graus": 8.77,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 344.3,
+          "P_eixo_motor_max_kW": [
+            94.7,
+            93.8,
+            80.7,
+            74.3
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.9,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": -2.1,
+          "profundor_frac_max": 0.083,
+          "profundor_desvio_graus": 2.24,
+          "alfa_medio_graus": 4.13,
+          "alfa_max_graus": 6,
+          "margem_estol_media": 0.48,
+          "margem_estol_min": 0.373,
+          "theta_medio_graus": 4.19,
+          "theta_desvio_graus": 1.054,
+          "theta_pp_primeiro_terco_graus": 4.133,
+          "theta_pp_ultimo_terco_graus": 4.837,
+          "crescimento_oscilacao": 1.17,
+          "q_rms_graus_s": 2.556,
+          "periodo_aparente_s": 2.5,
+          "altitude_pp_m": 1.11,
+          "P_total_media_kW": 114.3,
+          "P_eixo_motor_max_kW": [
+            49.3,
+            49.7,
+            50,
+            50.9
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 51.4,
+          "alfa_max_graus": 11.02,
+          "margem_estol_min": 0.069,
+          "theta_min_graus": -5.83,
+          "theta_max_graus": 13.64,
+          "altitude_min_m": 58.3,
+          "altitude_max_m": 60.9,
+          "P_total_max_kW": 438.8,
+          "P_eixo_motor_max_kW": [
+            106.7,
+            107.2,
+            93.4,
+            107
+          ],
+          "fracao_tempo_saturado": [
+            0.015,
+            0.016,
+            0.016,
+            0.016
+          ],
+          "fracao_tempo_bateria_limitada": 0.016
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.33,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.267,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 4.04,
+          "profundor_equilibrio_graus": 0.99,
+          "dCm_dalfa_por_rad": -0.656,
+          "dCL_dalfa_por_rad": 4.79,
+          "margem_estatica": 0.137,
+          "ponto_neutro_x_O_m": -0.075,
+          "CL_asa": 0.694,
+          "margem_estol": 0.486,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.5,
+          "P_eixo_motor_kW": [
+            79,
+            79,
+            72.2,
+            72.2
+          ],
+          "fracao_empuxo_dianteiro": 0.515,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.515
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_frente_030_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 4.837° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_frente_030.2",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem +0,30 m (extremo à frente)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "carga": {
+          "deslocamentoCG_m": 0.3
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.107,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "196.0 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "285.0 s: Toque no solo: v = 0.28 m/s",
+          "287.2 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 331.8,
+          "P_total_max_kW": 372.3,
+          "P_eletrica_motor_media_kW": [
+            61.7,
+            111.1,
+            100.1,
+            57.5
+          ],
+          "P_eixo_motor_media_kW": [
+            55.1,
+            100,
+            90.1,
+            51.1
+          ],
+          "P_eixo_motor_max_kW": [
+            69.9,
+            107.7,
+            97.5,
+            67.4
+          ],
+          "empuxo_motor_medio_N": [
+            2673,
+            3915,
+            3662,
+            2546
+          ],
+          "empuxo_dianteiro_N": 6588,
+          "empuxo_traseiro_N": 6207,
+          "diferenca_diant_menos_tras_N": 381,
+          "fracao_empuxo_dianteiro": 0.515,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 100,
+          "margem_motor_mais_carregado_frac": 0.021,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.9,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.3,
+          "theta_medio_graus": 0.03
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 41.4,
+          "alfa_max_graus": 9.38,
+          "margem_estol_min": 0.148,
+          "theta_min_graus": -10.16,
+          "theta_max_graus": 17.69,
+          "altitude_min_m": 59.8,
+          "altitude_max_m": 60.7,
+          "P_total_max_kW": 343.7,
+          "P_eixo_motor_max_kW": [
+            103,
+            105.1,
+            94.6,
+            89.4
+          ],
+          "fracao_tempo_saturado": [
+            0.001,
+            0.001,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 60.7,
+          "V_media_m_s": 50.4,
+          "profundor_equilibrio_graus": -2.24,
+          "profundor_frac_max": 0.089,
+          "profundor_desvio_graus": 4.5,
+          "alfa_medio_graus": 4.03,
+          "alfa_max_graus": 7.7,
+          "margem_estol_media": 0.486,
+          "margem_estol_min": 0.276,
+          "theta_medio_graus": 4.17,
+          "theta_desvio_graus": 2.128,
+          "theta_pp_primeiro_terco_graus": 8.547,
+          "theta_pp_ultimo_terco_graus": 9.924,
+          "crescimento_oscilacao": 1.16,
+          "q_rms_graus_s": 5.039,
+          "periodo_aparente_s": 2.7,
+          "altitude_pp_m": 2.35,
+          "P_total_media_kW": 112.5,
+          "P_eixo_motor_max_kW": [
+            65.7,
+            64.3,
+            70.6,
+            69.3
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 53.3,
+          "alfa_max_graus": 12.05,
+          "margem_estol_min": 0.029,
+          "theta_min_graus": -3.25,
+          "theta_max_graus": 11.21,
+          "altitude_min_m": 58.2,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 360.3,
+          "P_eixo_motor_max_kW": [
+            85.9,
+            97.6,
+            89.8,
+            78.7
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.28,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.168,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 4.04,
+          "profundor_equilibrio_graus": 0.99,
+          "dCm_dalfa_por_rad": -0.656,
+          "dCL_dalfa_por_rad": 4.79,
+          "margem_estatica": 0.137,
+          "ponto_neutro_x_O_m": -0.075,
+          "CL_asa": 0.694,
+          "margem_estol": 0.486,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.5,
+          "P_eixo_motor_kW": [
+            79,
+            79,
+            72.2,
+            72.2
+          ],
+          "fracao_empuxo_dianteiro": 0.515,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.515
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_frente_030_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 9.924° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_tras_030.0",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem −0,30 m (extremo atrás)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "carga": {
+          "deslocamentoCG_m": -0.3
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.005,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "188.6 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "275.3 s: Toque no solo: v = 0.31 m/s",
+          "277.5 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 338,
+          "P_total_max_kW": 352.2,
+          "P_eletrica_motor_media_kW": [
+            80.4,
+            80.4,
+            87.9,
+            87.9
+          ],
+          "P_eixo_motor_media_kW": [
+            72.3,
+            72.3,
+            79.1,
+            79.1
+          ],
+          "P_eixo_motor_max_kW": [
+            75.4,
+            75.4,
+            82.5,
+            82.5
+          ],
+          "empuxo_motor_medio_N": [
+            3053,
+            3053,
+            3240,
+            3240
+          ],
+          "empuxo_dianteiro_N": 6106,
+          "empuxo_traseiro_N": 6481,
+          "diferenca_diant_menos_tras_N": -374,
+          "fracao_empuxo_dianteiro": 0.485,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 79.1,
+          "margem_motor_mais_carregado_frac": 0.25,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.5,
+          "alfa_max_graus": 6.11,
+          "margem_estol_min": 0.31,
+          "theta_min_graus": -0.02,
+          "theta_max_graus": 6.06,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 352.9,
+          "P_eixo_motor_max_kW": [
+            80.4,
+            80.4,
+            82.6,
+            82.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.7,
+          "V_media_m_s": 50.2,
+          "profundor_equilibrio_graus": 2.18,
+          "profundor_frac_max": 0.086,
+          "profundor_desvio_graus": 0.23,
+          "alfa_medio_graus": 3.88,
+          "alfa_max_graus": 3.94,
+          "margem_estol_media": 0.495,
+          "margem_estol_min": 0.491,
+          "theta_medio_graus": 3.88,
+          "theta_desvio_graus": 0.135,
+          "theta_pp_primeiro_terco_graus": 0.614,
+          "theta_pp_ultimo_terco_graus": 0.001,
+          "crescimento_oscilacao": 0,
+          "q_rms_graus_s": 0.031,
+          "periodo_aparente_s": 36.5,
+          "altitude_pp_m": 0.17,
+          "P_total_media_kW": 115.1,
+          "P_eixo_motor_max_kW": [
+            51.2,
+            51.2,
+            51.6,
+            51.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 46,
+          "alfa_max_graus": 9.76,
+          "margem_estol_min": 0.126,
+          "theta_min_graus": -9.1,
+          "theta_max_graus": 18.85,
+          "altitude_min_m": 58.4,
+          "altitude_max_m": 60.1,
+          "P_total_max_kW": 351.2,
+          "P_eixo_motor_max_kW": [
+            102.4,
+            102.4,
+            101.6,
+            101.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.272,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.67,
+          "profundor_equilibrio_graus": 5.45,
+          "dCm_dalfa_por_rad": -0.248,
+          "dCL_dalfa_por_rad": 4.78,
+          "margem_estatica": 0.052,
+          "ponto_neutro_x_O_m": -0.063,
+          "CL_asa": 0.667,
+          "margem_estol": 0.506,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.5,
+          "P_eixo_motor_kW": [
+            72.2,
+            72.2,
+            79,
+            79
+          ],
+          "fracao_empuxo_dianteiro": 0.485,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.485
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": true,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_tras_030_potencia_motores.svg"
+      ],
+      "observacoes": "Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_tras_030.1",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem −0,30 m (extremo atrás)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "carga": {
+          "deslocamentoCG_m": -0.3
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.005,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "193.8 s: Transição: lei de pairar assume (V_ar = 22.9 m/s)",
+          "281.6 s: Toque no solo: v = 0.31 m/s",
+          "283.8 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 333.3,
+          "P_total_max_kW": 356.7,
+          "P_eletrica_motor_media_kW": [
+            71.2,
+            87.4,
+            93.9,
+            79.3
+          ],
+          "P_eixo_motor_media_kW": [
+            64,
+            78.6,
+            84.5,
+            71.4
+          ],
+          "P_eixo_motor_max_kW": [
+            71.3,
+            83.7,
+            89.6,
+            80.1
+          ],
+          "empuxo_motor_medio_N": [
+            2850,
+            3263,
+            3423,
+            3063
+          ],
+          "empuxo_dianteiro_N": 6113,
+          "empuxo_traseiro_N": 6486,
+          "diferenca_diant_menos_tras_N": -372,
+          "fracao_empuxo_dianteiro": 0.485,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 84.5,
+          "margem_motor_mais_carregado_frac": 0.186,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.28,
+          "theta_medio_graus": 0.02
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 40.8,
+          "alfa_max_graus": 7.96,
+          "margem_estol_min": 0.215,
+          "theta_min_graus": -1.84,
+          "theta_max_graus": 8.83,
+          "altitude_min_m": 59.9,
+          "altitude_max_m": 60.3,
+          "P_total_max_kW": 344.2,
+          "P_eixo_motor_max_kW": [
+            87.8,
+            85.6,
+            86.8,
+            82.1
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 59.9,
+          "V_media_m_s": 50.3,
+          "profundor_equilibrio_graus": 2.18,
+          "profundor_frac_max": 0.086,
+          "profundor_desvio_graus": 2.33,
+          "alfa_medio_graus": 3.79,
+          "alfa_max_graus": 5.63,
+          "margem_estol_media": 0.5,
+          "margem_estol_min": 0.395,
+          "theta_medio_graus": 3.85,
+          "theta_desvio_graus": 1.069,
+          "theta_pp_primeiro_terco_graus": 4.269,
+          "theta_pp_ultimo_terco_graus": 4.872,
+          "crescimento_oscilacao": 1.14,
+          "q_rms_graus_s": 2.568,
+          "periodo_aparente_s": 2.5,
+          "altitude_pp_m": 1.1,
+          "P_total_media_kW": 113,
+          "P_eixo_motor_max_kW": [
+            49.3,
+            49.5,
+            48.9,
+            49.6
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 51.6,
+          "alfa_max_graus": 11,
+          "margem_estol_min": 0.07,
+          "theta_min_graus": -0.87,
+          "theta_max_graus": 15.96,
+          "altitude_min_m": 58.7,
+          "altitude_max_m": 60.4,
+          "P_total_max_kW": 352.7,
+          "P_eixo_motor_max_kW": [
+            105.9,
+            92.3,
+            94.6,
+            105.7
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0.001,
+            0.001,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.31,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.173,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.67,
+          "profundor_equilibrio_graus": 5.45,
+          "dCm_dalfa_por_rad": -0.248,
+          "dCL_dalfa_por_rad": 4.78,
+          "margem_estatica": 0.052,
+          "ponto_neutro_x_O_m": -0.063,
+          "CL_asa": 0.667,
+          "margem_estol": 0.506,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.5,
+          "P_eixo_motor_kW": [
+            72.2,
+            72.2,
+            79,
+            79
+          ],
+          "fracao_empuxo_dianteiro": 0.485,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.485
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_tras_030_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 4.872° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.cg_tras_030.2",
+      "nome": "Cargas: peso máximo, ocupantes/bagagem −0,30 m (extremo atrás)",
+      "pedido": "Pairar a 10 m por 30 s, transição, 3 km de cruzeiro, volta a pairar e pouso; medir potência e empuxo por motor, profundor, α, margem de estol, oscilação de arfagem, CG e margem estática.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "carga": {
+          "deslocamentoCG_m": -0.3
+        },
+        "altitude_pairar_CG_m": 10,
+        "altitude_cruzeiro_CG_m": 60,
+        "V_cruzeiro_m_s": 50,
+        "semente": 20261211
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "cg_O_m": [
+          0.005,
+          -0.143,
+          0
+        ],
+        "eventos": [
+          "68.8 s: Asa aberta: início da aceleração",
+          "196.1 s: Transição: lei de pairar assume (V_ar = 22.8 m/s)",
+          "285.3 s: Toque no solo: v = 0.30 m/s",
+          "287.5 s: Missão concluída"
+        ],
+        "decolou": true,
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 331.8,
+          "P_total_max_kW": 372,
+          "P_eletrica_motor_media_kW": [
+            55.3,
+            103,
+            108.2,
+            63.8
+          ],
+          "P_eixo_motor_media_kW": [
+            49,
+            92.7,
+            97.4,
+            57.1
+          ],
+          "P_eixo_motor_max_kW": [
+            65.2,
+            102,
+            106.5,
+            76.5
+          ],
+          "empuxo_motor_medio_N": [
+            2481,
+            3727,
+            3849,
+            2731
+          ],
+          "empuxo_dianteiro_N": 6208,
+          "empuxo_traseiro_N": 6580,
+          "diferenca_diant_menos_tras_N": -372,
+          "fracao_empuxo_dianteiro": 0.485,
+          "motor_mais_carregado": 3,
+          "P_eixo_mais_carregado_kW": 97.4,
+          "margem_motor_mais_carregado_frac": 0.032,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.9,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.3,
+          "theta_medio_graus": 0.04
+        },
+        "transicao_cruzeiro": {
+          "duracao_s": 41.4,
+          "alfa_max_graus": 9.52,
+          "margem_estol_min": 0.14,
+          "theta_min_graus": -10.02,
+          "theta_max_graus": 17.62,
+          "altitude_min_m": 59.8,
+          "altitude_max_m": 60.8,
+          "P_total_max_kW": 342.5,
+          "P_eixo_motor_max_kW": [
+            102.9,
+            103.4,
+            103.9,
+            97.9
+          ],
+          "fracao_tempo_saturado": [
+            0.001,
+            0.001,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "cruzeiro": {
+          "duracao_s": 60.7,
+          "V_media_m_s": 50.4,
+          "profundor_equilibrio_graus": 2.18,
+          "profundor_frac_max": 0.086,
+          "profundor_desvio_graus": 4.7,
+          "alfa_medio_graus": 3.69,
+          "alfa_max_graus": 7.36,
+          "margem_estol_media": 0.505,
+          "margem_estol_min": 0.295,
+          "theta_medio_graus": 3.82,
+          "theta_desvio_graus": 2.145,
+          "theta_pp_primeiro_terco_graus": 8.739,
+          "theta_pp_ultimo_terco_graus": 10.013,
+          "crescimento_oscilacao": 1.15,
+          "q_rms_graus_s": 5.101,
+          "periodo_aparente_s": 2.7,
+          "altitude_pp_m": 2.39,
+          "P_total_media_kW": 111.6,
+          "P_eixo_motor_max_kW": [
+            64.7,
+            63.2,
+            68.3,
+            66.9
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transicao_pairar": {
+          "duracao_s": 53.7,
+          "alfa_max_graus": 12.13,
+          "margem_estol_min": 0.026,
+          "theta_min_graus": -3.49,
+          "theta_max_graus": 10.93,
+          "altitude_min_m": 58.2,
+          "altitude_max_m": 60.6,
+          "P_total_max_kW": 360.2,
+          "P_eixo_motor_max_kW": [
+            85,
+            85,
+            93,
+            83.5
+          ],
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fracao_tempo_bateria_limitada": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.3,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "energia_total_kWh": 18.124,
+        "piloto_travado": null,
+        "margem_estatica_aero": {
+          "V_m_s": 50,
+          "alfa_equilibrio_graus": 3.67,
+          "profundor_equilibrio_graus": 5.45,
+          "dCm_dalfa_por_rad": -0.248,
+          "dCL_dalfa_por_rad": 4.78,
+          "margem_estatica": 0.052,
+          "ponto_neutro_x_O_m": -0.063,
+          "CL_asa": 0.667,
+          "margem_estol": 0.506,
+          "nota": "só aerodinâmica (asa+empenagem+corpo); a força normal dos rotores inclinados no cruzeiro não está incluída"
+        },
+        "necessidade_pairar_bateria_ilimitada": {
+          "P_total_kW": 337.5,
+          "P_eixo_motor_kW": [
+            72.2,
+            72.2,
+            79,
+            79
+          ],
+          "fracao_empuxo_dianteiro": 0.485,
+          "saturou": false
+        },
+        "fracao_empuxo_dianteiro_geometrica": 0.485
+      },
+      "esperado": {
+        "pairar": "perda ≤ 1 m, nenhum motor saturado > 2 % do tempo, bateria sem limitar",
+        "cruzeiro": "|profundor| ≤ 80 % do máx., margem de estol ≥ 0.2, θ pp ≤ 2° sem crescer",
+        "margem_estatica_min": 0.05,
+        "pouso": "normal, sem dano, v_toque ≤ 1.5 m/s"
+      },
+      "aprovado": false,
+      "criterio": "Todos os itens de \"esperado\" atendidos na missão completa (decolando do solo).",
+      "graficos": [
+        "resultados/corrigido/a20_t11_cg_tras_030_potencia_motores.svg"
+      ],
+      "observacoes": "Falhas: oscilação de arfagem 10.013° pp. Margem estática pela aerodinâmica (sem rotores).",
+      "semente": 20261211
+    },
+    {
+      "id": "11.resumo_cg",
+      "nome": "Cargas: CG, margem estática e potência por motor (bateria ilimitada)",
+      "pedido": "CG (cg_O_m) e margem estática de cada caso; motor mais carregado em pairar.",
+      "condicoes": {
+        "vento": "calmo",
+        "bateria": "ilimitada (diagnóstico de necessidade)",
+        "semente": 20261211
+      },
+      "medido": {
+        "leve": {
+          "massa_kg": 1153.8,
+          "cg_O_m": [
+            0.052,
+            -0.129,
+            -0.03
+          ],
+          "margem_estatica": 0.071,
+          "ponto_neutro_x_O_m": -0.043,
+          "profundor_equilibrio_aero_graus": 3.79,
+          "P_total_pairar_kW": 288.5,
+          "P_eixo_motor_kW": [
+            65.9,
+            62.7,
+            66.4,
+            63.2
+          ],
+          "motor_mais_carregado": 3,
+          "margem_motor_mais_carregado_frac": 0.396,
+          "saturou": false
+        },
+        "max": {
+          "massa_kg": 1281.8,
+          "cg_O_m": [
+            0.056,
+            -0.143,
+            0
+          ],
+          "margem_estatica": 0.094,
+          "ponto_neutro_x_O_m": -0.069,
+          "profundor_equilibrio_aero_graus": 3.16,
+          "P_total_pairar_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "motor_mais_carregado": 2,
+          "margem_motor_mais_carregado_frac": 0.313,
+          "saturou": false
+        },
+        "cg_frente_015": {
+          "massa_kg": 1281.8,
+          "cg_O_m": [
+            0.082,
+            -0.143,
+            0
+          ],
+          "margem_estatica": 0.116,
+          "ponto_neutro_x_O_m": -0.072,
+          "profundor_equilibrio_aero_graus": 2.07,
+          "P_total_pairar_kW": 337.4,
+          "P_eixo_motor_kW": [
+            77.3,
+            77.3,
+            73.9,
+            73.9
+          ],
+          "motor_mais_carregado": 2,
+          "margem_motor_mais_carregado_frac": 0.297,
+          "saturou": false
+        },
+        "cg_tras_015": {
+          "massa_kg": 1281.8,
+          "cg_O_m": [
+            0.031,
+            -0.143,
+            0
+          ],
+          "margem_estatica": 0.073,
+          "ponto_neutro_x_O_m": -0.066,
+          "profundor_equilibrio_aero_graus": 4.28,
+          "P_total_pairar_kW": 337.4,
+          "P_eixo_motor_kW": [
+            73.9,
+            73.9,
+            77.3,
+            77.3
+          ],
+          "motor_mais_carregado": 3,
+          "margem_motor_mais_carregado_frac": 0.298,
+          "saturou": false
+        },
+        "cg_frente_030": {
+          "massa_kg": 1281.8,
+          "cg_O_m": [
+            0.107,
+            -0.143,
+            0
+          ],
+          "margem_estatica": 0.137,
+          "ponto_neutro_x_O_m": -0.075,
+          "profundor_equilibrio_aero_graus": 0.99,
+          "P_total_pairar_kW": 337.5,
+          "P_eixo_motor_kW": [
+            79,
+            79,
+            72.2,
+            72.2
+          ],
+          "motor_mais_carregado": 1,
+          "margem_motor_mais_carregado_frac": 0.281,
+          "saturou": false
+        },
+        "cg_tras_030": {
+          "massa_kg": 1281.8,
+          "cg_O_m": [
+            0.005,
+            -0.143,
+            0
+          ],
+          "margem_estatica": 0.052,
+          "ponto_neutro_x_O_m": -0.063,
+          "profundor_equilibrio_aero_graus": 5.45,
+          "P_total_pairar_kW": 337.5,
+          "P_eixo_motor_kW": [
+            72.2,
+            72.2,
+            79,
+            79
+          ],
+          "motor_mais_carregado": 3,
+          "margem_motor_mais_carregado_frac": 0.282,
+          "saturou": false
+        }
+      },
+      "esperado": {
+        "margem_estatica_min": 0.05,
+        "motor_mais_carregado_P_eixo_max_kW": 110
+      },
+      "aprovado": true,
+      "criterio": "Margem estática ≥ 5 % c e nenhum motor saturado em pairar (potência pedida) em todos os casos.",
+      "graficos": [
+        "resultados/corrigido/a20_t11_motores_x_cg.svg"
+      ],
+      "observacoes": "Potência medida com a bateria ilimitada (C_max = 1000): mostra a necessidade mesmo quando a bateria real não a entrega.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.0.0.0",
+      "nome": "Altitude 0 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 0,
+        "T_ambiente_C": 15,
+        "rho": 1.224,
+        "altitude_densidade_m": 10,
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 15,
+        "rho": 1.224,
+        "altitude_densidade_m": 10,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 337.9,
+          "P_total_max_kW": 352.1,
+          "P_eletrica_motor_media_kW": [
+            84.1,
+            84.1,
+            84.1,
+            84.1
+          ],
+          "P_eixo_motor_media_kW": [
+            75.7,
+            75.7,
+            75.7,
+            75.7
+          ],
+          "P_eixo_motor_max_kW": [
+            78.9,
+            78.9,
+            78.9,
+            78.9
+          ],
+          "empuxo_motor_medio_N": [
+            3147,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 75.7,
+          "margem_motor_mais_carregado_frac": 0.282,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.7,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "P_eixo_motor_max_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.313,
+        "margem_motor_kW": 34.4,
+        "margem_bateria_frac": 0.27,
+        "margem_bateria_kW": 125,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.0.0.1",
+      "nome": "Altitude 0 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 0,
+        "T_ambiente_C": 15,
+        "rho": 1.224,
+        "altitude_densidade_m": 10,
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 15,
+        "rho": 1.224,
+        "altitude_densidade_m": 10,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 333.3,
+          "P_total_max_kW": 356.6,
+          "P_eletrica_motor_media_kW": [
+            74.3,
+            91.7,
+            90.6,
+            75.2
+          ],
+          "P_eixo_motor_media_kW": [
+            66.8,
+            82.6,
+            81.5,
+            67.7
+          ],
+          "P_eixo_motor_max_kW": [
+            74.6,
+            87.8,
+            86.5,
+            76.1
+          ],
+          "empuxo_motor_medio_N": [
+            2932,
+            3370,
+            3341,
+            2956
+          ],
+          "empuxo_dianteiro_N": 6302,
+          "empuxo_traseiro_N": 6297,
+          "diferenca_diant_menos_tras_N": 5,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 82.6,
+          "margem_motor_mais_carregado_frac": 0.202,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.28,
+          "theta_medio_graus": 0.02
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "P_eixo_motor_max_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.313,
+        "margem_motor_kW": 34.4,
+        "margem_bateria_frac": 0.27,
+        "margem_bateria_kW": 125,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.0.0.2",
+      "nome": "Altitude 0 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 0,
+        "T_ambiente_C": 15,
+        "rho": 1.224,
+        "altitude_densidade_m": 10,
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 15,
+        "rho": 1.224,
+        "altitude_densidade_m": 10,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.8 s: Toque no solo: v = 0.29 m/s",
+          "55.0 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 332.3,
+          "P_total_max_kW": 372.1,
+          "P_eletrica_motor_media_kW": [
+            57.4,
+            108.5,
+            105.5,
+            59.5
+          ],
+          "P_eixo_motor_media_kW": [
+            51,
+            97.6,
+            95,
+            53
+          ],
+          "P_eixo_motor_max_kW": [
+            67.2,
+            106.1,
+            104.7,
+            71.6
+          ],
+          "empuxo_motor_medio_N": [
+            2543,
+            3854,
+            3788,
+            2605
+          ],
+          "empuxo_dianteiro_N": 6397,
+          "empuxo_traseiro_N": 6393,
+          "diferenca_diant_menos_tras_N": 4,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 97.6,
+          "margem_motor_mais_carregado_frac": 0.036,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.11,
+          "phi_max_graus": 5.3,
+          "theta_medio_graus": 0.03
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.29,
+          "v_impacto_max_m_s": 0.33,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 337.4,
+          "P_eixo_motor_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "P_eixo_motor_max_kW": [
+            75.6,
+            75.6,
+            75.6,
+            75.6
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.313,
+        "margem_motor_kW": 34.4,
+        "margem_bateria_frac": 0.27,
+        "margem_bateria_kW": 125,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.0.20.0",
+      "nome": "Altitude 0 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 0,
+        "T_ambiente_C": 35,
+        "rho": 1.144,
+        "altitude_densidade_m": 704,
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 35,
+        "rho": 1.144,
+        "altitude_densidade_m": 704,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 349.4,
+          "P_total_max_kW": 364,
+          "P_eletrica_motor_media_kW": [
+            87,
+            87,
+            86.9,
+            86.9
+          ],
+          "P_eixo_motor_media_kW": [
+            78.3,
+            78.3,
+            78.3,
+            78.3
+          ],
+          "P_eixo_motor_max_kW": [
+            81.6,
+            81.6,
+            81.5,
+            81.5
+          ],
+          "empuxo_motor_medio_N": [
+            3147,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 78.3,
+          "margem_motor_mais_carregado_frac": 0.258,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.8,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 348.9,
+          "P_eixo_motor_kW": [
+            78.2,
+            78.2,
+            78.1,
+            78.1
+          ],
+          "P_eixo_motor_max_kW": [
+            78.2,
+            78.2,
+            78.1,
+            78.1
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.289,
+        "margem_motor_kW": 31.8,
+        "margem_bateria_frac": 0.245,
+        "margem_bateria_kW": 113.5,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.0.20.1",
+      "nome": "Altitude 0 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 0,
+        "T_ambiente_C": 35,
+        "rho": 1.144,
+        "altitude_densidade_m": 704,
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 35,
+        "rho": 1.144,
+        "altitude_densidade_m": 704,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 344.8,
+          "P_total_max_kW": 368.6,
+          "P_eletrica_motor_media_kW": [
+            77.4,
+            94.4,
+            93.2,
+            78.3
+          ],
+          "P_eixo_motor_media_kW": [
+            69.7,
+            84.9,
+            83.9,
+            70.5
+          ],
+          "P_eixo_motor_max_kW": [
+            77.5,
+            90,
+            88.8,
+            78.9
+          ],
+          "empuxo_motor_medio_N": [
+            2946,
+            3355,
+            3328,
+            2968
+          ],
+          "empuxo_dianteiro_N": 6301,
+          "empuxo_traseiro_N": 6296,
+          "diferenca_diant_menos_tras_N": 5,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 84.9,
+          "margem_motor_mais_carregado_frac": 0.182,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.9,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.2,
+          "theta_medio_graus": 0.02
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 348.9,
+          "P_eixo_motor_kW": [
+            78.2,
+            78.2,
+            78.1,
+            78.1
+          ],
+          "P_eixo_motor_max_kW": [
+            78.2,
+            78.2,
+            78.1,
+            78.1
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.289,
+        "margem_motor_kW": 31.8,
+        "margem_bateria_frac": 0.245,
+        "margem_bateria_kW": 113.5,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.0.20.2",
+      "nome": "Altitude 0 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 0,
+        "T_ambiente_C": 35,
+        "rho": 1.144,
+        "altitude_densidade_m": 704,
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 35,
+        "rho": 1.144,
+        "altitude_densidade_m": 704,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.8 s: Toque no solo: v = 0.30 m/s",
+          "55.0 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 342.6,
+          "P_total_max_kW": 383.3,
+          "P_eletrica_motor_media_kW": [
+            61.3,
+            109.7,
+            106.8,
+            63.3
+          ],
+          "P_eixo_motor_media_kW": [
+            54.7,
+            98.7,
+            96.1,
+            56.6
+          ],
+          "P_eixo_motor_max_kW": [
+            70,
+            106.2,
+            104.9,
+            74.6
+          ],
+          "empuxo_motor_medio_N": [
+            2599,
+            3793,
+            3728,
+            2654
+          ],
+          "empuxo_dianteiro_N": 6392,
+          "empuxo_traseiro_N": 6382,
+          "diferenca_diant_menos_tras_N": 10,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 98.7,
+          "margem_motor_mais_carregado_frac": 0.035,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.9,
+          "altitude_media_m": 9.99,
+          "perda_altitude_max_m": 0.1,
+          "phi_max_graus": 4.96,
+          "theta_medio_graus": 0.03
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 348.9,
+          "P_eixo_motor_kW": [
+            78.2,
+            78.2,
+            78.1,
+            78.1
+          ],
+          "P_eixo_motor_max_kW": [
+            78.2,
+            78.2,
+            78.1,
+            78.1
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.289,
+        "margem_motor_kW": 31.8,
+        "margem_bateria_frac": 0.245,
+        "margem_bateria_kW": 113.5,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.1000.0.0",
+      "nome": "Altitude 1000 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 1000,
+        "T_ambiente_C": 8.5,
+        "rho": 1.111,
+        "altitude_densidade_m": 1010,
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 8.5,
+        "rho": 1.111,
+        "altitude_densidade_m": 1010,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 354.7,
+          "P_total_max_kW": 369.5,
+          "P_eletrica_motor_media_kW": [
+            88.3,
+            88.3,
+            88.3,
+            88.3
+          ],
+          "P_eixo_motor_media_kW": [
+            79.5,
+            79.5,
+            79.4,
+            79.4
+          ],
+          "P_eixo_motor_max_kW": [
+            82.9,
+            82.9,
+            82.8,
+            82.8
+          ],
+          "empuxo_motor_medio_N": [
+            3147,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 79.5,
+          "margem_motor_mais_carregado_frac": 0.247,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.3,
+          "altitude_media_m": 1009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 354.1,
+          "P_eixo_motor_kW": [
+            79.4,
+            79.4,
+            79.3,
+            79.3
+          ],
+          "P_eixo_motor_max_kW": [
+            79.4,
+            79.4,
+            79.3,
+            79.3
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.278,
+        "margem_motor_kW": 30.6,
+        "margem_bateria_frac": 0.234,
+        "margem_bateria_kW": 108.3,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.1000.0.1",
+      "nome": "Altitude 1000 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 1000,
+        "T_ambiente_C": 8.5,
+        "rho": 1.111,
+        "altitude_densidade_m": 1010,
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 8.5,
+        "rho": 1.111,
+        "altitude_densidade_m": 1010,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 350.1,
+          "P_total_max_kW": 374.1,
+          "P_eletrica_motor_media_kW": [
+            78.9,
+            95.6,
+            94.4,
+            79.8
+          ],
+          "P_eixo_motor_media_kW": [
+            71,
+            86,
+            85,
+            71.8
+          ],
+          "P_eixo_motor_max_kW": [
+            78.8,
+            91,
+            89.8,
+            80.2
+          ],
+          "empuxo_motor_medio_N": [
+            2951,
+            3349,
+            3322,
+            2973
+          ],
+          "empuxo_dianteiro_N": 6300,
+          "empuxo_traseiro_N": 6296,
+          "diferenca_diant_menos_tras_N": 5,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 86,
+          "margem_motor_mais_carregado_frac": 0.173,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.4,
+          "altitude_media_m": 1009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.17,
+          "theta_medio_graus": 0.02
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 354.1,
+          "P_eixo_motor_kW": [
+            79.4,
+            79.4,
+            79.3,
+            79.3
+          ],
+          "P_eixo_motor_max_kW": [
+            79.4,
+            79.4,
+            79.3,
+            79.3
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.278,
+        "margem_motor_kW": 30.6,
+        "margem_bateria_frac": 0.234,
+        "margem_bateria_kW": 108.3,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.1000.0.2",
+      "nome": "Altitude 1000 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 1000,
+        "T_ambiente_C": 8.5,
+        "rho": 1.111,
+        "altitude_densidade_m": 1010,
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 8.5,
+        "rho": 1.111,
+        "altitude_densidade_m": 1010,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.8 s: Toque no solo: v = 0.30 m/s",
+          "55.0 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 347.3,
+          "P_total_max_kW": 388.4,
+          "P_eletrica_motor_media_kW": [
+            63.1,
+            110.3,
+            107.3,
+            65.1
+          ],
+          "P_eixo_motor_media_kW": [
+            56.5,
+            99.2,
+            96.6,
+            58.3
+          ],
+          "P_eixo_motor_max_kW": [
+            71.4,
+            106.3,
+            105,
+            76
+          ],
+          "empuxo_motor_medio_N": [
+            2623,
+            3766,
+            3702,
+            2676
+          ],
+          "empuxo_dianteiro_N": 6389,
+          "empuxo_traseiro_N": 6378,
+          "diferenca_diant_menos_tras_N": 11,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 99.2,
+          "margem_motor_mais_carregado_frac": 0.034,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.5,
+          "altitude_media_m": 1009.99,
+          "perda_altitude_max_m": 0.1,
+          "phi_max_graus": 4.82,
+          "theta_medio_graus": 0.03
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.33,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 354.1,
+          "P_eixo_motor_kW": [
+            79.4,
+            79.4,
+            79.3,
+            79.3
+          ],
+          "P_eixo_motor_max_kW": [
+            79.4,
+            79.4,
+            79.3,
+            79.3
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.278,
+        "margem_motor_kW": 30.6,
+        "margem_bateria_frac": 0.234,
+        "margem_bateria_kW": 108.3,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.1000.20.0",
+      "nome": "Altitude 1000 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 1000,
+        "T_ambiente_C": 28.5,
+        "rho": 1.037,
+        "altitude_densidade_m": 1703,
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 28.5,
+        "rho": 1.037,
+        "altitude_densidade_m": 1703,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 367,
+          "P_total_max_kW": 382.3,
+          "P_eletrica_motor_media_kW": [
+            91.4,
+            91.4,
+            91.3,
+            91.3
+          ],
+          "P_eixo_motor_media_kW": [
+            82.3,
+            82.3,
+            82.2,
+            82.2
+          ],
+          "P_eixo_motor_max_kW": [
+            85.7,
+            85.7,
+            85.7,
+            85.7
+          ],
+          "empuxo_motor_medio_N": [
+            3147,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 82.3,
+          "margem_motor_mais_carregado_frac": 0.221,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.4,
+          "altitude_media_m": 1009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 366.4,
+          "P_eixo_motor_kW": [
+            82.1,
+            82.1,
+            82.1,
+            82.1
+          ],
+          "P_eixo_motor_max_kW": [
+            82.1,
+            82.1,
+            82.1,
+            82.1
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.254,
+        "margem_motor_kW": 27.9,
+        "margem_bateria_frac": 0.207,
+        "margem_bateria_kW": 95.9,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.1000.20.1",
+      "nome": "Altitude 1000 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 1000,
+        "T_ambiente_C": 28.5,
+        "rho": 1.037,
+        "altitude_densidade_m": 1703,
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 28.5,
+        "rho": 1.037,
+        "altitude_densidade_m": 1703,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 362.5,
+          "P_total_max_kW": 387,
+          "P_eletrica_motor_media_kW": [
+            82.3,
+            98.4,
+            97.3,
+            83.1
+          ],
+          "P_eixo_motor_media_kW": [
+            74,
+            88.5,
+            87.5,
+            74.8
+          ],
+          "P_eixo_motor_max_kW": [
+            81.9,
+            93.3,
+            92.2,
+            83.3
+          ],
+          "empuxo_motor_medio_N": [
+            2964,
+            3335,
+            3310,
+            2985
+          ],
+          "empuxo_dianteiro_N": 6299,
+          "empuxo_traseiro_N": 6295,
+          "diferenca_diant_menos_tras_N": 4,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 88.5,
+          "margem_motor_mais_carregado_frac": 0.151,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.5,
+          "altitude_media_m": 1009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.09,
+          "theta_medio_graus": 0.02
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 366.4,
+          "P_eixo_motor_kW": [
+            82.1,
+            82.1,
+            82.1,
+            82.1
+          ],
+          "P_eixo_motor_max_kW": [
+            82.1,
+            82.1,
+            82.1,
+            82.1
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.254,
+        "margem_motor_kW": 27.9,
+        "margem_bateria_frac": 0.207,
+        "margem_bateria_kW": 95.9,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.1000.20.2",
+      "nome": "Altitude 1000 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 1000,
+        "T_ambiente_C": 28.5,
+        "rho": 1.037,
+        "altitude_densidade_m": 1703,
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 28.5,
+        "rho": 1.037,
+        "altitude_densidade_m": 1703,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.8 s: Toque no solo: v = 0.30 m/s",
+          "55.0 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 358.5,
+          "P_total_max_kW": 400.5,
+          "P_eletrica_motor_media_kW": [
+            67.5,
+            111.5,
+            108.5,
+            69.4
+          ],
+          "P_eixo_motor_media_kW": [
+            60.6,
+            100.4,
+            97.7,
+            62.4
+          ],
+          "P_eixo_motor_max_kW": [
+            74.8,
+            107.6,
+            105.2,
+            79.3
+          ],
+          "empuxo_motor_medio_N": [
+            2678,
+            3704,
+            3641,
+            2727
+          ],
+          "empuxo_dianteiro_N": 6381,
+          "empuxo_traseiro_N": 6368,
+          "diferenca_diant_menos_tras_N": 13,
+          "fracao_empuxo_dianteiro": 0.501,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 100.4,
+          "margem_motor_mais_carregado_frac": 0.022,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.6,
+          "altitude_media_m": 1009.99,
+          "perda_altitude_max_m": 0.1,
+          "phi_max_graus": 4.5,
+          "theta_medio_graus": 0.03
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 366.4,
+          "P_eixo_motor_kW": [
+            82.1,
+            82.1,
+            82.1,
+            82.1
+          ],
+          "P_eixo_motor_max_kW": [
+            82.1,
+            82.1,
+            82.1,
+            82.1
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.254,
+        "margem_motor_kW": 27.9,
+        "margem_bateria_frac": 0.207,
+        "margem_bateria_kW": 95.9,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.2000.0.0",
+      "nome": "Altitude 2000 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 2000,
+        "T_ambiente_C": 2,
+        "rho": 1.005,
+        "altitude_densidade_m": 2010,
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 2,
+        "rho": 1.005,
+        "altitude_densidade_m": 2010,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 372.7,
+          "P_total_max_kW": 388.2,
+          "P_eletrica_motor_media_kW": [
+            92.8,
+            92.8,
+            92.8,
+            92.8
+          ],
+          "P_eixo_motor_media_kW": [
+            83.5,
+            83.5,
+            83.5,
+            83.5
+          ],
+          "P_eixo_motor_max_kW": [
+            87.1,
+            87.1,
+            87,
+            87
+          ],
+          "empuxo_motor_medio_N": [
+            3147,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 83.5,
+          "margem_motor_mais_carregado_frac": 0.208,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 454.9,
+          "altitude_media_m": 2009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 372.1,
+          "P_eixo_motor_kW": [
+            83.4,
+            83.4,
+            83.4,
+            83.4
+          ],
+          "P_eixo_motor_max_kW": [
+            83.4,
+            83.4,
+            83.4,
+            83.4
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.242,
+        "margem_motor_kW": 26.6,
+        "margem_bateria_frac": 0.195,
+        "margem_bateria_kW": 90.3,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.2000.0.1",
+      "nome": "Altitude 2000 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 2000,
+        "T_ambiente_C": 2,
+        "rho": 1.005,
+        "altitude_densidade_m": 2010,
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 2,
+        "rho": 1.005,
+        "altitude_densidade_m": 2010,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 368.3,
+          "P_total_max_kW": 393,
+          "P_eletrica_motor_media_kW": [
+            83.8,
+            99.7,
+            98.6,
+            84.7
+          ],
+          "P_eixo_motor_media_kW": [
+            75.4,
+            89.7,
+            88.7,
+            76.2
+          ],
+          "P_eixo_motor_max_kW": [
+            83.3,
+            94.4,
+            93.3,
+            84.7
+          ],
+          "empuxo_motor_medio_N": [
+            2970,
+            3329,
+            3305,
+            2990
+          ],
+          "empuxo_dianteiro_N": 6299,
+          "empuxo_traseiro_N": 6295,
+          "diferenca_diant_menos_tras_N": 4,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 89.7,
+          "margem_motor_mais_carregado_frac": 0.141,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455,
+          "altitude_media_m": 2009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 1.06,
+          "theta_medio_graus": 0.02
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 372.1,
+          "P_eixo_motor_kW": [
+            83.4,
+            83.4,
+            83.4,
+            83.4
+          ],
+          "P_eixo_motor_max_kW": [
+            83.4,
+            83.4,
+            83.4,
+            83.4
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.242,
+        "margem_motor_kW": 26.6,
+        "margem_bateria_frac": 0.195,
+        "margem_bateria_kW": 90.3,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.2000.0.2",
+      "nome": "Altitude 2000 m, dia padrão",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 2000,
+        "T_ambiente_C": 2,
+        "rho": 1.005,
+        "altitude_densidade_m": 2010,
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 2,
+        "rho": 1.005,
+        "altitude_densidade_m": 2010,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.8 s: Toque no solo: v = 0.30 m/s",
+          "55.0 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 363.6,
+          "P_total_max_kW": 406,
+          "P_eletrica_motor_media_kW": [
+            69.5,
+            112,
+            109.1,
+            71.5
+          ],
+          "P_eixo_motor_media_kW": [
+            62.5,
+            100.8,
+            98.2,
+            64.3
+          ],
+          "P_eixo_motor_max_kW": [
+            77,
+            108.1,
+            105.5,
+            81.4
+          ],
+          "empuxo_motor_medio_N": [
+            2702,
+            3675,
+            3614,
+            2751
+          ],
+          "empuxo_dianteiro_N": 6378,
+          "empuxo_traseiro_N": 6364,
+          "diferenca_diant_menos_tras_N": 13,
+          "fracao_empuxo_dianteiro": 0.501,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 100.8,
+          "margem_motor_mais_carregado_frac": 0.018,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.1,
+          "altitude_media_m": 2009.99,
+          "perda_altitude_max_m": 0.09,
+          "phi_max_graus": 4.37,
+          "theta_medio_graus": 0.03
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 372.1,
+          "P_eixo_motor_kW": [
+            83.4,
+            83.4,
+            83.4,
+            83.4
+          ],
+          "P_eixo_motor_max_kW": [
+            83.4,
+            83.4,
+            83.4,
+            83.4
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.242,
+        "margem_motor_kW": 26.6,
+        "margem_bateria_frac": 0.195,
+        "margem_bateria_kW": 90.3,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.2000.20.0",
+      "nome": "Altitude 2000 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 2000,
+        "T_ambiente_C": 22,
+        "rho": 0.937,
+        "altitude_densidade_m": 2702,
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 22,
+        "rho": 0.937,
+        "altitude_densidade_m": 2702,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 385.9,
+          "P_total_max_kW": 402.1,
+          "P_eletrica_motor_media_kW": [
+            96.1,
+            96.1,
+            96.1,
+            96.1
+          ],
+          "P_eixo_motor_media_kW": [
+            86.5,
+            86.5,
+            86.5,
+            86.5
+          ],
+          "P_eixo_motor_max_kW": [
+            90.2,
+            90.2,
+            90.1,
+            90.1
+          ],
+          "empuxo_motor_medio_N": [
+            3148,
+            3148,
+            3146,
+            3146
+          ],
+          "empuxo_dianteiro_N": 6295,
+          "empuxo_traseiro_N": 6292,
+          "diferenca_diant_menos_tras_N": 3,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 86.5,
+          "margem_motor_mais_carregado_frac": 0.18,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455,
+          "altitude_media_m": 2009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0,
+          "theta_medio_graus": 0
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 385.3,
+          "P_eixo_motor_kW": [
+            86.4,
+            86.4,
+            86.3,
+            86.3
+          ],
+          "P_eixo_motor_max_kW": [
+            86.4,
+            86.4,
+            86.3,
+            86.3
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.215,
+        "margem_motor_kW": 23.6,
+        "margem_bateria_frac": 0.167,
+        "margem_bateria_kW": 77.1,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.2000.20.1",
+      "nome": "Altitude 2000 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 2000,
+        "T_ambiente_C": 22,
+        "rho": 0.937,
+        "altitude_densidade_m": 2702,
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 22,
+        "rho": 0.937,
+        "altitude_densidade_m": 2702,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.7 s: Toque no solo: v = 0.31 m/s",
+          "54.9 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 381.6,
+          "P_total_max_kW": 406.9,
+          "P_eletrica_motor_media_kW": [
+            87.4,
+            102.8,
+            101.7,
+            88.3
+          ],
+          "P_eixo_motor_media_kW": [
+            78.7,
+            92.5,
+            91.5,
+            79.4
+          ],
+          "P_eixo_motor_max_kW": [
+            86.6,
+            97.1,
+            95.9,
+            87.9
+          ],
+          "empuxo_motor_medio_N": [
+            2981,
+            3317,
+            3294,
+            3000
+          ],
+          "empuxo_dianteiro_N": 6298,
+          "empuxo_traseiro_N": 6294,
+          "diferenca_diant_menos_tras_N": 4,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 92.5,
+          "margem_motor_mais_carregado_frac": 0.117,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.1,
+          "altitude_media_m": 2009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 0.99,
+          "theta_medio_graus": 0.02
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.31,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 385.3,
+          "P_eixo_motor_kW": [
+            86.4,
+            86.4,
+            86.3,
+            86.3
+          ],
+          "P_eixo_motor_max_kW": [
+            86.4,
+            86.4,
+            86.3,
+            86.3
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.215,
+        "margem_motor_kW": 23.6,
+        "margem_bateria_frac": 0.167,
+        "margem_bateria_kW": 77.1,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.2000.20.2",
+      "nome": "Altitude 2000 m, dia quente (ISA+20 °C)",
+      "pedido": "Pairar com o CG a 10 m do chão: potência, margem até 110 kW por motor e até o limite da bateria, se consegue pairar.",
+      "condicoes": {
+        "altitude_base_m": 2000,
+        "T_ambiente_C": 22,
+        "rho": 0.937,
+        "altitude_densidade_m": 2702,
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211
+      },
+      "medido": {
+        "T_ambiente_C": 22,
+        "rho": 0.937,
+        "altitude_densidade_m": 2702,
+        "decolou": true,
+        "atingiu_altitude": true,
+        "eventos": [
+          "52.8 s: Toque no solo: v = 0.30 m/s",
+          "55.0 s: Missão concluída"
+        ],
+        "pairar": {
+          "duracao_s": 30,
+          "P_total_media_kW": 376,
+          "P_total_max_kW": 418.9,
+          "P_eletrica_motor_media_kW": [
+            74.6,
+            113.1,
+            110.2,
+            76.6
+          ],
+          "P_eixo_motor_media_kW": [
+            67.1,
+            101.8,
+            99.1,
+            69
+          ],
+          "P_eixo_motor_max_kW": [
+            82.5,
+            108.6,
+            105.9,
+            86.9
+          ],
+          "empuxo_motor_medio_N": [
+            2760,
+            3608,
+            3549,
+            2807
+          ],
+          "empuxo_dianteiro_N": 6369,
+          "empuxo_traseiro_N": 6356,
+          "diferenca_diant_menos_tras_N": 13,
+          "fracao_empuxo_dianteiro": 0.5,
+          "motor_mais_carregado": 2,
+          "P_eixo_mais_carregado_kW": 101.8,
+          "margem_motor_mais_carregado_frac": 0.013,
+          "fracao_tempo_saturado": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "saturou": false,
+          "fracao_tempo_bateria_limitada": 0,
+          "P_disponivel_bateria_min_kW": 455.2,
+          "altitude_media_m": 2009.99,
+          "perda_altitude_max_m": 0.08,
+          "phi_max_graus": 4.08,
+          "theta_medio_graus": 0.03
+        },
+        "pouso": {
+          "tipo": "pousar",
+          "v_toque_m_s": 0.3,
+          "v_impacto_max_m_s": 0.32,
+          "dano": false,
+          "missao_concluida": true,
+          "fase_final": "concluido",
+          "h_agl_final_m": 0.86
+        },
+        "necessidade_bateria_ilimitada_calmo": {
+          "P_total_kW": 385.3,
+          "P_eixo_motor_kW": [
+            86.4,
+            86.4,
+            86.3,
+            86.3
+          ],
+          "P_eixo_motor_max_kW": [
+            86.4,
+            86.4,
+            86.3,
+            86.3
+          ],
+          "saturou": false
+        },
+        "P_disponivel_bateria_inicio_kW": 462.4,
+        "margem_motor_frac": 0.215,
+        "margem_motor_kW": 23.6,
+        "margem_bateria_frac": 0.167,
+        "margem_bateria_kW": 77.1,
+        "consegue_pairar": true
+      },
+      "esperado": {
+        "consegue_pairar": true,
+        "margem_motor_frac_min": 0.1,
+        "margem_bateria_frac_min": 0
+      },
+      "aprovado": true,
+      "criterio": "Decola e paira 30 s (perda ≤ 1 m, sem saturar, bateria sem limitar), com P_eixo do motor mais carregado ≤ 90 % de 110 kW e P pedida ≤ P disponível da bateria (margens medidas em vento calmo com bateria ilimitada).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Bateria começa a 25 °C em todos os casos.",
+      "semente": 20261211
+    },
+    {
+      "id": "12.altitude_densidade_max",
+      "nome": "Altitude-densidade máxima de pairar",
+      "pedido": "Calcular a altitude-densidade máxima em que o carro consegue pairar (peso máximo).",
+      "condicoes": {
+        "vento": "calmo",
+        "bateria": "ilimitada para a curva; limite = P disponível da bateria real no início (SoC inicial, 25 °C)",
+        "semente": 20261211
+      },
+      "medido": {
+        "curvas": {
+          "padrão": [
+            {
+              "h_m": -2000,
+              "rho": 1.477,
+              "P_total_kW": 307.3,
+              "P_eixo_motor_mais_carregado_medio_kW": 68.8,
+              "P_eixo_max_kW": 68.8,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": -1000,
+              "rho": 1.346,
+              "P_total_kW": 321.8,
+              "P_eixo_motor_mais_carregado_medio_kW": 72.1,
+              "P_eixo_max_kW": 72.1,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 0,
+              "rho": 1.224,
+              "P_total_kW": 337.4,
+              "P_eixo_motor_mais_carregado_medio_kW": 75.6,
+              "P_eixo_max_kW": 75.6,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 500,
+              "rho": 1.166,
+              "P_total_kW": 345.6,
+              "P_eixo_motor_mais_carregado_medio_kW": 77.5,
+              "P_eixo_max_kW": 77.5,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 1000,
+              "rho": 1.111,
+              "P_total_kW": 354.1,
+              "P_eixo_motor_mais_carregado_medio_kW": 79.4,
+              "P_eixo_max_kW": 79.4,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 1500,
+              "rho": 1.057,
+              "P_total_kW": 362.9,
+              "P_eixo_motor_mais_carregado_medio_kW": 81.4,
+              "P_eixo_max_kW": 81.4,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 2000,
+              "rho": 1.005,
+              "P_total_kW": 372.1,
+              "P_eixo_motor_mais_carregado_medio_kW": 83.4,
+              "P_eixo_max_kW": 83.4,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 2500,
+              "rho": 0.956,
+              "P_total_kW": 381.6,
+              "P_eixo_motor_mais_carregado_medio_kW": 85.6,
+              "P_eixo_max_kW": 85.6,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 3000,
+              "rho": 0.908,
+              "P_total_kW": 391.4,
+              "P_eixo_motor_mais_carregado_medio_kW": 87.8,
+              "P_eixo_max_kW": 87.8,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 3500,
+              "rho": 0.862,
+              "P_total_kW": 401.7,
+              "P_eixo_motor_mais_carregado_medio_kW": 90.1,
+              "P_eixo_max_kW": 90.1,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 4000,
+              "rho": 0.818,
+              "P_total_kW": 412.3,
+              "P_eixo_motor_mais_carregado_medio_kW": 92.5,
+              "P_eixo_max_kW": 92.5,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 5000,
+              "rho": 0.735,
+              "P_total_kW": 434.9,
+              "P_eixo_motor_mais_carregado_medio_kW": 97.5,
+              "P_eixo_max_kW": 97.6,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            }
+          ],
+          "quente (ISA+20 °C)": [
+            {
+              "h_m": -2000,
+              "rho": 1.385,
+              "P_total_kW": 317.3,
+              "P_eixo_motor_mais_carregado_medio_kW": 71.1,
+              "P_eixo_max_kW": 71.1,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": -1000,
+              "rho": 1.26,
+              "P_total_kW": 332.5,
+              "P_eixo_motor_mais_carregado_medio_kW": 74.5,
+              "P_eixo_max_kW": 74.5,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 0,
+              "rho": 1.144,
+              "P_total_kW": 348.9,
+              "P_eixo_motor_mais_carregado_medio_kW": 78.2,
+              "P_eixo_max_kW": 78.2,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 500,
+              "rho": 1.09,
+              "P_total_kW": 357.5,
+              "P_eixo_motor_mais_carregado_medio_kW": 80.1,
+              "P_eixo_max_kW": 80.1,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 1000,
+              "rho": 1.037,
+              "P_total_kW": 366.4,
+              "P_eixo_motor_mais_carregado_medio_kW": 82.1,
+              "P_eixo_max_kW": 82.1,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 1500,
+              "rho": 0.986,
+              "P_total_kW": 375.7,
+              "P_eixo_motor_mais_carregado_medio_kW": 84.2,
+              "P_eixo_max_kW": 84.2,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 2000,
+              "rho": 0.937,
+              "P_total_kW": 385.3,
+              "P_eixo_motor_mais_carregado_medio_kW": 86.4,
+              "P_eixo_max_kW": 86.4,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 2500,
+              "rho": 0.89,
+              "P_total_kW": 395.3,
+              "P_eixo_motor_mais_carregado_medio_kW": 88.6,
+              "P_eixo_max_kW": 88.6,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 3000,
+              "rho": 0.845,
+              "P_total_kW": 405.7,
+              "P_eixo_motor_mais_carregado_medio_kW": 91,
+              "P_eixo_max_kW": 91,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 3500,
+              "rho": 0.802,
+              "P_total_kW": 416.5,
+              "P_eixo_motor_mais_carregado_medio_kW": 93.4,
+              "P_eixo_max_kW": 93.4,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 4000,
+              "rho": 0.76,
+              "P_total_kW": 427.7,
+              "P_eixo_motor_mais_carregado_medio_kW": 95.9,
+              "P_eixo_max_kW": 95.9,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            },
+            {
+              "h_m": 5000,
+              "rho": 0.682,
+              "P_total_kW": 451.5,
+              "P_eixo_motor_mais_carregado_medio_kW": 101.3,
+              "P_eixo_max_kW": 101.3,
+              "fracao_tempo_saturado": 0,
+              "perda_altitude_m": 0
+            }
+          ]
+        },
+        "ajuste": "P = a·ρ^(−1/2) + b nos pontos que sustentam o pairar com o motor mais carregado < 98 % de 110 kW (média); motores: P de eixo média do mais carregado = 110 kW (sem folga para controle)",
+        "limite_motores": {
+          "P_eixo_W": 110000,
+          "rho": 0.578,
+          "altitude_densidade_m": 7170
+        },
+        "limite_bateria": {
+          "P_W": 462388,
+          "rho": 0.65,
+          "altitude_densidade_m": 6131
+        },
+        "altitude_densidade_max_m": 6131
+      },
+      "esperado": {
+        "altitude_densidade_max_m_min": 2702
+      },
+      "aprovado": true,
+      "criterio": "Pairar possível até a altitude-densidade do caso mais exigente pedido (2000 m, ISA+20 °C).",
+      "graficos": [
+        "resultados/corrigido/a20_t12_potencia_altitude.svg",
+        "resultados/corrigido/a20_t12_motor_altitude.svg"
+      ],
+      "observacoes": "Altitude-densidade negativa significa que nem ao nível do mar padrão o limite é atendido (valor extrapolado).",
+      "semente": 20261211
+    }
+  ],
+  "problemas_simulacao": []
+}
