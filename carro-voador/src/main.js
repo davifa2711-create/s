@@ -9,7 +9,7 @@ import { criarCameras } from './cameras/cameras.js';
 import { criarPainel } from './painel/painel.js';
 import { Terreno } from './fisica/terreno.js';
 
-const RAMPAS = [{ x0: -400, x1: -300, inclinacao: -0.10 }];
+const RAMPAS = [{ x0: 2000, x1: 2100, inclinacao: 0.10 }]; // subida de 10% na estrada (teste visual do modo estrada)
 const terreno = new Terreno({ rampas: RAMPAS });
 
 // Missões automáticas (teclas 1–9)
@@ -22,7 +22,8 @@ const MISSOES = {
 };
 
 const raiz = document.getElementById('app');
-const cena = criarCena(THREE, raiz, { rampas: RAMPAS, projeto });
+const cg_O_m = new Simulacao(projeto, { terreno }).mi.cg_O_m;
+const cena = criarCena(THREE, raiz, { rampas: RAMPAS, projeto, cg_O_m, terreno });
 const cams = criarCameras(THREE, cena.renderer, { projeto, alturaTerreno: (x, z) => terreno.altura(x, z) });
 const painel = criarPainel(document.getElementById('painel'), projeto, { teclaH: false });
 const ajuda = document.getElementById('ajuda');

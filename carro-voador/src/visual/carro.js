@@ -551,7 +551,7 @@ export function criarCarro(THREE, projeto, cg_O_m) {
 
       // giro: ângulo acumulado (rad); sentido +1 = horário visto de cima = rotação negativa em y
       const Om = Math.abs(e.Omega_rad_s || 0); // rad/s
-      br.fase = (br.fase + (e.Omega_rad_s || 0) * dt) % (2 * Math.PI);
+      br.fase = (br.fase + Om * dt) % (2 * Math.PI); // usa |Ω|: o sentido vem de projeto.rotores.sentido
       const abrirPas = suave(0.75, 1.0, a); // pás só abrem no fim do desdobramento
       br.pas.forEach((gp, k) => {
         const angAberto = -br.sentido * br.fase + (k * 2 * Math.PI) / nPas;
