@@ -13,14 +13,14 @@
 <text x="58" y="98.39999999999998" text-anchor="end" fill="#666666">0,8</text>
 <line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
 <text x="58" y="44" text-anchor="end" fill="#666666">1</text>
-<line x1="188.2150152000934" x2="188.2150152000934" y1="312" y2="316" stroke="#9c9c9c"/>
-<text x="188.2150152000934" y="330" text-anchor="middle" fill="#666666">50</text>
-<line x1="312.93582634870245" x2="312.93582634870245" y1="312" y2="316" stroke="#9c9c9c"/>
-<text x="312.93582634870245" y="330" text-anchor="middle" fill="#666666">100</text>
-<line x1="437.6566374973116" x2="437.6566374973116" y1="312" y2="316" stroke="#9c9c9c"/>
-<text x="437.6566374973116" y="330" text-anchor="middle" fill="#666666">150</text>
-<line x1="562.3774486459206" x2="562.3774486459206" y1="312" y2="316" stroke="#9c9c9c"/>
-<text x="562.3774486459206" y="330" text-anchor="middle" fill="#666666">200</text>
+<line x1="188.21501520007223" x2="188.21501520007223" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="188.21501520007223" y="330" text-anchor="middle" fill="#666666">50</text>
+<line x1="312.93582634868073" x2="312.93582634868073" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="312.93582634868073" y="330" text-anchor="middle" fill="#666666">100</text>
+<line x1="437.6566374972893" x2="437.6566374972893" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="437.6566374972893" y="330" text-anchor="middle" fill="#666666">150</text>
+<line x1="562.3774486458979" x2="562.3774486458979" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="562.3774486458979" y="330" text-anchor="middle" fill="#666666">200</text>
 <line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
 <text x="337" y="352" text-anchor="middle" fill="#666666">distância [km]</text>
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">SoC</text>

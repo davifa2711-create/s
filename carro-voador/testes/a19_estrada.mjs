@@ -437,7 +437,7 @@ function montarJSON(projeto, R) {
     aprovado: cc.Wh_km_bateria_sem_aux <= ref.consumo_estrada_Wh_km * 1.10,
     criterio: `vento calmo: consumo na bateria SEM auxiliares ≤ 143 × 1,10 Wh/km (os outros ventos são informativos)`,
     graficos: [gF],
-    observacoes: `Calmo: ${cc.Wh_km_bateria_com_aux.toFixed(1)} Wh/km com auxiliares, ${cc.Wh_km_bateria_sem_aux.toFixed(1)} Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s).`,
+    observacoes: `Calmo: ${cc.Wh_km_bateria_com_aux.toFixed(1)} Wh/km com auxiliares, ${cc.Wh_km_bateria_sem_aux.toFixed(1)} Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s). ATENÇÃO (limitação do modelo aero/): com vento LATERAL o consumo CAI (${c[nomes[2]].Wh_km_bateria_com_aux.toFixed(1)} Wh/km a 10 m/s vs ${cc.Wh_km_bateria_com_aux.toFixed(1)} calmo). Isolando Aerodinamica.calcular a 100 km/h com asa recolhida: F_x = −313 N (calmo) e −267 N com 10 m/s lateral — o arrasto frontal do corpo usa só ½ρCdA|w_x|w_x (não cresce com a derrapagem β, ao contrário de carros reais, cujo Cd sobe 20–40 % a ~20°) e a deriva vertical da empenagem a β≈20° gera sustentação com componente para a FRENTE (efeito vela). Resultado otimista para vento lateral.`,
     semente: SEMENTE,
   });
 

@@ -58,7 +58,10 @@ export class Simulacao {
     }));
     this.aero = new Aerodinamica(projeto, cg);
     this.rodas = new Rodas(projeto, cg);
+    // Dois cascos: o de voo (com pontas dos braços e da asa) e o de estrada (só a carroceria, 10 primeiros pontos).
     this.casco = new ContatoCasco(projeto, cg, this.mi);
+    const pEstrada = { ...projeto, geometria: { ...projeto.geometria, casco_pontos_m: projeto.geometria.casco_pontos_m.slice(0, 10) } };
+    this.cascoEstrada = new ContatoCasco(pEstrada, cg, this.mi);
     this.bateria = new Bateria(projeto, {
       soc_inicial: op.soc_inicial ?? projeto.bateria.soc_inicial,
       T_inicial_C: op.T_bateria_C ?? projeto.bateria.T_inicial_C,
@@ -147,7 +150,7 @@ export class Simulacao {
     };
     const k = dt / 0.05;
     for (const s of Object.keys(this.sup)) {
-      const alvo = clamp(cmd[s] ?? 0, lim[s][0], lim[s][1]);
+      const alvo = clamp(Number.isFinite(cmd[s]) ? cmd[s] : 0, lim[s][0], lim[s][1]);
       this.sup[s] += (alvo - this.sup[s]) * Math.min(k, 1);
     }
 
@@ -155,7 +158,10 @@ export class Simulacao {
     const resRot = [];
     const P_aux = p.bateria.P_auxiliares_W; // W
     const P_rodas_ant = this._P_rodas_W || 0;
-    const P_rot_ant = this._P_rot_ant || [0, 0, 0, 0];
+    // Peso de cada rotor na repartição do teto: P ∝ T^1,5 (teoria do momento), pelo empuxo COMANDADO,
+    // para que um rotor com pouca potência no passo anterior não fique preso sem autoridade.
+    const Tcmd = cmd.rotores.map((r, i) => (this.rotores[i].falho ? 0 : Math.max(0, Number.isFinite(r.T_cmd_N) ? r.T_cmd_N : 0)));
+    const P_rot_ant = Tcmd.map((T) => T ** 1.5);
     const somaAnt = P_rot_ant.reduce((a, b) => a + b, 0);
     const P_disp_rot = Math.max(0, this.P_disp_W - P_aux - Math.max(0, P_rodas_ant)); // W
     let F = [0, 0, 0], M = [0, 0, 0];
@@ -165,8 +171,8 @@ export class Simulacao {
       const hubMundo = add(est.pos, qRot(est.q, r));
       const frac = somaAnt > 1 ? P_rot_ant[i] / somaAnt : 0.25;
       const res = rot.passo(dt, {
-        T_cmd_N: Math.max(0, cmd.rotores[i].T_cmd_N || 0),
-        delta_cmd_rad: cmd.rotores[i].delta_cmd_rad || 0,
+        T_cmd_N: Tcmd[i],
+        delta_cmd_rad: Number.isFinite(cmd.rotores[i].delta_cmd_rad) ? cmd.rotores[i].delta_cmd_rad : 0,
         abertura_braco_cmd: cmd.abertura_braco_cmd ? 1 : 0,
         u_ar_corpo: this._uArCorpo(r),
         rho,
@@ -197,14 +203,17 @@ export class Simulacao {
     // 6) Rodas / trem de pouso
     const resRodas = this.rodas.passo(dt, {
       estado: est, terreno: this.terreno,
-      acelerador: clamp(cmd.acelerador || 0, 0, 1), freio: clamp(cmd.freio || 0, 0, 1), direcao_rad: cmd.direcao_rad || 0,
+      acelerador: clamp(Number.isFinite(cmd.acelerador) ? cmd.acelerador : 0, 0, 1),
+      freio: clamp(Number.isFinite(cmd.freio) ? cmd.freio : 0, 0, 1),
+      direcao_rad: Number.isFinite(cmd.direcao_rad) ? cmd.direcao_rad : 0,
       P_max_disponivel_W: Math.max(0, this.P_disp_W - P_aux), modo: cmd.modo_rodas || 'estrada',
     });
     F = add(F, resRodas.F); M = add(M, resRodas.M);
     this._P_rodas_W = resRodas.P_eletrica_W;
 
     // 7) Contato do casco
-    const resCasco = this.casco.calcular(est, this.terreno);
+    const abertos = this.abertura_asa > 0.5 || this.rotores.some((r) => (r.abertura_braco ?? 0) > 0.5);
+    const resCasco = (abertos ? this.casco : this.cascoEstrada).calcular(est, this.terreno);
     F = add(F, resCasco.F); M = add(M, resCasco.M);
     if (resCasco.dano && !this.dano) { this.dano = true; this.eventos.push({ t_s: this.t, texto: 'casco bateu no chão (dano)' }); }
 
@@ -259,7 +268,7 @@ export class Simulacao {
     const rr = res?.resRodas;
     return {
       t_s: this.t, dt_s: this.dt,
-      pos_m: est.pos, vel_m_s: est.vel, q: est.q, omega_rad_s: est.omega, euler,
+      pos_m: est.pos.slice(), vel_m_s: est.vel.slice(), q: est.q.slice(), omega_rad_s: est.omega.slice(), euler,
       acel_m_s2: acel, fator_carga_n: n,
       altitude_m: this.altitude_base_m + est.pos[1], h_agl_m: est.pos[1] - hTerr, h_rodas_m: h_rodas,
       V_ar_m_s: Var, V_solo_m_s: Math.hypot(est.vel[0], est.vel[2]), vz_m_s: est.vel[1], u_ar_corpo: u,

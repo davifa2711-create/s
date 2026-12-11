@@ -82,6 +82,8 @@ export const CONFIG_CONTROLE = {
     K_xt_1_s: 0.06,             // [1/s] desvio lateral da linha → velocidade lateral
     v_xt_max_m_s: 6.0,          // [m/s]
     V_mistura_ar_m_s: [5, 15],  // [m/s] abaixo: guia por velocidade de solo; acima: por velocidade do ar
+    piso_axial_V_m_s: 15,      // [m/s] acima desta V frontal vale o piso de inclinação (ar entrando por cima)
+    V_axial_min_m_s: 1.0,     // [m/s] velocidade axial mínima no disco em voo à frente
     tau_rumo_ar_s: 2.5,       // [s] filtro da direção do vento relativo usada como rumo do nariz
     V_coordenado_m_s: [12, 22], // [m/s] acima: nariz segue o vento relativo (coordenado); abaixo: rumo fixo
     Kp_alt_1_s: 0.45,           // [1/s] erro de altitude → vz
@@ -401,6 +403,7 @@ export class Alocador {
       const d0 = e.delta0[i];
       let dlo = Math.max(this.delta_min - d0, -c.desvio_delta_max_rad);
       let dhi = Math.min(this.delta_max - d0, c.desvio_delta_max_rad);
+      if (e.deltaPiso !== undefined && Number.isFinite(e.deltaPiso)) dlo = Math.max(dlo, Math.min(e.deltaPiso - d0, 0));
       if (e.deltaMed && this.taxa_delta > 0) {
         const alc = this.taxa_delta * c.horizonte_taxa_s;
         dlo = Math.max(dlo, e.deltaMed[i] - d0 - alc);
@@ -976,8 +979,20 @@ export class ControladorVoo {
     const ca = this.cfg.alocacao;
     if (this.delta0 === null) this.delta0 = ctx.deltaMed.reduce((s, x) => s + x, 0) / 4;
     const taxaD = this.cfg.frente.taxa_delta0_rad_s * dt;
-    this.delta0 = clamp(this.delta0 + clamp(lei.delta0Alvo - this.delta0, -taxaD, taxaD),
-      this.alocador.delta_min, this.alocador.delta_max);
+    // piso de inclinação em voo à frente: o ar deve entrar no disco por cima (V_axial ≥ V_axial_min);
+    // rotor inclinado para trás com escoamento de baixo entra em anel de vórtice/moinho na planta real e
+    // o empuxo some (perda de controle de arfagem na transição de volta com rajadas)
+    let deltaPiso = -Infinity;
+    {
+      const uxy = Math.hypot(ctx.u[0], ctx.u[1]);
+      const cF = this.cfg.frente;
+      if (ctx.u[0] > cF.piso_axial_V_m_s && uxy > 1) {
+        deltaPiso = Math.atan2(-ctx.u[1], ctx.u[0]) + Math.asin(Math.min(1, cF.V_axial_min_m_s / uxy));
+        deltaPiso = Math.min(deltaPiso, this.alocador.delta_max);
+      }
+    }
+    const dMin = Math.max(this.alocador.delta_min, deltaPiso);
+    this.delta0 = clamp(this.delta0 + clamp(lei.delta0Alvo - this.delta0, -taxaD, taxaD), dMin, this.alocador.delta_max);
     const delta0 = [this.delta0, this.delta0, this.delta0, this.delta0];
 
     // limites de empuxo por rotor
@@ -1002,7 +1017,7 @@ export class ControladorVoo {
     const v = [lei.Fb[0], lei.Fb[1], Mdes[0], Mdes[1], Mdes[2]];
     const al = this.alocador.alocar({
       v, delta0, Tmax, Tmin, falho: ctx.falho, pesos: lei.pesos, custo_b: lei.custo_b,
-      q_Pa: qPa, superficies_ativas: ctx.abertAsa > 0.5, baixaPrioridade: lei.baixaPrioridade, deltaMed: ctx.deltaMed,
+      q_Pa: qPa, superficies_ativas: ctx.abertAsa > 0.5, baixaPrioridade: lei.baixaPrioridade, deltaMed: ctx.deltaMed, deltaPiso,
     });
     this.residuoAnt = al.residuo;
 
