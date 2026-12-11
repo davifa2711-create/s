@@ -163,8 +163,15 @@ export class Simulacao {
     const Tcmd = cmd.rotores.map((r, i) => (this.rotores[i].falho ? 0 : Math.max(0, Number.isFinite(r.T_cmd_N) ? r.T_cmd_N : 0)));
     // Empuxo útil para a repartição: o comandado limitado ao máximo que o rotor consegue (passo anterior),
     // para que um rotor pedindo além do possível não tire potência dos outros.
-    const Tmax_ant = this._ultimoRes?.resRot?.map((r) => r.T_max_N) || [];
-    const P_rot_ant = Tcmd.map((T, i) => Math.min(T, Number.isFinite(Tmax_ant[i]) ? Tmax_ant[i] : Infinity) ** 1.5);
+    // T_max de cada rotor no TETO DO MOTOR (não na fatia da bateria, senão um rotor em ~0 trava em 0):
+    // teoria do momento em pairar, T_max = (P_eixo·FM·√(2ρA))^(2/3)  [N], com P_eixo = Pmax·fração de motores bons.
+    const rhoAnt = this.tele?.rho ?? 1.225; // kg/m³
+    const A1 = Math.PI * (p.rotores.diametro_m / 2) ** 2; // m²
+    const Tmax_motor = this.rotores.map((r) => {
+      const fr = r.fracao_potencia ?? (r.falho ? 0 : 1);
+      return (p.rotores.Pmax_eixo_W * fr * p.rotores.figura_merito * Math.sqrt(2 * rhoAnt * A1)) ** (2 / 3);
+    });
+    const P_rot_ant = Tcmd.map((T, i) => Math.min(T, Tmax_motor[i]) ** 1.5);
     const somaAnt = P_rot_ant.reduce((a, b) => a + b, 0);
     const P_disp_rot = Math.max(0, this.P_disp_W - P_aux - Math.max(0, P_rodas_ant)); // W
     let F = [0, 0, 0], M = [0, 0, 0];
