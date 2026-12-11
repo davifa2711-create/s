@@ -20,17 +20,35 @@ export const CONFIG_PILOTO = {
   delta_troca_pairar_rad: 0.45,  // [rad] inclinação média máxima dos rotores para a troca
   V_alfa_metrica_m_s: 15,        // [m/s] α só entra na métrica acima desta V_ar (abaixo o ângulo não tem sentido)
   asa_aberta_min: 0.98,          // [-] abertura mínima da asa para começar a acelerar
-  a_nivelar_m_s2: 0.8,             // [m/s²] desaceleração da rampa de altitude ao chegar ao alvo (decolar/subir)
+  a_nivelar_m_s2: 0.8,           // [m/s²] desaceleração da rampa de altitude ao chegar ao alvo (decolar/subir)
   fechar_asa_apos_transicao: true,  // recolhe a asa ao terminar transicao_pairar (asa aberta em descida vertical
                                  // recebe o ar por baixo: momento de arfagem grande e superfícies sem efeito)
   t_pos_toque_s: 1.0,            // [s] após o corte do empuxo para concluir o pouso
+  // pouso de emergência corrido (falha de rotor em voo à frente)
+  emerg_V_min_frac: 0.9,         // [-] V_ar/V_estol mínima para optar pelo pouso corrido
+  emerg_V_frac: 1.3,             // [-] V_ar/V_estol na descida
+  emerg_V_toque_frac: 1.15,      // [-] V_ar/V_estol no arredondamento/toque
+  emerg_vz_m_s: 2.5,             // [m/s] razão de descida
+  emerg_h_arred_m: 8,            // [m] altura das rodas para iniciar o arredondamento
+  emerg_K_arred_1_s: 0.3,        // [1/s] vz = −K·h no arredondamento
+  emerg_vz_toque_m_s: 0.4,       // [m/s] razão de descida no toque
+  emerg_freio_max: 0.1,          // [-] freio máximo na rolagem em alta velocidade (frear forte com vento cruzado e
+                                 // corpo direcionalmente instável faz o veículo rodar: cavalo-de-pau)
+  emerg_V_freio_total_m_s: 15,   // [m/s] abaixo desta velocidade de solo o freio é liberado por completo
+  fator_esteira_pairar: 1.12,    // [-] empuxo de pairar / peso (esteira dos rotores empurra o corpo para baixo ~10 %)
+  margem_potencia_pairar: 0.97,  // [-] pairar só é tentado se P_estimada < margem·P_disponível da bateria
+  margem_energia_pairar: 0.9,    // [-] idem para a energia restante (descida pairando + frenagem)
+  vz_pousar_energia_m_s: 2.5,    // [m/s] razão de descida média suposta na estimativa de energia
+  t_pairar_extra_s: 25,          // [s] frenagem final + espera + arredondamento (pairando) na estimativa
+  emerg_t_limitada_s: 1.0,       // [s] tempo no teto de potência da bateria (volta a pairar) para abortar
+  emerg_perda_limitada_m: 3.0,   // [m] perda de altitude mínima para abortar
   frenagem_estrada_m_s2: 2.5,    // [m/s²] desaceleração planejada no fim do trecho de estrada
   vz_decolar_padrao_m_s: 2.0,
   vz_pousar_padrao_m_s: 1.5,
 };
 
-const FASES_SEM_PERDA = new Set(['pousar', 'desdobrar', 'dobrar', 'estrada']);
-const FASES_FRENTE = new Set(['transicao_cruzeiro', 'cruzeiro', 'transicao_pairar']);
+const FASES_SEM_PERDA = new Set(['pousar', 'desdobrar', 'dobrar', 'estrada', 'pouso_emergencia']);
+const FASES_FRENTE = new Set(['transicao_cruzeiro', 'cruzeiro', 'transicao_pairar', 'pouso_emergencia']);
 
 export class PilotoAutomatico {
   /**
@@ -122,6 +140,38 @@ export class PilotoAutomatico {
     this._evento(`Fim da fase ${m.tipo} (${m.tempo_s.toFixed(1)} s)`);
   }
 
+  /**
+   * Plano após falha de rotor. Com 1 rotor parado, o equilíbrio de rolagem e arfagem obriga o rotor oposto a ~0:
+   * sobram só ~2·T_max de sustentação dos rotores (< peso) → pairar NÃO é viável.
+   *  • em voo à frente com a asa sustentando: pouso de emergência corrido (asa + rotores restantes, ~1,3·V_estol,
+   *    descida controlada, arredondamento e frenagem nas rodas);
+   *  • em pairar/subida: desce no máximo empuxo disponível (pouso) — a queda é inevitável.
+   */
+  _planoFalha(tele) {
+    const c = this.cfg;
+    if (this.f.fase.tipo === 'pouso_emergencia' || this.f.fase.tipo === 'estrada') return;
+    const Vs = this.controlador.Vestol(tele.rho ?? 1.225, this.mi.massa_kg);
+    const asa = (tele.abertura_asa ?? 0) > 0.9;
+    const frente = FASES_FRENTE.has(this.f.fase.tipo) && asa && (tele.V_ar_m_s ?? 0) > c.emerg_V_min_frac * Vs;
+    const nova = frente ? { tipo: 'pouso_emergencia' } : (this.f.fase.tipo === 'pousar' ? null : { tipo: 'pousar', vz_m_s: 1.0 });
+    if (!nova) return;
+    this.fases = this.fases.slice(0, this.indice + 1).concat([nova]);
+    this._evento(frente ? 'Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)'
+      : 'Plano de falha: descida imediata (sustentação dos rotores restantes < peso)');
+    this._fecharMetricas(tele);
+    this._proximaFase(tele);
+  }
+
+  /** Potência elétrica estimada para pairar [W]: 4·T^1,5/(√(2ρA)·FM·η) + auxiliares, T = k_esteira·m·g/4. */
+  _potenciaPairarEstimada(tele) {
+    const pr = this.projeto.rotores, c = this.cfg;
+    const rho = tele.rho ?? this.projeto.constantes.rho0;
+    const A = Math.PI * (pr.diametro_m / 2) ** 2; // [m²]
+    const T = c.fator_esteira_pairar * this.mi.massa_kg * this.projeto.constantes.g / pr.numero; // [N] por rotor
+    const Peixo = Math.pow(T, 1.5) / Math.sqrt(2 * rho * A) / pr.figura_merito; // [W]
+    return pr.numero * Peixo / pr.eta_motor_inversor_pico + (this.projeto.bateria.P_auxiliares_W ?? 0);
+  }
+
   _medir(dt, tele) {
     const m = this.metricas[this.metricas.length - 1];
     if (!m || !m._ult) return;
@@ -130,7 +180,9 @@ export class PilotoAutomatico {
     m._ult = tele.pos_m.slice();
     const alt = tele.altitude_m ?? tele.pos_m[1];
     // perda de altitude: em relação à altitude de entrada (não se aplica a fases que descem de propósito)
-    if (!FASES_SEM_PERDA.has(m.tipo)) m.perda_altitude_max_m = Math.max(m.perda_altitude_max_m, this.f.alt0 - alt);
+    // (fase com altitude_m abaixo da de entrada: a perda conta abaixo da altitude pedida)
+    const altRefPerda = this.f.fase.altitude_m !== undefined ? Math.min(this.f.alt0, this.f.fase.altitude_m) : this.f.alt0;
+    if (!FASES_SEM_PERDA.has(m.tipo)) m.perda_altitude_max_m = Math.max(m.perda_altitude_max_m, altRefPerda - alt);
     // α máximo: só em voo à frente com asa aberta (em pairar com vento o α não tem sentido)
     if (FASES_FRENTE.has(m.tipo) && (tele.V_ar_m_s ?? 0) > 8 && (tele.abertura_asa ?? 0) > 0.5) {
       if ((tele.V_ar_m_s ?? 0) > this.cfg.V_alfa_metrica_m_s) m.alfa_max_rad = Math.max(m.alfa_max_rad, tele.alfa_rad ?? 0);
@@ -138,13 +190,31 @@ export class PilotoAutomatico {
   }
 
   _vigiar(tele) {
+    let novaFalha = false;
     (tele.rotores || []).forEach((r, i) => {
       if (r.falho && !this._falhasAvisadas[i]) {
         this._falhasAvisadas[i] = true;
         this._evento(`Falha do rotor ${i + 1} detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)`);
+        novaFalha = true;
       }
     });
-    if (tele.aero?.estolada && (tele.V_ar_m_s ?? 0) > 10 && !this.f?.avisoEstol) {
+    if (novaFalha && this.f && !this.concluido) this._planoFalha(tele);
+    // potência insuficiente para pairar (teto da bateria) durante a volta a pairar com a asa aberta:
+    // não dá para frear até parar → pouso corrido sustentado pela asa
+    if (this.f && !this.concluido && this.f.fase.tipo === 'transicao_pairar' && (tele.abertura_asa ?? 0) > 0.9) {
+      const lim = !!tele.bateria?.limitada;
+      this.f.tLim = lim ? (this.f.tLim ?? 0) + (tele.t_s - (this._tAnt ?? tele.t_s)) : 0;
+      const altRef = this.f.fase.altitude_m !== undefined ? Math.min(this.f.alt0, this.f.fase.altitude_m) : this.f.alt0;
+      const perda = altRef - (tele.altitude_m ?? tele.pos_m[1]);
+      if (this.f.tLim > this.cfg.emerg_t_limitada_s && perda > this.cfg.emerg_perda_limitada_m) {
+        this.fases = this.fases.slice(0, this.indice + 1).concat([{ tipo: 'pouso_emergencia' }]);
+        this._evento(`Potência insuficiente para pairar (${((tele.P_total_eletrica_W ?? 0) / 1000).toFixed(0)} kW = teto da bateria): pouso corrido com a asa`);
+        this._fecharMetricas(tele);
+        this._proximaFase(tele);
+      }
+    }
+    this._tAnt = tele.t_s;
+    if (tele.aero?.estolada && (tele.V_ar_m_s ?? 0) > this.cfg.V_alfa_metrica_m_s && !this.f?.avisoEstol) {
       if (this.f) this.f.avisoEstol = true;
       this._evento(`Aviso: asa estolada (α = ${((tele.alfa_rad ?? 0) * 180 / Math.PI).toFixed(1)}°)`);
     }
@@ -204,8 +274,21 @@ export class PilotoAutomatico {
       }
       case 'decolar':
       case 'subir': {
+        // decolagem vertical só se a bateria sustenta o pairar; senão aborta a missão (fica no chão)
+        if (fase.tipo === 'decolar' && noChao && !F.checouPot) {
+          F.checouPot = true;
+          const Pnec = this._potenciaPairarEstimada(tele);
+          const Pdisp = tele.bateria?.P_disponivel_max_W ?? Infinity;
+          if (Pnec > c.margem_potencia_pairar * Pdisp) {
+            this._evento(`Decolagem vertical inviável: pairar precisa ~${(Pnec / 1000).toFixed(0)} kW, bateria dá ${(Pdisp / 1000).toFixed(0)} kW — missão abortada no solo`);
+            this.concluido = true; this.faseAtual = 'abortado';
+            this._fecharMetricas(tele);
+            return { modo: 'solo' };
+          }
+        }
         const vz = Math.abs(fase.vz_m_s ?? c.vz_decolar_padrao_m_s);
         const alvo = fase.altitude_m;
+        this._altAlvo = alvo; // [m] as fases de espera seguintes mantêm esta altitude (não a de chegada)
         // rampa de altitude de referência a vz, com pré-alimentação de velocidade
         if (F.altRef === undefined) F.altRef = alt;
         const sinal = Math.sign(alvo - F.altRef);
@@ -223,17 +306,18 @@ export class PilotoAutomatico {
       }
       case 'pairar': {
         if (tf >= (fase.duracao_s ?? 0)) F.terminou = true;
-        return { modo: 'pairar', pos_m: F.pos0.slice(), rumo_rad: F.psi0 };
+        return { modo: 'pairar', pos_m: F.pos0.slice(), altitude_m: fase.altitude_m ?? this._altAlvo, rumo_rad: F.psi0 };
       }
       case 'esperar': {
         if (tf >= (fase.duracao_s ?? 0)) F.terminou = true;
         if (noChao && (tele.rotores?.[0]?.T_N ?? 0) < 0.3 * this.mi.massa_kg * 9.81 / 4) return { modo: 'solo' };
-        return { modo: 'pairar', pos_m: F.pos0.slice(), rumo_rad: F.psi0 };
+        return { modo: 'pairar', pos_m: F.pos0.slice(), altitude_m: fase.altitude_m ?? this._altAlvo, rumo_rad: F.psi0 };
       }
       case 'transicao_cruzeiro': {
         this.asaCmd = 1;
         const rumo = fase.rumo_rad ?? this._rumoAdiante() ?? F.psi0;
-        const altAlvo = fase.altitude_m ?? alt;
+        const altAlvo = fase.altitude_m ?? (F.altTC ??= alt); // [m] fixada na entrada da fase
+        this._altAlvo = altAlvo;
         if (F.sub === 'inicio') {
           if ((tele.abertura_asa ?? 0) >= c.asa_aberta_min) { F.sub = 'acelerando'; F.origem = tele.pos_m.slice(); this._evento('Asa aberta: início da aceleração'); }
           else return { modo: 'pairar', pos_m: F.pos0.slice(), rumo_rad: rumo, altitude_m: altAlvo };
@@ -259,7 +343,27 @@ export class PilotoAutomatico {
       case 'transicao_pairar': {
         const rumo = this.controlador.rumoMem ?? F.psi0;
         if (F.sub === 'inicio') { F.sub = 'desacelerando'; F.altAlvo = fase.altitude_m ?? alt; }
+        this._altAlvo = F.altAlvo;
         const Vs = this.controlador.Vestol(tele.rho ?? 1.225, this.mi.massa_kg);
+        // antes de frear: a bateria consegue sustentar o pairar? (teoria do momento, calibrada na planta real)
+        if (F.sub === 'desacelerando' && (tele.abertura_asa ?? 0) > 0.9 && !F.checouPot) {
+          F.checouPot = true;
+          const Pnec = this._potenciaPairarEstimada(tele);
+          const Pdisp = tele.bateria?.P_disponivel_max_W ?? Infinity;
+          // energia para frear, descer pairando (a ~vz_pousar) e pousar [J] vs energia utilizável restante
+          const b = this.projeto.bateria, soc = tele.bateria?.soc;
+          const hDesc = Math.max(0, (fase.altitude_m ?? alt) - (alt - (tele.h_rodas_m ?? 0)));
+          const Enec = Pnec * (hDesc / c.vz_pousar_energia_m_s + c.t_pairar_extra_s);
+          const Edisp = soc !== undefined ? (soc - b.soc_minimo) * b.capacidade_instalada_kWh * 3.6e6 : Infinity;
+          const semPot = Pnec > c.margem_potencia_pairar * Pdisp, semEnergia = Enec > c.margem_energia_pairar * Edisp;
+          if (semPot || semEnergia) {
+            this.fases = this.fases.slice(0, this.indice + 1).concat([{ tipo: 'pouso_emergencia' }]);
+            this._evento(semPot
+              ? `Pairar inviável: precisa ~${(Pnec / 1000).toFixed(0)} kW, bateria dá ${(Pdisp / 1000).toFixed(0)} kW → pouso corrido com a asa`
+              : `Energia insuficiente para pousar pairando: precisa ~${(Enec / 3.6e6).toFixed(1)} kWh, restam ${(Edisp / 3.6e6).toFixed(1)} kWh → pouso corrido com a asa`);
+            F.terminou = true;
+          }
+        }
         const Vsolo = tele.V_solo_m_s ?? Math.hypot(tele.vel_m_s[0], tele.vel_m_s[2]);
         const Var = tele.V_ar_m_s ?? 0;
         const dMed = (tele.rotores || []).reduce((a, r) => a + (r.delta_rad ?? 0), 0) / Math.max(1, (tele.rotores || []).length);
@@ -296,6 +400,41 @@ export class PilotoAutomatico {
           return { modo: 'solo' };
         }
         return { modo: 'pouso', pos_m: [F.pos0[0], 0, F.pos0[2]], vz_m_s: vz, rumo_rad: F.psi0 };
+      }
+      case 'pouso_emergencia': {
+        // descida a ~1,3·V_estol sustentada pela asa, arredondamento perto do chão e frenagem nas rodas
+        const Vs = this.controlador.Vestol(tele.rho ?? 1.225, this.mi.massa_kg);
+        const h = tele.h_rodas_m ?? Math.max(0, (tele.h_agl_m ?? alt) - 1);
+        const altChao = alt - h; // [m] altitude das rodas tocando
+        const rumo = F.rumoE ?? (F.rumoE = this.controlador.rumoMem ?? F.psi0);
+        if (F.sub === 'inicio') { F.sub = 'descida'; F.altRef = alt; }
+        if (noChao && F.sub !== 'rodando') {
+          F.sub = 'rodando'; F.tToque = this.t;
+          // rolagem segue a trajetória de solo do toque (não o rumo do cruzeiro: virar a 35 m/s capota)
+          F.rumoRolagem = Math.atan2(-tele.vel_m_s[2], tele.vel_m_s[0]); F.posToque = tele.pos_m.slice();
+          const vt = tele.rodas?.v_impacto_m_s ?? -(tele.vz_m_s ?? tele.vel_m_s[1]);
+          this.metricas[this.metricas.length - 1].v_toque_m_s = vt;
+          this._evento(`Toque (pouso corrido): v vertical = ${vt.toFixed(2)} m/s, V solo = ${(tele.V_solo_m_s ?? 0).toFixed(1)} m/s`);
+        }
+        if (F.sub === 'rodando') {
+          this.asaCmd = 0;
+          if ((tele.V_solo_m_s ?? 0) < 0.3) F.terminou = true;
+          return { modo: 'estrada', V_m_s: 0, rumo_rad: F.rumoRolagem, linha: { origem_m: F.posToque, rumo_rad: F.rumoRolagem }, frear: true,
+            freio_max: (tele.V_solo_m_s ?? 0) > c.emerg_V_freio_total_m_s ? c.emerg_freio_max : 1 };
+        }
+        let vzff;
+        if (h > c.emerg_h_arred_m) {
+          vzff = -c.emerg_vz_m_s;
+          F.altRef = Math.max(F.altRef - c.emerg_vz_m_s * dt, altChao + c.emerg_h_arred_m);
+        } else {
+          F.sub = 'arredondamento';
+          vzff = -Math.max(c.emerg_vz_toque_m_s, Math.min(c.emerg_vz_m_s, c.emerg_K_arred_1_s * h));
+          F.altRef = Math.min(F.altRef, alt) + vzff * dt;
+        }
+        const Valvo = (F.sub === 'arredondamento' ? c.emerg_V_toque_frac : c.emerg_V_frac) * Vs;
+        return { modo: 'transicao', V_m_s: Valvo, altitude_m: F.altRef, vz_ff_m_s: vzff, rumo_rad: rumo,
+          alinhar_solo: F.sub === 'arredondamento',
+          linha: { origem_m: F.pos0, rumo_rad: rumo } };
       }
       case 'estrada': {
         this.bracoCmd = 0; this.asaCmd = 0;

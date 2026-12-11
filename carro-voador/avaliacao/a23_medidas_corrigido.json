@@ -1,0 +1,164 @@
+{
+  "projeto": "projeto_corrigido.json",
+  "versao": "corrigido",
+  "massa_kg": 1281.8,
+  "cg_O_m": [
+    0.05644390700577314,
+    -0.14282415353409267,
+    0
+  ],
+  "pairar": {
+    "W_N": 12574.458,
+    "T_cmd_total_N": 12574.46759355011,
+    "download_fracao": 1.3886193736875867e-10,
+    "a_y": 0.0000072613461040926914,
+    "P_rot_el_W": 336370.1762283531,
+    "P_total_W": 337870.1762283532,
+    "F_aero_y_N": -0.0000017461135992420865,
+    "F_corpo_y_N": -8.892813040007441e-10,
+    "somaT_N": 12574.467593550029,
+    "C_taxa": 5.78924259474359,
+    "passos_saturados": 0,
+    "passos": 480,
+    "P_rot_max_el_W": 84125.5072984119,
+    "P_eixo_max_rotor_W": 75712.95656857072
+  },
+  "pairar_bateria_real": {
+    "W_N": 12574.458,
+    "T_cmd_total_N": 12574.46759355011,
+    "download_fracao": 1.3886193736875867e-10,
+    "a_y": 0.0000072613461040926914,
+    "P_rot_el_W": 336370.1762283531,
+    "P_total_W": 337870.1762283532,
+    "F_aero_y_N": -0.0000017461135992420865,
+    "F_corpo_y_N": -8.892813040007441e-10,
+    "somaT_N": 12574.467593550029,
+    "C_taxa": 5.78924259474359,
+    "passos_saturados": 0,
+    "passos": 480,
+    "P_rot_max_el_W": 84125.5072984119,
+    "P_eixo_max_rotor_W": 75712.95656857072
+  },
+  "P_bateria_max_W": {
+    "0.9": 462388.10199359944,
+    "0.5": 414168.9239114077,
+    "0.2": 402114.12939085974,
+    "0.1": 386073.5298528092
+  },
+  "empuxo": {
+    "T_sobre_W": 1.2836816995991949,
+    "T_sobre_W_efetivo": 1.2836816994209403,
+    "T_sobre_W_bateria": 1.1240906791230196,
+    "P_eixo_pairar_rotor_isolado_W": 75632.18728019056,
+    "carga_motor_pairar": 0.6875653389108233
+  },
+  "cruzeiro": {
+    "V_m_s": 50,
+    "alfa_graus": 3.8576605935159556,
+    "profundor_graus": 3.1617700705820604,
+    "D_N": 1621.10898251768,
+    "L_sobre_D": 7.756701206152778,
+    "CL_asa": 0.6806014458382212,
+    "CD_total": 0.08822361809620026,
+    "margem_estatica": 0.09435793910980829,
+    "My_beta005_Nm": -125.054882577831,
+    "My_corpo_beta005_Nm": 538.3935602560131,
+    "My_deriva_beta005_Nm": -663.4484428338441,
+    "CD0_equivalente": 0.06060000000000001,
+    "CdA_parasita_m2": 0.7272000000000001,
+    "componentes_m2": {
+      "asa_perfil_m2": 0.10799999999999998,
+      "empenagem_horizontal_m2": 0.0198,
+      "empenagem_vertical_m2": 0.0144,
+      "corpo_frontal_m2": 0.525,
+      "extras_voo_m2": 0.06
+    },
+    "_alfa": 0.06732887878129204,
+    "P_el_W": 111579.82225929403,
+    "P_eixo_W": 95170.44192281106,
+    "eta_helice": 0.8497575244807442,
+    "eta_motor": 0.8529359520008005
+  },
+  "margem_estatica_alfa3_V50": 0.07611362420254188,
+  "varredura": [
+    {
+      "V_m_s": 40,
+      "D_N": 1505,
+      "P_el_kW": 81.4,
+      "Wh_km": 576,
+      "margem": 0.197,
+      "CL": 1.06
+    },
+    {
+      "V_m_s": 42.5,
+      "D_N": 1504,
+      "P_el_kW": 87,
+      "Wh_km": 578,
+      "margem": 0.165,
+      "CL": 0.938
+    },
+    {
+      "V_m_s": 45,
+      "D_N": 1526,
+      "P_el_kW": 93.9,
+      "Wh_km": 589,
+      "margem": 0.137,
+      "CL": 0.837
+    },
+    {
+      "V_m_s": 47.5,
+      "D_N": 1566,
+      "P_el_kW": 102.1,
+      "Wh_km": 606,
+      "margem": 0.114,
+      "CL": 0.753
+    },
+    {
+      "V_m_s": 50,
+      "D_N": 1621,
+      "P_el_kW": 111.6,
+      "Wh_km": 628,
+      "margem": 0.094,
+      "CL": 0.681
+    },
+    {
+      "V_m_s": 52.5,
+      "D_N": 1690,
+      "P_el_kW": 122.3,
+      "Wh_km": 655,
+      "margem": 0.077,
+      "CL": 0.619
+    },
+    {
+      "V_m_s": 55.6,
+      "D_N": 1792,
+      "P_el_kW": 137.3,
+      "Wh_km": 693,
+      "margem": 0.06,
+      "CL": 0.554
+    },
+    {
+      "V_m_s": 60,
+      "D_N": 1964,
+      "P_el_kW": 161.7,
+      "Wh_km": 756,
+      "margem": 0.039,
+      "CL": 0.48
+    }
+  ],
+  "missao": {
+    "energia_missao_kWh": 35.740145854635195,
+    "energia_restante_util_kWh": 7.5313779400253775,
+    "reserva_fracao": 0.21072599901123854,
+    "soc_final": 0.24458645863869102,
+    "T_final_C": 27.714774892676928,
+    "energia_nao_entregue_kWh": 0,
+    "falta_max_kW": 0,
+    "P_disp_min_no_pairar_kW": 406.0106470514496,
+    "energia_util_total_kWh": 43.99406629285258
+  },
+  "estrada": {
+    "t_0_100_s": 8.070833333333141,
+    "consumo_rodas_Wh_km": 130.41163417526
+  }
+}

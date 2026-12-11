@@ -139,6 +139,8 @@ export const CONFIG_CONTROLE = {
   estrada: {
     Kp_vel: 0.25, Ki_vel: 0.05, K_freio: 0.4,   // [1/(m/s)], [1/m], [1/(m/s)]
     K_rumo: 1.2, K_xt: 0.05,                    // [rad/rad], [rad/m]
+    a_lat_max_m_s2: 30,                         // [m/s²] aceleração lateral máxima pedida à direção (o corpo é
+                                                // direcionalmente instável em alta V: precisa de autoridade)
   },
   // --- alocação ---
   alocacao: {
@@ -854,7 +856,7 @@ export class ControladorVoo {
     // altitude
     const yRef = ref.altitude_m !== undefined ? ref.altitude_m - ctx.base : (this.posMem ? this.posMem[1] : pos[1]);
     if (!this.posMem) this.posMem = pos.slice();
-    const vzCmd = clamp(c.Kp_alt_1_s * (yRef - pos[1]), -c.vz_max_m_s, c.vz_max_m_s);
+    const vzCmd = clamp(c.Kp_alt_1_s * (yRef - pos[1]) + (ref.vz_ff_m_s ?? 0), -c.vz_max_m_s, c.vz_max_m_s);
 
     // velocidade → aceleração (eixos rumo/lateral/vertical)
     const ev = sub(vgDes, [vel[0], 0, vel[2]]);
@@ -881,7 +883,10 @@ export class ControladorVoo {
     this.psiArFilt += psiPontoPrev * dt + envolver(psiArInst - this.psiArFilt) * Math.min(1, dt / c.tau_rumo_ar_s);
     const psiAr = this.psiArFilt;
     const wPsi = clamp((V_ar - c.V_coordenado_m_s[0]) / (c.V_coordenado_m_s[1] - c.V_coordenado_m_s[0]), 0, 1);
-    const psiDes = psiT + wPsi * envolver(psiAr - psiT);
+    let psiDes = psiT + wPsi * envolver(psiAr - psiT);
+    // arredondamento para toque nas rodas: nariz alinhado com a TRAJETÓRIA de solo (tira o caranguejo; a
+    // deriva lateral é segurada pela rolagem) — tocar caranguejado e frear causa cavalo-de-pau
+    if (ref.alinhar_solo && Math.hypot(vel[0], vel[2]) > 5) psiDes = Math.atan2(-vel[2], vel[0]);
     // rolagem para a aceleração lateral (curva coordenada)
     const lim = c.rolagem_max_rad;
     const phiDes = clamp(Math.atan2(aLat, g), -lim, lim);
@@ -1084,10 +1089,14 @@ export class ControladorVoo {
     let acel = clamp(u, 0, 1), freio = clamp(-c.K_freio * eV, 0, 1);
     if (Vc <= 0.01 && Math.abs(V) < 0.3) { acel = 0; freio = 1; this.iEstrada = 0; }
     if (u > 0) freio = 0;
+    freio = Math.min(freio, ref.freio_max ?? 1);
     let xt = 0;
     if (ref.linha) xt = dot(sub(tele.pos_m, ref.linha.origem_m), rgt);
     // direção > 0 = curva à esquerda (ψ aumenta); desvio à direita (xt > 0) → esquerda
-    const dirMax = this.projeto.estrada.esterco_max_rad;
+    // limite de esterço pela aceleração lateral (modelo bicicleta: a_lat ≈ V²·δ/L) — evita capotar em alta V
+    const rp = this.projeto.estrada.rodas_posicoes_m;
+    const L = rp ? Math.abs(rp[0][0] - rp[2][0]) : 2.7; // [m] entre-eixos
+    const dirMax = Math.min(this.projeto.estrada.esterco_max_rad, c.a_lat_max_m_s2 * L / Math.max(V * V, 1));
     const dir = clamp(c.K_rumo * envolver(psiT - e.psi) + c.K_xt * xt, -dirMax, dirMax) * (V < 0 ? -1 : 1);
     return {
       rotores: [0, 1, 2, 3].map(() => ({ T_cmd_N: 0, delta_cmd_rad: 0 })),

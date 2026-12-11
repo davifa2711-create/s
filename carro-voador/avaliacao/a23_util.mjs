@@ -25,7 +25,9 @@ function repartir(p, cg, Ttot) {
  * Bisseção no empuxo total para aceleração vertical média nula entre 1,5 e 3,5 s (velocidade zerada em t = 1 s).
  * Retorna P elétrica dos rotores, força aerodinâmica vertical (esteira no corpo), ΣT, saturação.
  */
-export function medirPairar(p, { h = 20, soc = 0.9, carga } = {}) {
+export function medirPairar(p0, { h = 20, soc = 0.9, carga, semLimiteBateria = false } = {}) {
+  // semLimiteBateria: cópia com C_max = 30 para medir a potência NECESSÁRIA quando a bateria real não a fornece
+  const p = semLimiteBateria ? { ...p0, bateria: { ...p0.bateria, C_max: 30 } } : p0;
   const W = calcularMassaInercia(p, carga || {}).massa_kg * p.constantes.g;
   const rodar = (Ttot) => {
     const s = new Simulacao(p, { estadoInicial: { pairando: h }, soc_inicial: soc, carga });
@@ -37,7 +39,7 @@ export function medirPairar(p, { h = 20, soc = 0.9, carga } = {}) {
     s.estado = { ...s.estado, vel: [0, 0, 0], omega: [0, 0, 0] };
     const acc = { P: 0, Pt: 0, Fa: 0, Fc: 0, T: 0, n: 0, sat: 0, C: 0, theta: 0 };
     let vz0 = null, t0 = 0;
-    s.rodar(2.5, (t, sim) => {
+    s.rodar(3.5, (t, sim) => {
       if (t.t_s < 1.5) return;
       if (vz0 === null) { vz0 = t.vz_m_s; t0 = t.t_s; }
       const R = sim._ultimoRes;
@@ -91,7 +93,7 @@ export function aeroCruzeiro(p, V, { rho = p.constantes.rho0, massa_kg } = {}) {
   const W = (massa_kg ?? mi.massa_kg) * p.constantes.g;
   const aero = new Aerodinamica(p, mi.cg_O_m);
   const uni = (a, b = 0) => { const w = [-V * Math.cos(a) * Math.cos(b), V * Math.sin(a) * Math.cos(b), -V * Math.sin(b)]; return () => w; };
-  const calc = (a, ex = {}) => aero.calcular({ w_ar: uni(a, ex.beta ?? 0), u_ar_cg: [V * Math.cos(a), -V * Math.sin(a), 0], rho, h_solo_m: Infinity, abertura_asa: 1, ...ex });
+  const calc = (a, ex = {}) => { const wf = uni(a, ex.beta ?? 0); return aero.calcular({ w_ar: wf, u_ar_cg: wf().map((x) => -x), rho, h_solo_m: Infinity, abertura_asa: 1, ...ex }); };
   const alfaPara = (L, ex) => { let lo = -0.15, hi = 0.3; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (calc(m, ex).L_N > L) hi = m; else lo = m; } return (lo + hi) / 2; };
   let prof = 0, a = 0;
   for (let k = 0; k < 25; k++) {
