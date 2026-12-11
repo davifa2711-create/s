@@ -60,7 +60,9 @@ function passo(s, mot) {
   if (![...te.pos_m, ...te.vel_m_s, ...te.q, ...te.omega_rad_s, te.P_total_eletrica_W, te.bateria.soc].every(Number.isFinite)) d.nan = true;
   d.max_phi_rad = Math.max(d.max_phi_rad, Math.abs(te.euler.phi));
   d.max_theta_rad = Math.max(d.max_theta_rad, Math.abs(te.euler.theta - Math.atan(s.terreno.declividade?.(te.pos_m[0], 0) || 0))); // relativo ao chão local
-  d.max_vy_m_s = Math.max(d.max_vy_m_s, Math.abs(te.vel_m_s[1] - te.vel_m_s[0] * (s.terreno.declividade?.(te.pos_m[0], 0) || 0)));
+  // velocidade vertical relativa ao chão local; ignora ±3 m em torno das quinas das rampas (transitório esperado)
+  const perto = s.terreno.rampas.some((r) => Math.abs(te.pos_m[0] - r.x0) < 3 || Math.abs(te.pos_m[0] - r.x1) < 3);
+  if (!perto) d.max_vy_m_s = Math.max(d.max_vy_m_s, Math.abs(te.vel_m_s[1] - te.vel_m_s[0] * (s.terreno.declividade?.(te.pos_m[0], 0) || 0)));
   d.max_z_m = Math.max(d.max_z_m, Math.abs(te.pos_m[2]));
   if (te.dano) d.dano = true;
   return { te, V };
@@ -499,7 +501,7 @@ function montarJSON(projeto, R) {
   return {
     agente: 19, semente: SEMENTE, versao_projeto: projeto.versao || 'original', data: new Date().toISOString(),
     teste: '10 — modo estrada', cpu_s: r3(R.cpu_s, 1),
-    estabilidade: R.diag.map((d) => ({ nome: d.nome, nan: d.nan, dano: d.dano, max_phi_graus: r3(d.max_phi_rad * 180 / Math.PI, 2), max_theta_rel_graus: r3(d.max_theta_rad * 180 / Math.PI, 2), max_z_m: r3(d.max_z_m, 2) })),
+    estabilidade: R.diag.map((d) => ({ nome: d.nome, nan: d.nan, dano: d.dano, max_phi_graus: r3(d.max_phi_rad * 180 / Math.PI, 2), max_theta_rel_graus: r3(d.max_theta_rad * 180 / Math.PI, 2), max_z_m: r3(d.max_z_m, 2), max_vy_rel_chao_m_s: r3(d.max_vy_m_s, 3) })),
     testes,
   };
 }

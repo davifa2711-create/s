@@ -40,6 +40,8 @@ export class Simulacao {
     this.altitude_base_m = op.altitude_base_m ?? projeto.atmosfera.altitude_base_m;
     this.T_ambiente_C = op.T_ambiente_C ?? (isa(this.altitude_base_m).T_K - 273.15);
     this.mi = calcularMassaInercia(projeto, op.carga || {});
+    // constantes do ar do projeto (g do projeto = 9,81; R, γ, T0, p0, gradiente)
+    this._constIsa = { T0_K: projeto.constantes.T0_K, p0_Pa: projeto.constantes.p0_Pa, R_ar: projeto.constantes.R_ar, gama: projeto.constantes.gama, lapse_K_m: projeto.constantes.lapse_K_m };
     const cg = this.mi.cg_O_m;
     this.terreno = op.terreno || new Terreno();
     const v = op.vento || {};
@@ -56,7 +58,7 @@ export class Simulacao {
     }));
     this.aero = new Aerodinamica(projeto, cg);
     this.rodas = new Rodas(projeto, cg);
-    this.casco = new ContatoCasco(projeto, cg);
+    this.casco = new ContatoCasco(projeto, cg, this.mi);
     this.bateria = new Bateria(projeto, {
       soc_inicial: op.soc_inicial ?? projeto.bateria.soc_inicial,
       T_inicial_C: op.T_bateria_C ?? projeto.bateria.T_inicial_C,
@@ -125,7 +127,7 @@ export class Simulacao {
 
     // 2) Atmosfera e vento
     const altitude = this.altitude_base_m + est.pos[1]; // m acima do nível do mar
-    const atm = isa(altitude, this.T_ambiente_C + 273.15 - isa(this.altitude_base_m).T_K);
+    const atm = isa(altitude, this.T_ambiente_C + 273.15 - isa(this.altitude_base_m, 0, this._constIsa).T_K, this._constIsa);
     const rho = atm.rho; // kg/m³
     const hTerr = this.terreno.altura(est.pos[0], est.pos[2]);
     const h_agl = est.pos[1] - hTerr; // m
@@ -211,6 +213,8 @@ export class Simulacao {
     const P_rot = resRot.reduce((a, r) => a + r.P_eletrica_W, 0); // W
     const P_total = P_rot + resRodas.P_eletrica_W + P_aux; // W
     const resBat = this.bateria.passo(dt, P_total);
+    // A bateria também está "limitando" quando os rotores bateram no teto repartido dela (atuação via rotor)
+    this._limitadoPeloTeto = Number.isFinite(P_disp_rot) && resRot.some((r) => r.saturado) && P_rot >= 0.98 * P_disp_rot;
     this.P_disp_W = resBat.P_disponivel_max_W;
 
     // 9) Integração do corpo rígido (gravidade somada dentro de integrar)
@@ -282,7 +286,7 @@ export class Simulacao {
       },
       bateria: {
         soc: this.bateria.soc ?? rb?.soc, V_V: rb?.V_terminal_V ?? 0, I_A: rb?.I_A ?? 0, C_taxa: (rb?.I_A ?? 0) / Ah,
-        T_C: rb?.T_C ?? this.bateria.T_C, P_W: rb?.P_fornecida_W ?? 0, limitada: !!rb?.limitada,
+        T_C: rb?.T_C ?? this.bateria.T_C, P_W: rb?.P_fornecida_W ?? 0, limitada: !!rb?.limitada || !!this._limitadoPeloTeto,
         energia_usada_kWh: (this.bateria.energiaUsada_J ?? 0) / 3.6e6,
         energia_restante_util_kWh: (this.bateria.energiaRestanteUtil_J ?? 0) / 3.6e6,
         esgotada: !!rb?.esgotada, P_disponivel_max_W: rb?.P_disponivel_max_W,

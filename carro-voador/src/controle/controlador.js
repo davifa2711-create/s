@@ -143,7 +143,7 @@ export const CONFIG_CONTROLE = {
     custo_a: 0.01,            // custo do empuxo axial (normalizado por T_nom) — reparte por igual
     custo_b_pairar: 0.30,     // custo do desvio de inclinação (força perpendicular ao eixo nominal)
     custo_b_frente: 0.40,
-    custo_superficie: 0.03,   // custo de deflexão (normalizado pela deflexão máxima)
+    custo_superficie: 0.005,   // custo de deflexão (normalizado pela deflexão máxima)
     desvio_delta_max_rad: 0.30, // [rad] maior desvio de inclinação individual em relação ao δ coletivo
     horizonte_taxa_s: 0.25,   // [s] o desvio pedido fica a no máximo taxa_inclinacao·horizonte da inclinação medida
     T_min_frac: 0.02,         // [-] empuxo mínimo de um rotor em voo (fração de T_max)
