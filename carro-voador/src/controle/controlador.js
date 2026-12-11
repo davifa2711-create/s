@@ -83,7 +83,11 @@ export const CONFIG_CONTROLE = {
     v_xt_max_m_s: 6.0,          // [m/s]
     V_mistura_ar_m_s: [5, 15],  // [m/s] abaixo: guia por velocidade de solo; acima: por velocidade do ar
     piso_axial_V_m_s: 15,      // [m/s] acima desta V frontal vale o piso de inclinação (ar entrando por cima)
-    V_axial_min_m_s: 1.0,     // [m/s] velocidade axial mínima no disco em voo à frente
+    V_axial_min_m_s: -2.0,    // [m/s] velocidade axial mínima no disco em voo à frente (negativa = ar por baixo,
+                              // permite frear inclinando para trás; limitada pelo empuxo mínimo abaixo)
+    folga_inducao_m_s: 1.5,   // [m/s] empuxo mínimo tal que v_induzida > −V_axial + folga (potência > 0: a planta
+                              // reparte a potência da bateria pela potência do passo anterior, e um rotor com
+                              // potência ≤ 0 (moinho) nunca mais recebe potência → empuxo some)
     tau_rumo_ar_s: 2.5,       // [s] filtro da direção do vento relativo usada como rumo do nariz
     V_coordenado_m_s: [12, 22], // [m/s] acima: nariz segue o vento relativo (coordenado); abaixo: rumo fixo
     Kp_alt_1_s: 0.45,           // [1/s] erro de altitude → vz
@@ -1007,7 +1011,15 @@ export class ControladorVoo {
       else if (this.TmaxAdapt[i] !== null) this.TmaxAdapt[i] += (Tm - this.TmaxAdapt[i]) * Math.min(1, dt / 1.0);
       if (this.TmaxAdapt[i] !== null) Tm = Math.min(Tm, Math.max(this.TmaxAdapt[i], 0.5 * Tm));
       Tmax.push(Tm);
-      Tmin.push(ca.T_min_frac * Tm);
+      // empuxo mínimo em escoamento de baixo para cima (V_axial < 0): v_i ≈ T/(2ρA·V) deve superar −V_axial
+      let Tmi = ca.T_min_frac * Tm;
+      if (Number.isFinite(deltaPiso)) {
+        const uxy = Math.hypot(ctx.u[0], ctx.u[1]);
+        const Vax = ctx.u[0] * Math.sin(this.delta0) + ctx.u[1] * Math.cos(this.delta0);
+        const falta = this.cfg.frente.folga_inducao_m_s - Vax; // [m/s]
+        if (falta > 0) Tmi = Math.max(Tmi, Math.min(0.5 * Tm, 2 * ctx.rho * this.alocador.A * uxy * falta));
+      }
+      Tmin.push(Tmi);
     }
 
     // [Pa] pressão dinâmica para as superfícies: só a componente FRONTAL do vento relativo conta (em descida

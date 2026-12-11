@@ -380,8 +380,11 @@ export class Aerodinamica {
     // ---------------- Empenagem ----------------
     let eh = null, ev = null, eps = 0;
     if (this.usar.empenagem) {
-      // downwash na cauda: ε = 2·CL_asa/(π·AR_ef)·φ  [rad] (sem atraso; contrato não passa dt)
-      if (asa) eps = ((2 * CL_asa) / (Math.PI * asa.ARef)) * phi;
+      // downwash na cauda: ε = 2·CL_ref/(π·AR)·φ  [rad] (sem atraso; contrato não passa dt).
+      // CL_ref = sustentação real da asa referida à área NOMINAL S (= CL_asa·abertura, pois a área efetiva
+      // é S·abertura) e AR nominal: equivale a ε = 2·L/(π·q·b²). Vai a zero suavemente com a abertura
+      // (sem divisão por AR_efetivo → 0) e coincide com 2·CL/(π·AR) com a asa aberta.
+      if (asa) eps = ((2 * CL_asa * abertura) / (Math.PI * this.AR)) * phi;
       // profundor > 0 → bordo de fuga para baixo → +ΔCL na cauda → Mz < 0
       const dclE = this.a2d * H.tau * etaComando(Math.abs(prof)) * prof;
       const fC = CONST_AERO.fator_clmax_comando;
@@ -415,6 +418,9 @@ export class Aerodinamica {
       const C = pj.corpo;
       corpo = forcaZero();
       // Arrasto frontal no ponto O: F_x = ½ρ·CdA_x·|w_x|·w_x  [N], CdA_x = Cd·A + CdA_extra·abertura [m²]
+      // Nota: CdA_extra_voo (braços, cubos, rodas expostas em voo) é escalado pela abertura da ASA, que o
+      // contrato manda usar como único sinal de "modo voo" (este módulo não recebe a abertura dos braços).
+      // Aproximação: na transição real braços e asa abrem com tempos diferentes (6 s e 8 s).
       const rO = scale(this.cg, -1);
       const wO = w_ar(rO);
       const CdAx = C.Cd_frontal * C.area_frontal_m2 + C.CdA_extra_voo_m2 * abertura;

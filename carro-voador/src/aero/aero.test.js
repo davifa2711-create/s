@@ -204,3 +204,28 @@ test('CD0 equivalente do avião inteiro vs 0,030 do projeto', (t) => {
   assert.ok(Math.abs(r0.CD_total - det.CD0_equivalente) < 0.01);
   assert.ok(det.CD0_equivalente > det.CD0_referencia_projeto);
 });
+
+test('continuidade de F e M com a abertura da asa de 0 a 1 (sem degrau nem pico de downwash)', (t) => {
+  for (const alfa of [2 * graus, 8 * graus]) {
+    let ant = null, maxDF = 0, maxDM = 0, maxEps = 0;
+    for (let i = 0; i <= 2000; i++) {
+      const s = i / 2000;
+      const r = completo.calcular(ent(alfa, { abertura_asa: s }));
+      assert.ok(r.F.every(Number.isFinite) && r.M.every(Number.isFinite));
+      maxEps = Math.max(maxEps, Math.abs(r.downwash_rad));
+      if (ant) {
+        for (let j = 0; j < 3; j++) {
+          maxDF = Math.max(maxDF, Math.abs(r.F[j] - ant.F[j]));
+          maxDM = Math.max(maxDM, Math.abs(r.M[j] - ant.M[j]));
+        }
+      }
+      ant = r;
+    }
+    t.diagnostic(`α = ${(alfa / graus).toFixed(0)}°: maior ΔF = ${maxDF.toFixed(1)} N, ΔM = ${maxDM.toFixed(1)} N·m por Δabertura = 0,0005; ε máx = ${maxEps.toFixed(4)} rad`);
+    // asa inteira a 8° gera ~17 kN; por passo de 1/2000 a variação deve ser ≪ 100 N e ≪ 200 N·m
+    assert.ok(maxDF < 100 && maxDM < 200);
+    // ε não pode passar do valor de asa aberta
+    const eAberta = Math.abs(completo.calcular(ent(alfa)).downwash_rad);
+    assert.ok(maxEps <= eAberta + 1e-9);
+  }
+});
