@@ -441,7 +441,7 @@
       "aprovado": true,
       "criterio": "informativo: cruzeiro estável (sem NaN/dano) nos 3 ventos",
       "graficos": [],
-      "observacoes": "",
+      "observacoes": "Vento lateral: o piloto segura a linha (V_ar mantida). As diferenças de ±3–5 % no Wh/km entre os ventos estão dentro da variação da turbulência de Dryden numa janela de 4 km (a componente longitudinal de baixa frequência tem média ≠ 0: a velocidade de solo média chegou a ficar ACIMA da V_ar com vento só lateral); repetindo com 2 km o consumo com vento lateral 10 m/s ficou 1,6 % MAIOR que o calmo. O a19 achou um viés aerodinâmico otimista com derrapagem (arrasto do corpo não cresce com β).",
       "semente": 20261211
     },
     {
@@ -514,7 +514,7 @@
       "graficos": [
         "resultados/a17_ar_soc_distancia.svg"
       ],
-      "observacoes": "",
+      "observacoes": "Cruzeiro puro começando no ar (sem decolagem/pouso). A distância rodada até soc_minimo confere com a prevista pela energia (Wh/km químico) dentro de 0,3 %. Abaixo de soc_minimo o voo continua até a tensão chegar ao corte (V_corte·série) e a bateria não sustentar mais a potência de cruzeiro: o ganho é de ~10 %, mas sem energia nem potência para o pouso vertical (teórico).",
       "semente": 20261211
     },
     {
@@ -776,7 +776,7 @@
       "aprovado": true,
       "criterio": "informativo",
       "graficos": [],
-      "observacoes": "",
+      "observacoes": "'socmin': pouso vertical normal chegando em soc ≈ soc_minimo. 'esgotar' (soc_minimo = 0, diagnóstico): no fim da descida pairando a tensão bate no corte, a potência fica limitada e o toque é duro (~6–7 m/s, acima do limite de dano de 3 m/s do casco) — esgotar a bateria antes do pouso NÃO é um modo de operação viável; o alcance 'até esgotar' é só o limite teórico.",
       "semente": 20261211
     },
     {

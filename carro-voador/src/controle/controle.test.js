@@ -125,7 +125,7 @@ test('transição para 55 m/s, cruzeiro 3 km, volta a pairar (planta simples)', 
   const fases = [
     { tipo: 'transicao_cruzeiro', V_m_s: 55, altitude_m: 100 },
     { tipo: 'cruzeiro', V_m_s: 55, altitude_m: 100, distancia_m: 3000, rumo_rad: 0 },
-    { tipo: 'transicao_pairar' },
+    { tipo: 'transicao_pairar', altitude_m: 100 }, // altitude dada: sem a descida com a asa (padrão: 30 m AGL)
     { tipo: 'pairar', duracao_s: 5 },
   ];
   const p = new PilotoAutomatico(projeto, mi, fases);

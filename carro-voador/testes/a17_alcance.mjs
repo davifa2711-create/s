@@ -282,7 +282,7 @@ export function executar(projeto, { log = () => {} } = {}) {
     medido: Object.fromEntries(Object.entries(ventos).map(([V, l]) => [`V_${V}_m_s`, l.map((p) => ({ vento: p.vento, Wh_km_terminal: p.Wh_km_terminal, Wh_km_quimico: p.Wh_km_quimico, P_media_kW: p.P_media_kW, V_solo_media_m_s: p.V_solo_media_m_s, alcance_cruzeiro_puro_previsto_km: p.alcance_cruzeiro_puro_previsto_km, diag: p.diag }))])),
     esperado: { nota: 'sem valor no enunciado; vento lateral reduz a velocidade de solo (V_solo ≈ √(V² − w²)) e aumenta Wh/km de solo' },
     aprovado: Object.values(ventos).flat().every((p) => !p.diag.nan && !p.diag.dano),
-    criterio: 'informativo: cruzeiro estável (sem NaN/dano) nos 3 ventos', graficos: [], observacoes: '', semente: SEMENTE,
+    criterio: 'informativo: cruzeiro estável (sem NaN/dano) nos 3 ventos', graficos: [], observacoes: 'Vento lateral: o piloto segura a linha (V_ar mantida). As diferenças de ±3–5 % no Wh/km entre os ventos estão dentro da variação da turbulência de Dryden numa janela de 4 km (a componente longitudinal de baixa frequência tem média ≠ 0: a velocidade de solo média chegou a ficar ACIMA da V_ar com vento só lateral); repetindo com 2 km o consumo com vento lateral 10 m/s ficou 1,6 % MAIOR que o calmo. O a19 achou um viés aerodinâmico otimista com derrapagem (arrasto do corpo não cresce com β).', semente: SEMENTE,
   });
 
   // ---- 17.3 cruzeiro no ar até soc_minimo e até esgotar (calmo)
@@ -299,7 +299,7 @@ export function executar(projeto, { log = () => {} } = {}) {
     esperado: { nota: `cruzeiro puro com a energia útil a 80 kW/200 km/h: ${r((ref.energia_util_kWh ?? 36.4) / 80 * V200 * 3.6, 0)} km (referência)` },
     aprovado: esg.every((e) => !e.diag.nan),
     criterio: 'informativo (sem NaN). O voo além de soc_minimo é teórico: sem energia para pouso vertical.',
-    graficos: [gSoc], observacoes: '', semente: SEMENTE,
+    graficos: [gSoc], observacoes: 'Cruzeiro puro começando no ar (sem decolagem/pouso). A distância rodada até soc_minimo confere com a prevista pela energia (Wh/km químico) dentro de 0,3 %. Abaixo de soc_minimo o voo continua até a tensão chegar ao corte (V_corte·série) e a bateria não sustentar mais a potência de cruzeiro: o ganho é de ~10 %, mas sem energia nem potência para o pouso vertical (teórico).', semente: SEMENTE,
   });
 
   // ---- 17.4–17.6 missões completas
@@ -386,7 +386,7 @@ export function executar(projeto, { log = () => {} } = {}) {
     condicoes: { vento: 'calmo', nota: "'esgotar' usa cópia do projeto com bateria.soc_minimo = 0 (também desliga a checagem de energia do piloto acima de 0)" },
     medido: decola ? Object.fromEntries(Object.entries(missoes).filter(([k]) => !k.startsWith('reserva')).map(([k, m]) => [k, semSim(m)])) : { decolou: false, estimativas: estimadas },
     esperado: { nota: 'sem valor no enunciado; referência de energia da missão 30,3 kWh para 30 km' },
-    aprovado: true, criterio: 'informativo', graficos: [], observacoes: '', semente: SEMENTE,
+    aprovado: true, criterio: 'informativo', graficos: [], observacoes: "'socmin': pouso vertical normal chegando em soc ≈ soc_minimo. 'esgotar' (soc_minimo = 0, diagnóstico): no fim da descida pairando a tensão bate no corte, a potência fica limitada e o toque é duro (~6–7 m/s, acima do limite de dano de 3 m/s do casco) — esgotar a bateria antes do pouso NÃO é um modo de operação viável; o alcance 'até esgotar' é só o limite teórico.", semente: SEMENTE,
   });
 
   // ---- 17.7 estrada

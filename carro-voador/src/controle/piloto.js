@@ -23,6 +23,7 @@ export const CONFIG_PILOTO = {
   a_nivelar_m_s2: 0.8,           // [m/s²] desaceleração da rampa de altitude ao chegar ao alvo (decolar/subir)
   fechar_asa_apos_transicao: true,  // recolhe a asa ao terminar transicao_pairar (asa aberta em descida vertical
                                  // recebe o ar por baixo: momento de arfagem grande e superfícies sem efeito)
+  V_solo_rumo_m_s: 5,            // [m/s] velocidade no solo mínima para usar a trajetória como rumo padrão
   t_pos_toque_s: 1.0,            // [s] após o corte do empuxo para concluir o pouso
   // pouso de emergência corrido (falha de rotor em voo à frente)
   emerg_V_min_frac: 0.9,         // [-] V_ar/V_estol mínima para optar pelo pouso corrido
@@ -50,6 +51,15 @@ export const CONFIG_PILOTO = {
   emerg_perda_limitada_m: 3.0,   // [m] perda de altitude mínima para abortar
   frenagem_estrada_m_s2: 2.5,    // [m/s²] desaceleração planejada no fim do trecho de estrada
   vz_decolar_padrao_m_s: 2.0,
+  // descida com a asa antes da volta a pairar (descer centenas de metros pairando gasta energia demais)
+  h_transicao_pairar_agl_m: 30,  // [m] altura (rodas) padrão da transição de volta quando a fase não dá altitude_m
+  desc_asa_min_m: 40,            // [m] só desce com a asa se estiver mais alto que o alvo por mais que isto
+  vz_desc_asa_m_s: 3.0,          // [m/s] razão de descida planejada no cruzeiro descendente (~3° a 55 m/s)
+  folga_desc_asa_m: 500,         // [m] a descida termina esta distância antes do fim do cruzeiro
+  // aborto de decolagem/subida sem potência e reserva de bateria
+  t_max_solo_decolar_s: 10,      // [s] decolar: ainda no chão depois disto → aborta (corta os rotores)
+  h_saiu_chao_m: 1.0,            // [m] altura das rodas que conta como "saiu do chão"
+  soc_margem_pouso: 0.01,        // [-] no ar com SoC < soc_minimo + margem: pousa já (não descarrega à toa)
   vz_pousar_padrao_m_s: 1.5,
 };
 
@@ -78,6 +88,7 @@ export class PilotoAutomatico {
     this.bracoCmd = null; this.asaCmd = null;
     this.ref = null;
     this._falhasAvisadas = [false, false, false, false];
+    this._parciaisAvisadas = [1, 1, 1, 1]; // [-] última fração de potência avisada por rotor
   }
 
   _evento(texto) { this.eventos.push({ t_s: +this.t.toFixed(3), texto }); }
@@ -251,8 +262,29 @@ export class PilotoAutomatico {
         this._evento(`Falha do rotor ${i + 1} detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)`);
         novaFalha = true;
       }
+      // falha parcial (um dos motores redundantes): o rotor segue girando com teto menor; o controlador já
+      // reduz o T_max desse rotor e a missão continua (pairar/pousar na vertical, sem pouso de emergência)
+      const fp = r.fracao_potencia ?? 1;
+      if (!r.falho && fp < 1 && (this._parciaisAvisadas[i] ?? 1) > fp) {
+        this._parciaisAvisadas[i] = fp;
+        this._evento(`Falha parcial do rotor ${i + 1}: potência ${(100 * fp).toFixed(0)} % (motor redundante parado); missão segue`);
+      }
     });
     if (novaFalha && this.f && !this.concluido) this._planoFalha(tele);
+    // reserva: no ar com SoC no mínimo → pousa já (forward: volta a pairar e pousa; a verificação de energia
+    // da transição decide pelo pouso corrido se não der)
+    const b = this.projeto.bateria, soc = tele.bateria?.soc;
+    const noAr = !(tele.rodas?.no_chao || tele.rodas?.tocando);
+    if (this.f && !this.concluido && noAr && !this._socPouso && soc !== undefined && soc < b.soc_minimo + this.cfg.soc_margem_pouso
+      && !['pousar', 'pouso_emergencia', 'transicao_pairar'].includes(this.f.fase.tipo)) {
+      this._socPouso = true;
+      const frente = FASES_FRENTE.has(this.f.fase.tipo) && (tele.abertura_asa ?? 0) > 0.9;
+      this.fases = this.fases.slice(0, this.indice + 1).concat(frente
+        ? [{ tipo: 'transicao_pairar', altitude_m: tele.altitude_m ?? tele.pos_m[1] }, { tipo: 'pousar' }] : [{ tipo: 'pousar' }]);
+      this._evento(`SoC no mínimo (${(100 * soc).toFixed(1)} %): pouso imediato`);
+      this._fecharMetricas(tele);
+      this._proximaFase(tele);
+    }
     // potência insuficiente para pairar (teto da bateria) durante a volta a pairar com a asa aberta:
     // não dá para frear até parar → pouso corrido sustentado pela asa
     if (this.f && !this.concluido && this.f.fase.tipo === 'transicao_pairar' && (tele.abertura_asa ?? 0) > 0.9) {
@@ -297,10 +329,30 @@ export class PilotoAutomatico {
     return padrao;
   }
 
-  /** Depois da última fase: parado no chão, ou pairando onde estava. */
+  /** Altitude alvo da volta a pairar: a da fase; senão a altura padrão de transição (se bem abaixo) ou a atual. */
+  _altTransicaoPairar(fase, solo, altAtual) {
+    if (fase.altitude_m !== undefined) return fase.altitude_m;
+    const altPadrao = solo + this.cfg.h_transicao_pairar_agl_m;
+    return altAtual - altPadrao > this.cfg.desc_asa_min_m ? altPadrao : altAtual;
+  }
+
+  /** Encerra a missão: rotores cortados no chão (fase 'abortado'). */
+  _abortar(tele, texto) {
+    this._evento(texto);
+    this._fecharMetricas(tele);
+    this.concluido = true; this.faseAtual = 'abortado';
+    return { modo: 'solo' };
+  }
+
+  /** Depois da última fase: parado no chão (rotores cortados), ou pairando onde estava até o SoC mínimo. */
   _refFinal(tele) {
     const noChao = tele.rodas?.no_chao || tele.rodas?.tocando;
     if (noChao) return { modo: 'solo' };
+    const b = this.projeto.bateria;
+    if (this._pousoFinal || (tele.bateria?.soc !== undefined && tele.bateria.soc < b.soc_minimo + this.cfg.soc_margem_pouso)) {
+      if (!this._pousoFinal) { this._pousoFinal = tele.pos_m.slice(); this._evento('SoC mínimo após a missão: pouso'); }
+      return { modo: 'pouso', pos_m: [this._pousoFinal[0], 0, this._pousoFinal[2]], vz_m_s: this.cfg.vz_pousar_padrao_m_s };
+    }
     if (!this._posFinal) this._posFinal = tele.pos_m.slice();
     return { modo: 'pairar', pos_m: this._posFinal.slice() };
   }
@@ -335,11 +387,16 @@ export class PilotoAutomatico {
           const Pnec = this._potenciaPairarEstimada(tele);
           const Pdisp = tele.bateria?.P_disponivel_max_W ?? Infinity;
           if (Pnec > c.margem_potencia_pairar * Pdisp) {
-            this._evento(`Decolagem vertical inviável: pairar precisa ~${(Pnec / 1000).toFixed(0)} kW, bateria dá ${(Pdisp / 1000).toFixed(0)} kW — missão abortada no solo`);
-            this.concluido = true; this.faseAtual = 'abortado';
-            this._fecharMetricas(tele);
-            return { modo: 'solo' };
+            return this._abortar(tele, `Decolagem vertical inviável: pairar precisa ~${(Pnec / 1000).toFixed(0)} kW, bateria dá ${(Pdisp / 1000).toFixed(0)} kW — missão abortada no solo`);
           }
+        }
+        // sem potência para subir: voltou ao chão depois de sair, ou não sai do chão → corta e encerra
+        if (!noChao && (tele.h_rodas_m ?? Infinity) > c.h_saiu_chao_m) F.saiu = true;
+        if (noChao && F.saiu) {
+          return this._abortar(tele, `${fase.tipo === 'decolar' ? 'Decolagem' : 'Subida'} abortada: o veículo voltou ao chão (potência insuficiente) — rotores cortados`);
+        }
+        if (noChao && tf > c.t_max_solo_decolar_s) {
+          return this._abortar(tele, `${fase.tipo === 'decolar' ? 'Decolagem' : 'Subida'} abortada: não saiu do chão em ${c.t_max_solo_decolar_s} s — rotores cortados`);
         }
         const vz = Math.abs(fase.vz_m_s ?? c.vz_decolar_padrao_m_s);
         const alvo = fase.altitude_m;
@@ -371,6 +428,7 @@ export class PilotoAutomatico {
       case 'transicao_cruzeiro': {
         this.asaCmd = 1;
         const rumo = fase.rumo_rad ?? this._rumoAdiante() ?? F.psi0;
+        this.rumoTrajeto = rumo; // [rad] rumo da linha de voo (padrão para o cruzeiro seguinte)
         const altAlvo = fase.altitude_m ?? (F.altTC ??= alt); // [m] fixada na entrada da fase
         this._altAlvo = altAlvo;
         if (F.sub === 'inicio') {
@@ -386,20 +444,65 @@ export class PilotoAutomatico {
       }
       case 'cruzeiro': {
         this.asaCmd = 1;
-        const rumo = fase.rumo_rad ?? F.psi0;
+        // rumo padrão (sem rumo_rad): o da linha de voo da fase anterior; senão a direção da velocidade em
+        // relação ao solo; só em último caso a proa (com vento lateral a proa está caranguejada e a linha
+        // sairia desviada do trajeto)
+        if (F.rumoCruz === undefined) {
+          const v = tele.vel_m_s, vh = Math.hypot(v[0], v[2]);
+          F.rumoCruz = fase.rumo_rad ?? this.rumoTrajeto ?? (vh > c.V_solo_rumo_m_s ? Math.atan2(-v[2], v[0]) : F.psi0);
+        }
+        const rumo = F.rumoCruz;
+        this.rumoTrajeto = rumo;
         const d = [Math.cos(rumo), 0, -Math.sin(rumo)];
         const s = dot(sub(tele.pos_m, F.pos0), d); // [m] distância ao longo do rumo
         if (s >= (fase.distancia_m ?? 0)) F.terminou = true;
+        // cruzeiro descendente no fim do trecho quando a fase seguinte é a volta a pairar e se está muito
+        // acima da altura de transição: a asa desce (rotores em baixa potência) em vez de descer pairando
+        const altC = fase.altitude_m ?? F.alt0;
+        let altRef = altC, vzff = 0;
+        const prox = this.fases[this.indice + 1];
+        if (prox?.tipo === 'transicao_pairar' && fase.descer_no_fim !== false) {
+          if (F.solo === undefined) F.solo = alt - (tele.h_rodas_m ?? alt); // [m] altitude (escala de tele.altitude_m) com as rodas no chão
+          const altF = this._altTransicaoPairar(prox, F.solo, altC);
+          const dh = altC - altF;
+          if (dh > 0) {
+            const dDesc = dh * fase.V_m_s / c.vz_desc_asa_m_s; // [m]
+            const rest = (fase.distancia_m ?? 0) - c.folga_desc_asa_m - s;
+            if (rest < dDesc) {
+              if (!F.avisouDesc) { F.avisouDesc = true; this._evento(`Cruzeiro descendente: ${altC.toFixed(0)} → ${altF.toFixed(0)} m antes da volta a pairar`); }
+              altRef = altF + dh * clamp(rest / dDesc, 0, 1);
+              vzff = rest > 0 ? -dh / dDesc * fase.V_m_s : 0;
+            }
+          }
+        }
         return {
-          modo: 'cruzeiro', V_m_s: fase.V_m_s, altitude_m: fase.altitude_m ?? F.alt0, rumo_rad: rumo,
+          modo: 'cruzeiro', V_m_s: fase.V_m_s, altitude_m: altRef, vz_ff_m_s: vzff, rumo_rad: rumo,
           linha: { origem_m: F.pos0, rumo_rad: rumo },
         };
       }
       case 'transicao_pairar': {
         const rumo = this.controlador.rumoMem ?? F.psi0;
-        if (F.sub === 'inicio') { F.sub = 'desacelerando'; F.altAlvo = fase.altitude_m ?? alt; }
-        this._altAlvo = F.altAlvo;
         const Vs = this.controlador.Vestol(tele.rho ?? 1.225, this.mi.massa_kg);
+        if (F.sub === 'inicio') {
+          F.solo = alt - (tele.h_rodas_m ?? alt);
+          F.altAlvo = this._altTransicaoPairar(fase, F.solo, alt);
+          F.sub = 'desacelerando';
+          // muito acima do alvo e com a asa sustentando: desce primeiro com a asa (cruzeiro descendente)
+          if (alt - F.altAlvo > c.desc_asa_min_m && (tele.abertura_asa ?? 0) > 0.9 && (tele.V_ar_m_s ?? 0) > 1.1 * Vs) {
+            F.sub = 'descendo_asa'; F.altDesc = alt; F.Vdesc = Math.max(tele.V_ar_m_s, 1.3 * Vs);
+            this._evento(`Descida com a asa até ${F.altAlvo.toFixed(0)} m antes de frear`);
+          }
+        }
+        this._altAlvo = F.altAlvo;
+        if (F.sub === 'descendo_asa') {
+          F.altDesc = Math.max(F.altAlvo, F.altDesc - c.vz_desc_asa_m_s * dt);
+          if (alt - F.altAlvo < 3) F.sub = 'desacelerando';
+          else {
+            const rumoD = F.rumoD ?? (F.rumoD = this.rumoTrajeto ?? rumo);
+            return { modo: 'cruzeiro', V_m_s: F.Vdesc, altitude_m: F.altDesc, vz_ff_m_s: F.altDesc > F.altAlvo ? -c.vz_desc_asa_m_s : 0,
+              rumo_rad: rumoD, linha: { origem_m: F.pos0, rumo_rad: rumoD } };
+          }
+        }
         // antes de frear: a bateria consegue sustentar o pairar? (teoria do momento, calibrada na planta real)
         if (F.sub === 'desacelerando' && (tele.abertura_asa ?? 0) > 0.9 && !F.checouPot) {
           F.checouPot = true;
@@ -407,7 +510,7 @@ export class PilotoAutomatico {
           const Pdisp = tele.bateria?.P_disponivel_max_W ?? Infinity;
           // energia para frear, descer pairando (a ~vz_pousar) e pousar [J] vs energia utilizável restante
           const b = this.projeto.bateria, soc = tele.bateria?.soc;
-          const hDesc = Math.max(0, (fase.altitude_m ?? alt) - (alt - (tele.h_rodas_m ?? 0)));
+          const hDesc = Math.max(0, F.altAlvo - F.solo);
           const Enec = Pnec * (hDesc / c.vz_pousar_energia_m_s + c.t_pairar_extra_s);
           const Edisp = soc !== undefined ? (soc - b.soc_minimo) * b.capacidade_instalada_kWh * 3.6e6 : Infinity;
           const semPot = Pnec > c.margem_potencia_pairar * Pdisp, semEnergia = Enec > c.margem_energia_pairar * Edisp;

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="22" fill="#191919" font-size="14" font-weight="600">Alcance × velocidade (calmo) [corrigido]</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="316" text-anchor="end" fill="#666666">0</text>
+<line x1="64" x2="610" y1="257.6" y2="257.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="261.6" text-anchor="end" fill="#666666">100</text>
+<line x1="64" x2="610" y1="203.2" y2="203.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="207.2" text-anchor="end" fill="#666666">200</text>
+<line x1="64" x2="610" y1="148.8" y2="148.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="152.8" text-anchor="end" fill="#666666">300</text>
+<line x1="64" x2="610" y1="94.39999999999998" y2="94.39999999999998" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="98.39999999999998" text-anchor="end" fill="#666666">400</text>
+<line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="44" text-anchor="end" fill="#666666">500</text>
+<line x1="117.52941176470588" x2="117.52941176470588" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="117.52941176470588" y="330" text-anchor="middle" fill="#666666">50</text>
+<line x1="251.35294117647058" x2="251.35294117647058" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="251.35294117647058" y="330" text-anchor="middle" fill="#666666">100</text>
+<line x1="385.1764705882353" x2="385.1764705882353" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="385.1764705882353" y="330" text-anchor="middle" fill="#666666">150</text>
+<line x1="519" x2="519" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="519" y="330" text-anchor="middle" fill="#666666">200</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
+<text x="337" y="352" text-anchor="middle" fill="#666666">V (km/h)</text>
+<text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">alcance (km)</text>
+<line x1="64" x2="610" y1="295.68" y2="295.68" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="290.68" text-anchor="end" fill="#191919">missão ref. 30 km</text>
+<line x1="64" x2="610" y1="126.33279999999999" y2="126.33279999999999" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="121.33279999999999" text-anchor="end" fill="#191919">estrada ref. 250 km</text>
+<path d="M272.8 290.8L320.9 278.8L345.0 276.7L369.1 271.0L393.2 271.0L417.3 271.7L465.5 273.8L513.6 276.8L561.8 280.0L610.0 283.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.8 301.7L320.9 296.2L345.0 295.4L369.1 292.7L393.2 292.7L417.3 293.0L465.5 294.0L513.6 295.4L561.8 296.8L610.0 298.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 124.3L90.8 114.5L117.5 117.8L144.3 130.8L170.8 145.5L197.6 162.9L224.6 177.1L251.4 191.8L278.1 204.8L304.9 216.3L331.6 226.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90.8 72.7L251.4 153.5" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="618" x2="632" y1="153.4784" y2="153.4784" stroke="#f2a600" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="157.4784" fill="#191919">estrada a17 (20 km)</text>
+<line x1="618" x2="632" y1="226.59199999999998" y2="226.59199999999998" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="230.59199999999998" fill="#191919">estrada (a19) até soc_min</text>
+<line x1="618" x2="632" y1="283.0592" y2="283.0592" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="287.0592" fill="#191919">ar: só cruzeiro até soc_min</text>
+<line x1="618" x2="632" y1="299.0592" y2="299.0592" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="303.0592" fill="#191919">ar: missão VTOL c/ reserva 20 %</text>
+</svg>

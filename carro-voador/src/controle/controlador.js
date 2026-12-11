@@ -150,6 +150,7 @@ export const CONFIG_CONTROLE = {
   // --- alocação ---
   alocacao: {
     escala_M_Nm: 1000,        // [N·m] escala de normalização dos momentos
+    piso_T_max_planta_frac: 0.8, // [-] tele.rotores[i].T_max_N só reduz o teto do modelo até esta fração dele
     // pesos do erro de wrench [Fx, Fy, Mx, My, Mz] (corpo)
     pesos_pairar: [1, 10, 30, 3, 30],
     pesos_frente: [8, 6, 30, 10, 30],
@@ -683,13 +684,12 @@ export class ControladorVoo {
     // com UM rotor parado, o equilíbrio de rolagem E arfagem obriga o rotor diagonalmente oposto a ~0
     // (rotores num retângulo): só os dois vizinhos sustentam. Pedir mais que isso faz a alocação trocar
     // atitude por empuxo vertical inatingível.
-    const nf = ctx.falho.filter((x) => x).length;
-    if (nf === 1) {
-      const f = ctx.falho.indexOf(true);
-      const oposto = this.diagonal[f];
-      return T.reduce((s, x, i) => s + (i === f || i === oposto ? 0 : x), 0);
-    }
-    return T.reduce((s, x, i) => s + (ctx.falho[i] ? 0 : x), 0);
+    // Generalizando (rotor parado OU com potência reduzida): sem momento de rolagem e arfagem os rotores de uma
+    // mesma diagonal levam ~o mesmo empuxo → cada diagonal soma 2·min(T_i, T_oposto)
+    const Te = T.map((x, i) => (ctx.falho[i] ? 0 : x));
+    let soma = 0;
+    for (let i = 0; i < 4; i++) soma += Math.min(Te[i], Te[this.diagonal[i]]);
+    return soma;
   }
 
   _contexto(tele, e) {
@@ -1050,8 +1050,15 @@ export class ControladorVoo {
       const di = ctx.deltaMed[i];
       const Va = ctx.u[0] * Math.sin(di) + ctx.u[1] * Math.cos(di); // [m/s] velocidade axial (entrando no disco)
       let Tm = this.alocador.Tmax(ctx.rho, Va);
-      // adaptação: se a planta diz saturado, usa o empuxo medido como teto (com folga), relaxando depois
       const r = tele.rotores?.[i];
+      // falha parcial (motores redundantes: um de 2 motores parado → fracao_potencia 0,5): T ∝ P^(2/3)
+      const fp = clamp(r?.fracao_potencia ?? 1, 0, 1);
+      if (fp < 1) Tm *= Math.cbrt(fp * fp);
+      // teto informado pela planta (potência do motor e da bateria na condição atual). Com piso relativo ao
+      // modelo: a repartição da bateria depende do empuxo pedido, e um teto baixo usado sem piso prenderia o
+      // rotor num empuxo baixo (pede pouco → recebe pouca potência → teto baixo)
+      if (Number.isFinite(r?.T_max_N) && r.T_max_N > 0) Tm = Math.min(Tm, Math.max(r.T_max_N, ca.piso_T_max_planta_frac * Tm));
+      // adaptação: se a planta diz saturado, usa o empuxo medido como teto (com folga), relaxando depois
       if (r && ctx.saturado[i] && r.T_N > 0) this.TmaxAdapt[i] = Math.min(Tm, 1.03 * r.T_N);
       else if (this.TmaxAdapt[i] !== null) this.TmaxAdapt[i] += (Tm - this.TmaxAdapt[i]) * Math.min(1, dt / 1.0);
       if (this.TmaxAdapt[i] !== null) Tm = Math.min(Tm, Math.max(this.TmaxAdapt[i], 0.5 * Tm));
