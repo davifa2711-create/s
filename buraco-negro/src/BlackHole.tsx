@@ -4,6 +4,13 @@ import {
   useCurrentFrame, useVideoConfig, random,
 } from 'remotion';
 import {FRAG, VERT} from './shader';
+import {drawBeams, Eye} from './beams';
+import eyesData from '../public/eyes.json';
+
+const EYES = eyesData as Eye[];
+// olhos acendem um pouco antes da palma; raios disparam na palma
+const GLOW_START = 100;
+const BEAMS_END_T = 2.4; // s depois da palma (quando o menino já foi sugado)
 
 // Quadro (30 fps) em que as mãos se encontram — detectado pelo pico de áudio (~3,63 s)
 export const CLAP_FRAME = 109;
@@ -15,7 +22,7 @@ const CENTER: [number, number] = [0.5, 0.52];
 const frameSrc = (i: number) =>
   staticFile(`frames/${String(Math.min(i, SOURCE_FRAMES - 1) + 1).padStart(3, '0')}.jpg`);
 
-type GLState = {gl: WebGLRenderingContext; prog: WebGLProgram; tex: WebGLTexture};
+type GLState = {gl: WebGLRenderingContext; prog: WebGLProgram; tex: WebGLTexture; scratch: HTMLCanvasElement};
 
 const initGL = (canvas: HTMLCanvasElement): GLState => {
   const gl = canvas.getContext('webgl', {preserveDrawingBuffer: true, antialias: false})!;
@@ -44,7 +51,10 @@ const initGL = (canvas: HTMLCanvasElement): GLState => {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  return {gl, prog, tex};
+  const scratch = document.createElement('canvas');
+  scratch.width = canvas.width;
+  scratch.height = canvas.height;
+  return {gl, prog, tex, scratch};
 };
 
 export const BlackHole: React.FC = () => {
@@ -60,10 +70,17 @@ export const BlackHole: React.FC = () => {
     const img = new Image();
     img.onload = () => {
       if (!glRef.current) glRef.current = initGL(canvasRef.current!);
-      const {gl, prog, tex} = glRef.current;
+      const {gl, prog, tex, scratch} = glRef.current;
+      const ctx = scratch.getContext('2d')!;
+      ctx.drawImage(img, 0, 0, width, height);
+      const glow = Math.min(1, Math.max(0, (frame - GLOW_START) / (CLAP_FRAME - GLOW_START)));
+      const fire = t < 0 ? 0 : Math.min(1, t / 0.12) * (1 - Math.min(1, Math.max(0, (t - BEAMS_END_T + 0.4) / 0.4)));
+      if (glow > 0 && t < BEAMS_END_T) {
+        drawBeams(ctx, width, height, EYES[Math.min(frame, SOURCE_FRAMES - 1)], frame, Math.max(t, 0), glow, fire);
+      }
       gl.viewport(0, 0, width, height);
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, scratch);
       // tremor de câmera: forte na palma, contínuo durante a sucção
       const shakeAmp = t < 0 ? 0 : 0.012 * Math.exp(-t * 5) + 0.004 * Math.min(1, t / 1.5) * (t < 3.4 ? 1 : 0)
         + (t > 3.55 && t < 3.9 ? 0.015 * Math.exp(-(t - 3.55) * 10) : 0);
@@ -89,6 +106,9 @@ export const BlackHole: React.FC = () => {
       <Audio src={staticFile('audio.m4a')} />
       <Sequence from={CLAP_FRAME}>
         <Audio src={staticFile('sfx.wav')} volume={0.9} />
+      </Sequence>
+      <Sequence from={CLAP_FRAME}>
+        <Audio src={staticFile('zap.wav')} volume={0.6} />
       </Sequence>
     </AbsoluteFill>
   );

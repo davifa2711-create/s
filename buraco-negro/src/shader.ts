@@ -118,7 +118,7 @@ void main(){
   col += vec3(1.0,0.5,0.2) * exp(-r/(Rs*2.0+1e-3)) * 0.25 * birth * (1.0-implode) * (1.0-hole);
 
   // clarão da palma
-  col += vec3(1.0,0.95,0.9) * exp(-t*9.0) * exp(-r*4.0) * 1.6;
+  col += vec3(1.0,0.95,0.9) * exp(-t*9.0) * exp(-r*7.0) * 1.0;
   // clarão do colapso final + fade para o vazio
   float bang = smoothstep(3.55,3.62,t) * exp(-max(t-3.62,0.0)*6.0);
   col += vec3(0.85,0.9,1.0) * bang * (exp(-r*9.0)*1.8 + exp(-r*3.0)*0.35);
