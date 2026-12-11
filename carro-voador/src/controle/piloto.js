@@ -17,6 +17,7 @@ export const CONFIG_PILOTO = {
   t_max_transicao_s: 120,        // [s] limite de segurança (conclui mesmo assim, com evento)
   V_fim_desacel_m_s: 1.0,        // [m/s] velocidade de solo para concluir transição → pairar
   asa_aberta_min: 0.98,          // [-] abertura mínima da asa para começar a acelerar
+  a_nivelar_m_s2: 0.8,             // [m/s²] desaceleração da rampa de altitude ao chegar ao alvo (decolar/subir)
   fechar_asa_apos_transicao: true,  // recolhe a asa ao terminar transicao_pairar (asa aberta em descida vertical
                                  // recebe o ar por baixo: momento de arfagem grande e superfícies sem efeito)
   t_pos_toque_s: 1.0,            // [s] após o corte do empuxo para concluir o pouso
@@ -205,9 +206,11 @@ export class PilotoAutomatico {
         // rampa de altitude de referência a vz, com pré-alimentação de velocidade
         if (F.altRef === undefined) F.altRef = alt;
         const sinal = Math.sign(alvo - F.altRef);
-        F.altRef += sinal * vz * dt;
+        // perfil com frenagem no fim (sem degrau de velocidade ao atingir o alvo)
+        const vRamp = Math.min(vz, Math.sqrt(2 * c.a_nivelar_m_s2 * Math.abs(alvo - F.altRef)) + 0.05);
+        F.altRef += sinal * vRamp * dt;
         if ((sinal > 0 && F.altRef > alvo) || (sinal < 0 && F.altRef < alvo)) F.altRef = alvo;
-        const vff = F.altRef === alvo ? 0 : sinal * vz;
+        const vff = F.altRef === alvo ? 0 : sinal * vRamp;
         const ok = Math.abs(alt - alvo) < c.tol_altitude_m && Math.abs(tele.vz_m_s ?? tele.vel_m_s[1]) < c.tol_vz_m_s;
         if (this._estavel(ok, dt)) F.terminou = true;
         return {

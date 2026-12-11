@@ -63,9 +63,12 @@ export const CONFIG_CONTROLE = {
   taxa: {
     Kp_1_s: [10, 3.5, 10],          // [1/s] (aceleração angular desejada = Kp·erro de ω)
     Ki_1_s2: [2.5, 0.8, 2.5],       // [1/s²]
-    alfa_max_rad_s2: [2.0, 0.6, 2.0], // [rad/s²] limite da aceleração angular pedida (evita pedir momento impossível)
+    alfa_max_rad_s2: [2.0, 1.2, 2.0], // [rad/s²] limite da aceleração angular pedida (evita pedir momento impossível)
     i_max_Nm: [2500, 2000, 3500],   // [N·m]
     limiar_residuo_Nm: 150,         // [N·m] resíduo da alocação acima do qual o integrador do eixo congela
+    // [N·m/(rad·Pa)] dM_guinada/dβ por pressão dinâmica (medido na planta real: +14 000 N·m/rad a 55,6 m/s,
+    // q ≈ 1855 Pa → o veículo é direcionalmente INSTÁVEL; a pré-alimentação cancela a maior parte)
+    ff_guinada_beta_Nm_rad_Pa: 6.5,
   },
   // --- voo à frente (transição e cruzeiro) ---
   frente: {
@@ -79,6 +82,7 @@ export const CONFIG_CONTROLE = {
     K_xt_1_s: 0.06,             // [1/s] desvio lateral da linha → velocidade lateral
     v_xt_max_m_s: 6.0,          // [m/s]
     V_mistura_ar_m_s: [5, 15],  // [m/s] abaixo: guia por velocidade de solo; acima: por velocidade do ar
+    tau_rumo_ar_s: 2.5,       // [s] filtro da direção do vento relativo usada como rumo do nariz
     V_coordenado_m_s: [12, 22], // [m/s] acima: nariz segue o vento relativo (coordenado); abaixo: rumo fixo
     Kp_alt_1_s: 0.45,           // [1/s] erro de altitude → vz
     vz_max_m_s: 3.0,            // [m/s]
@@ -117,7 +121,10 @@ export const CONFIG_CONTROLE = {
   },
   // --- pouso ---
   pouso: {
-    K_h_1_s: 0.45,        // [1/s] vz = −K·h_rodas perto do chão
+    K_h_1_s: 0.6,         // [1/s] vz = −K·h_rodas bem perto do chão
+    a_arredondamento_m_s2: 0.3, // [m/s²] desaceleração do perfil √(v_toque² + 2·a·h) (folga de empuxo é pequena:
+                          // na planta real ~0,5 m/s² com 110 kW por rotor e a esteira empurrando o corpo para baixo)
+    a_inicio_m_s2: 1.0,   // [m/s²] rampa da velocidade de descida no início do pouso
     v_toque_m_s: 0.35,    // [m/s] velocidade de descida mínima (toque)
     tempo_corte_s: 1.2,   // [s] rampa de corte do empuxo após o toque
   },
@@ -132,12 +139,13 @@ export const CONFIG_CONTROLE = {
     // pesos do erro de wrench [Fx, Fy, Mx, My, Mz] (corpo)
     pesos_pairar: [1, 10, 30, 3, 30],
     pesos_frente: [8, 6, 30, 10, 30],
-    pesos_falha: [3, 8, 30, 1, 30], // com rotor falho: prioriza Fy, rolagem e arfagem; guinada ≪ Fy (senão corta empuxo p/ reduzir torque de reação)
+    pesos_falha: [3, 30, 30, 1, 30], // com rotor falho: prioriza Fy, rolagem e arfagem; guinada ≪ Fy (senão corta empuxo p/ reduzir torque de reação)
     custo_a: 0.01,            // custo do empuxo axial (normalizado por T_nom) — reparte por igual
     custo_b_pairar: 0.30,     // custo do desvio de inclinação (força perpendicular ao eixo nominal)
     custo_b_frente: 0.40,
     custo_superficie: 0.03,   // custo de deflexão (normalizado pela deflexão máxima)
     desvio_delta_max_rad: 0.30, // [rad] maior desvio de inclinação individual em relação ao δ coletivo
+    horizonte_taxa_s: 0.25,   // [s] o desvio pedido fica a no máximo taxa_inclinacao·horizonte da inclinação medida
     T_min_frac: 0.02,         // [-] empuxo mínimo de um rotor em voo (fração de T_max)
     eta_axial: 0.88,          // [-] eficiência propulsiva para estimar T_max com escoamento axial
     iter_max: 40,
@@ -151,6 +159,7 @@ export const CONFIG_CONTROLE = {
     eficacia_aileron: 1.0, eficacia_leme: 1.0, eficacia_profundor: 1.0, // multiplicadores (afinar)
     fator_tau_superficie: 0.8, // [-] realismo do τ de placa fina
     ff_aero: 1.0,             // [-] fração das forças aerodinâmicas medidas usada como pré-alimentação
+    ff_aero_V_m_s: [4, 12],   // [m/s] a pré-alimentação aerodinâmica entra gradualmente nesta faixa de V_ar
   },
 };
 
@@ -329,6 +338,7 @@ export class Alocador {
     this.P_max_W = pr.Pmax_eixo_W;                        // [W]
     this.delta_min = pr.inclinacao_min_rad;
     this.delta_max = pr.inclinacao_max_rad;
+    this.taxa_delta = pr.taxa_inclinacao_rad_s ?? 0;     // [rad/s] taxa máxima do atuador de inclinação
     // Coeficiente de torque de reação Q ≈ cq·T [m], secante no pairar ao nível do mar:
     // T_h = m g/4 [N], v_i = √(T_h/(2ρ0 A)) [m/s], P = T v_i / FM [W], Ω = V_ponta/R [rad/s], Q = P/Ω.
     const g = projeto.constantes.g, rho0 = projeto.constantes.rho0;
@@ -384,6 +394,21 @@ export class Alocador {
     const B = [0, 1, 2, 3, 4].map(() => new Array(n).fill(0));
     const lo = new Array(n).fill(0), hi = new Array(n).fill(0);
     const custo = new Array(n).fill(0);
+    // faixa de desvio de inclinação [rad] relativa a δ0: limites mecânicos, desvio máximo e o que o atuador
+    // consegue alcançar em ~horizonte_taxa_s a partir da inclinação medida (o braço gira a só ~0,6 rad/s:
+    // pedir mais vira atraso grande e instabilidade de arfagem quando a inclinação é usada para momento)
+    const limD = [0, 1, 2, 3].map((i) => {
+      const d0 = e.delta0[i];
+      let dlo = Math.max(this.delta_min - d0, -c.desvio_delta_max_rad);
+      let dhi = Math.min(this.delta_max - d0, c.desvio_delta_max_rad);
+      if (e.deltaMed && this.taxa_delta > 0) {
+        const alc = this.taxa_delta * c.horizonte_taxa_s;
+        dlo = Math.max(dlo, e.deltaMed[i] - d0 - alc);
+        dhi = Math.min(dhi, e.deltaMed[i] - d0 + alc);
+      }
+      dlo = Math.min(dlo, 0); dhi = Math.max(dhi, 0); // sempre contém o eixo nominal
+      return [dlo, dhi];
+    });
     for (let i = 0; i < 4; i++) {
       const d0 = e.delta0[i];
       const ea = [Math.sin(d0), Math.cos(d0)]; // eixo nominal (x, y)
@@ -395,10 +420,9 @@ export class Alocador {
       lo[2 * i] = e.Tmin[i];
       hi[2 * i] = Math.max(e.Tmax[i], e.Tmin[i]);
       const aRef = Math.max(this.aAnt[i], e.Tmin[i], 0.05 * this.T_nom_N);
-      const dlo = Math.max(this.delta_min - d0, -c.desvio_delta_max_rad);
-      const dhi = Math.min(this.delta_max - d0, c.desvio_delta_max_rad);
-      lo[2 * i + 1] = aRef * Math.tan(Math.min(dlo, 0));
-      hi[2 * i + 1] = aRef * Math.tan(Math.max(dhi, 0));
+      const [dlo, dhi] = limD[i];
+      lo[2 * i + 1] = aRef * Math.tan(dlo);
+      hi[2 * i + 1] = aRef * Math.tan(dhi);
       custo[2 * i] = c.custo_a / this.T_nom_N;
       custo[2 * i + 1] = e.custo_b / this.T_nom_N;
     }
@@ -438,8 +462,8 @@ export class Alocador {
         for (let i = 0; i < 4; i++) {
           if (e.falho[i]) continue;
           const a = Math.max(u[2 * i], e.Tmin[i]);
-          const tlo = Math.tan(Math.min(Math.max(this.delta_min - e.delta0[i], -c.desvio_delta_max_rad), 0));
-          const thi = Math.tan(Math.max(Math.min(this.delta_max - e.delta0[i], c.desvio_delta_max_rad), 0));
+          const tlo = Math.tan(limD[i][0]);
+          const thi = Math.tan(limD[i][1]);
           const nlo = a * tlo, nhi = a * thi;
           if (u[2 * i + 1] < nlo - 1 || u[2 * i + 1] > nhi + 1) mudou = true;
           lo[2 * i + 1] = nlo; hi[2 * i + 1] = nhi;
@@ -485,9 +509,7 @@ export class Alocador {
       a.push(u[2 * i]); b.push(u[2 * i + 1]);
       T.push(Math.min(Math.hypot(u[2 * i], u[2 * i + 1]), Math.max(e.Tmax[i], e.Tmin[i])));
       // desvio de inclinação limitado (b/a pode crescer quando a é pequeno)
-      const dlo = Math.max(this.delta_min - e.delta0[i], -c.desvio_delta_max_rad);
-      const dhi = Math.min(this.delta_max - e.delta0[i], c.desvio_delta_max_rad);
-      const desvio = clamp(Math.atan2(u[2 * i + 1], Math.max(u[2 * i], 1e-6)), Math.min(dlo, 0), Math.max(dhi, 0));
+      const desvio = clamp(Math.atan2(u[2 * i + 1], Math.max(u[2 * i], 1e-6)), limD[i][0], limD[i][1]);
       delta.push(clamp(e.delta0[i] + desvio, this.delta_min, this.delta_max));
       if (!e.falho[i]) this.aAnt[i] = u[2 * i];
     }
@@ -514,6 +536,13 @@ export class ControladorVoo {
     this.cfg = mesclar(CONFIG_CONTROLE, opcoes);
     this.g = projeto.constantes.g;                      // [m/s²]
     this.alocador = new Alocador(projeto, massaInercia.cg_O_m, this.cfg.alocacao);
+    // rotor diagonalmente oposto a cada um (o mais distante no plano x–z)
+    const P = projeto.rotores.posicoes_m;
+    this.diagonal = P.map((p, i) => {
+      let jm = i, dm = -1;
+      P.forEach((q, j) => { const d = Math.hypot(p[0] - q[0], p[2] - q[2]); if (d > dm) { dm = d; jm = j; } });
+      return jm;
+    });
     this.I = massaInercia.I_cg;                         // [kg·m²]
     this.Idiag = [this.I[0][0], this.I[1][1], this.I[2][2]];
     this.reiniciar();
@@ -527,11 +556,12 @@ export class ControladorVoo {
     this.delta0 = null;         // [rad] inclinação coletiva dos rotores
     this.Fb_filt = null;        // [N] força filtrada pedida aos rotores (corpo x, y)
     this.alfaFilt = 0;          // [rad]
+    this.psiArFilt = null;      // [rad] direção filtrada do vento relativo (rumo do ar)
     this.Vref = null;           // [m/s]
     this.posMem = null;         // [m] posição de espera
     this.rumoMem = null;        // [rad]
     this.modoAnt = null;
-    this.tocou = false; this.t_toque = 0;
+    this.tocou = false; this.t_toque = 0; this.t_inicioPouso = 0;
     this.residuoAnt = [0, 0, 0, 0, 0];
     this.TmaxAdapt = [null, null, null, null];
     this.bracoCmd = null; this.asaCmd = null;
@@ -559,11 +589,18 @@ export class ControladorVoo {
     const u = tele.u_ar_corpo;
     if (!ae || !u) return [0, 0, 0];
     const V = norm(u);
-    if (V < 1) return [0, 0, 0];
+    // só confiável em voo à frente: em baixa velocidade ou com escoamento vindo de baixo/de trás (descida
+    // vertical, esteira dos rotores) a direção de L/D gira com qualquer deriva e a pré-alimentação vira
+    // realimentação positiva de atitude → atenua com V e com a fração frontal do escoamento
+    const c = this.cfg.alocacao;
+    const fV = clamp((V - c.ff_aero_V_m_s[0]) / (c.ff_aero_V_m_s[1] - c.ff_aero_V_m_s[0]), 0, 1);
+    const fFrente = clamp((u[0] / Math.max(V, 1e-9) - 0.7) / 0.2, 0, 1); // cos α: 0,7 → 0; 0,9 → 1
+    const f = fV * fFrente;
+    if (f <= 0) return [0, 0, 0];
     const w = scale(u, -1 / V); // direção do ar sobre o corpo (corpo)
     const dirL = normalize(cross([w[0], w[1], 0], [0, 0, 1])); // ⟂ ao escoamento no plano x–y, para cima
     const Fb = add(scale(dirL, ae.L_N || 0), scale(w, ae.D_N || 0));
-    return scale(qRot(tele.q, Fb), this.cfg.alocacao.ff_aero);
+    return scale(qRot(tele.q, Fb), c.ff_aero * f);
   }
 
   /**
@@ -607,9 +644,9 @@ export class ControladorVoo {
     if (novo === 'solo' || novo === 'estrada') {
       this.iAcc = [0, 0, 0]; this.iTaxa = [0, 0, 0]; this.dAlfaInt = 0; this.iEstrada = 0;
     }
-    if (novo === 'pouso') { this.tocou = false; }
+    if (novo === 'pouso') { this.tocou = false; this.t_inicioPouso = this.t; }
     if (novo === 'transicao' || novo === 'cruzeiro') {
-      if (antigo !== 'transicao' && antigo !== 'cruzeiro') { this.Vref = null; }
+      if (antigo !== 'transicao' && antigo !== 'cruzeiro') { this.Vref = null; this.psiArFilt = null; }
     }
     if (novo === 'pairar' || novo === 'subida' || novo === 'pouso') {
       if (antigo === 'transicao' || antigo === 'cruzeiro') {
@@ -627,6 +664,15 @@ export class ControladorVoo {
   /** Soma dos empuxos máximos estimados dos rotores não falhos [N] (último cálculo ou estimativa de pairar). */
   _TmaxSoma(ctx) {
     const T = this.diag.Tmax || [0, 1, 2, 3].map(() => this.alocador.Tmax(ctx.rho));
+    // com UM rotor parado, o equilíbrio de rolagem E arfagem obriga o rotor diagonalmente oposto a ~0
+    // (rotores num retângulo): só os dois vizinhos sustentam. Pedir mais que isso faz a alocação trocar
+    // atitude por empuxo vertical inatingível.
+    const nf = ctx.falho.filter((x) => x).length;
+    if (nf === 1) {
+      const f = ctx.falho.indexOf(true);
+      const oposto = this.diagonal[f];
+      return T.reduce((s, x, i) => s + (i === f || i === oposto ? 0 : x), 0);
+    }
     return T.reduce((s, x, i) => s + (ctx.falho[i] ? 0 : x), 0);
   }
 
@@ -682,7 +728,9 @@ export class ControladorVoo {
       const cPo = this.cfg.pouso;
       const h = tele.h_rodas_m ?? Math.max(0, (tele.h_agl_m ?? pos[1]) - 1);
       const vzProg = Math.abs(ref.vz_m_s ?? 1.5);
-      vc[1] = -Math.min(vzProg, Math.max(cPo.v_toque_m_s, cPo.K_h_1_s * h));
+      const vRampa = cPo.a_inicio_m_s2 * Math.max(0, this.t - this.t_inicioPouso);
+      vc[1] = -Math.min(vzProg, vRampa + cPo.v_toque_m_s, Math.sqrt(cPo.v_toque_m_s ** 2 + 2 * cPo.a_arredondamento_m_s2 * h),
+        Math.max(cPo.v_toque_m_s, cPo.K_h_1_s * h));
       if (!this.tocou && tele.rodas && (tele.rodas.tocando || tele.rodas.no_chao)) {
         this.tocou = true; this.t_toque = this.t;
       }
@@ -815,7 +863,11 @@ export class ControladorVoo {
 
     // rumo do nariz: em alta V segue a direção REAL do vento relativo (β → 0, curva coordenada feita pela
     // rolagem); em baixa V mantém o rumo pedido. Mistura contínua pelo ângulo.
-    const psiAr = Math.hypot(vAr[0], vAr[2]) > 1 ? Math.atan2(-vAr[2], vAr[0]) : psiT;
+    // (filtrada: em turbulência a direção instantânea do ar oscila e o nariz não deve persegui-la)
+    const psiArInst = Math.hypot(vAr[0], vAr[2]) > 1 ? Math.atan2(-vAr[2], vAr[0]) : psiT;
+    if (this.psiArFilt === null) this.psiArFilt = psiArInst;
+    this.psiArFilt += envolver(psiArInst - this.psiArFilt) * Math.min(1, dt / c.tau_rumo_ar_s);
+    const psiAr = this.psiArFilt;
     const wPsi = clamp((V_ar - c.V_coordenado_m_s[0]) / (c.V_coordenado_m_s[1] - c.V_coordenado_m_s[0]), 0, 1);
     const psiDes = psiT + wPsi * envolver(psiAr - psiT);
     // rolagem para a aceleração lateral (curva coordenada)
@@ -909,6 +961,16 @@ export class ControladorVoo {
     const alfaAng = [0, 1, 2].map((k) => clamp(cT.Kp_1_s[k] * ew[k], -cT.alfa_max_rad_s2[k], cT.alfa_max_rad_s2[k]));
     const Ialfa = [0, 1, 2].map((k) => this.I[k][0] * alfaAng[0] + this.I[k][1] * alfaAng[1] + this.I[k][2] * alfaAng[2]);
     const Mdes = [0, 1, 2].map((k) => Ialfa[k] + this.iTaxa[k] + giro[k]);
+    // pré-alimentação da instabilidade direcional (momento de Munk do corpo > estabilidade da deriva):
+    // M_guinada_aero ≈ +k·q·β; compensa com −k·q·β (q só da componente frontal, β pequeno)
+    {
+      const ux = ctx.u[0];
+      if (ux > 5) {
+        const beta = Math.atan2(ctx.u[2], ux);
+        const qf = 0.5 * ctx.rho * (ux * ux + ctx.u[2] * ctx.u[2]);
+        Mdes[1] -= cT.ff_guinada_beta_Nm_rad_Pa * qf * clamp(beta, -0.35, 0.35);
+      }
+    }
 
     // inclinação coletiva dos rotores (limitada em taxa)
     const ca = this.cfg.alocacao;
@@ -940,7 +1002,7 @@ export class ControladorVoo {
     const v = [lei.Fb[0], lei.Fb[1], Mdes[0], Mdes[1], Mdes[2]];
     const al = this.alocador.alocar({
       v, delta0, Tmax, Tmin, falho: ctx.falho, pesos: lei.pesos, custo_b: lei.custo_b,
-      q_Pa: qPa, superficies_ativas: ctx.abertAsa > 0.5, baixaPrioridade: lei.baixaPrioridade,
+      q_Pa: qPa, superficies_ativas: ctx.abertAsa > 0.5, baixaPrioridade: lei.baixaPrioridade, deltaMed: ctx.deltaMed,
     });
     this.residuoAnt = al.residuo;
 

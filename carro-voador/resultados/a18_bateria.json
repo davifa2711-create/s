@@ -1,0 +1,976 @@
+{
+  "agente": 18,
+  "semente": 20261211,
+  "versao_projeto": "original",
+  "data": "2026-12-11T18:34:27.901Z",
+  "potencias": {
+    "pairar": {
+      "a": {
+        "nome": "referência 365 kW",
+        "P_kW": 365
+      },
+      "b": {
+        "nome": "rotor sem download",
+        "P_kW": 365.38,
+        "FM": 0.7,
+        "eta_motor": 0.9,
+        "P_eixo_por_rotor_kW": 82.21
+      },
+      "c": {
+        "nome": "rotor com download 10 %",
+        "P_kW": 421.54,
+        "FM": 0.7,
+        "eta_motor": 0.9,
+        "P_eixo_por_rotor_kW": 94.85
+      }
+    },
+    "cruzeiro": {
+      "a": {
+        "P_kW": 80
+      },
+      "b": {
+        "P_kW": 150.06,
+        "arrasto_N": 1900,
+        "eta_propulsiva": 0.816,
+        "eta_motor": 0.862,
+        "eta_total": 0.703
+      }
+    }
+  },
+  "testes": [
+    {
+      "id": "18.1aa",
+      "nome": "Missão de referência — pairar referência 365 kW, cruzeiro referência 80 kW",
+      "pedido": "90 s pairar + 9 min cruzeiro + 90 s pairar; energia por fase, SoC final, limite 8C, T máx, V mín",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 365,
+        "P_cruzeiro_kW": 80
+      },
+      "medido": {
+        "fases": {
+          "decolagem": {
+            "energia_kWh": 9.16,
+            "tempo_s": 90,
+            "P_media_kW": 366.4,
+            "P_pico_kW": 366.5
+          },
+          "cruzeiro": {
+            "energia_kWh": 12.225,
+            "tempo_s": 540,
+            "P_media_kW": 81.5,
+            "P_pico_kW": 81.5
+          },
+          "pouso": {
+            "energia_kWh": 8.483,
+            "tempo_s": 90,
+            "P_media_kW": 339.31,
+            "P_pico_kW": 341.27
+          }
+        },
+        "energia_total_kWh": 29.868,
+        "perdas_internas_kWh": 0.786,
+        "soc_final": 0.233,
+        "energia_restante_util_kWh": 5.741,
+        "reserva_restante_fracao_da_missao": 0.192,
+        "limite_8C": {
+          "bateu": true,
+          "primeiro_t_s": 80,
+          "fase": "decolagem",
+          "tempo_limitado_s": 100,
+          "falta_max_kW": 30.34,
+          "energia_nao_entregue_kWh": 0.682,
+          "motivos_s": {
+            "corrente": 100
+          }
+        },
+        "C_max_observado": 8,
+        "T_max_C": 30.3,
+        "V_min_V": 647.2,
+        "fator_entrega_min": 0.917
+      },
+      "esperado": {
+        "limite_8C": "não atingido",
+        "soc_final_min": 0.1,
+        "reserva_fracao_min": 0.2,
+        "T_max_C": 60,
+        "V_min_V": 556.8
+      },
+      "aprovado": false,
+      "criterio": "sem limitação de potência em toda a missão, SoC final > soc_minimo e energia restante útil ≥ 20 % da energia da missão, T ≤ T_max",
+      "graficos": [
+        "resultados/a18_t1_soc.svg",
+        "resultados/a18_t1_corrente_C.svg",
+        "resultados/a18_t1_temperatura.svg",
+        "resultados/a18_t1_potencia.svg"
+      ],
+      "observacoes": "Mesmo com os números da referência, a 8C a potência máxima cai abaixo de 365+1,5 kW quando a OCV cai (I·V com I = 8C fixo): o pouso fica limitado."
+    },
+    {
+      "id": "18.1ab",
+      "nome": "Missão de referência — pairar referência 365 kW, cruzeiro CD0 0,074 (1900 N), rotor+motor do modelo",
+      "pedido": "90 s pairar + 9 min cruzeiro + 90 s pairar; energia por fase, SoC final, limite 8C, T máx, V mín",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 365,
+        "P_cruzeiro_kW": 150.06
+      },
+      "medido": {
+        "fases": {
+          "decolagem": {
+            "energia_kWh": 9.16,
+            "tempo_s": 90,
+            "P_media_kW": 366.4,
+            "P_pico_kW": 366.5
+          },
+          "cruzeiro": {
+            "energia_kWh": 22.733,
+            "tempo_s": 540,
+            "P_media_kW": 151.56,
+            "P_pico_kW": 151.56
+          },
+          "pouso": {
+            "energia_kWh": 7.288,
+            "tempo_s": 90,
+            "P_media_kW": 291.54,
+            "P_pico_kW": 333.24
+          }
+        },
+        "energia_total_kWh": 39.182,
+        "perdas_internas_kWh": 1.107,
+        "soc_final": 0.004,
+        "energia_restante_util_kWh": 0,
+        "reserva_restante_fracao_da_missao": 0,
+        "limite_8C": {
+          "bateu": true,
+          "primeiro_t_s": 80,
+          "fase": "decolagem",
+          "tempo_limitado_s": 100,
+          "falta_max_kW": 261.01,
+          "energia_nao_entregue_kWh": 1.877,
+          "motivos_s": {
+            "corrente": 81,
+            "tensao": 18
+          }
+        },
+        "C_max_observado": 8,
+        "T_max_C": 34.3,
+        "V_min_V": 556.8,
+        "fator_entrega_min": 0.288
+      },
+      "esperado": {
+        "limite_8C": "não atingido",
+        "soc_final_min": 0.1,
+        "reserva_fracao_min": 0.2,
+        "T_max_C": 60,
+        "V_min_V": 556.8
+      },
+      "aprovado": false,
+      "criterio": "sem limitação de potência em toda a missão, SoC final > soc_minimo e energia restante útil ≥ 20 % da energia da missão, T ≤ T_max",
+      "graficos": [
+        "resultados/a18_t1_soc.svg",
+        "resultados/a18_t1_corrente_C.svg",
+        "resultados/a18_t1_temperatura.svg",
+        "resultados/a18_t1_potencia.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "18.1ba",
+      "nome": "Missão de referência — pairar rotor sem download, cruzeiro referência 80 kW",
+      "pedido": "90 s pairar + 9 min cruzeiro + 90 s pairar; energia por fase, SoC final, limite 8C, T máx, V mín",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 365.38,
+        "P_cruzeiro_kW": 80
+      },
+      "medido": {
+        "fases": {
+          "decolagem": {
+            "energia_kWh": 9.168,
+            "tempo_s": 90,
+            "P_media_kW": 366.73,
+            "P_pico_kW": 366.88
+          },
+          "cruzeiro": {
+            "energia_kWh": 12.225,
+            "tempo_s": 540,
+            "P_media_kW": 81.5,
+            "P_pico_kW": 81.5
+          },
+          "pouso": {
+            "energia_kWh": 8.483,
+            "tempo_s": 90,
+            "P_media_kW": 339.31,
+            "P_pico_kW": 341.27
+          }
+        },
+        "energia_total_kWh": 29.876,
+        "perdas_internas_kWh": 0.787,
+        "soc_final": 0.233,
+        "energia_restante_util_kWh": 5.732,
+        "reserva_restante_fracao_da_missao": 0.192,
+        "limite_8C": {
+          "bateu": true,
+          "primeiro_t_s": 79,
+          "fase": "decolagem",
+          "tempo_limitado_s": 101,
+          "falta_max_kW": 30.73,
+          "energia_nao_entregue_kWh": 0.693,
+          "motivos_s": {
+            "corrente": 101
+          }
+        },
+        "C_max_observado": 8,
+        "T_max_C": 30.3,
+        "V_min_V": 647.2,
+        "fator_entrega_min": 0.916
+      },
+      "esperado": {
+        "limite_8C": "não atingido",
+        "soc_final_min": 0.1,
+        "reserva_fracao_min": 0.2,
+        "T_max_C": 60,
+        "V_min_V": 556.8
+      },
+      "aprovado": false,
+      "criterio": "sem limitação de potência em toda a missão, SoC final > soc_minimo e energia restante útil ≥ 20 % da energia da missão, T ≤ T_max",
+      "graficos": [
+        "resultados/a18_t1_soc.svg",
+        "resultados/a18_t1_corrente_C.svg",
+        "resultados/a18_t1_temperatura.svg",
+        "resultados/a18_t1_potencia.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "18.1bb",
+      "nome": "Missão de referência — pairar rotor sem download, cruzeiro CD0 0,074 (1900 N), rotor+motor do modelo",
+      "pedido": "90 s pairar + 9 min cruzeiro + 90 s pairar; energia por fase, SoC final, limite 8C, T máx, V mín",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 365.38,
+        "P_cruzeiro_kW": 150.06
+      },
+      "medido": {
+        "fases": {
+          "decolagem": {
+            "energia_kWh": 9.168,
+            "tempo_s": 90,
+            "P_media_kW": 366.73,
+            "P_pico_kW": 366.88
+          },
+          "cruzeiro": {
+            "energia_kWh": 22.733,
+            "tempo_s": 540,
+            "P_media_kW": 151.56,
+            "P_pico_kW": 151.56
+          },
+          "pouso": {
+            "energia_kWh": 7.283,
+            "tempo_s": 90,
+            "P_media_kW": 291.3,
+            "P_pico_kW": 333.22
+          }
+        },
+        "energia_total_kWh": 39.184,
+        "perdas_internas_kWh": 1.107,
+        "soc_final": 0.004,
+        "energia_restante_util_kWh": 0,
+        "reserva_restante_fracao_da_missao": 0,
+        "limite_8C": {
+          "bateu": true,
+          "primeiro_t_s": 79,
+          "fase": "decolagem",
+          "tempo_limitado_s": 101,
+          "falta_max_kW": 261.89,
+          "energia_nao_entregue_kWh": 1.893,
+          "motivos_s": {
+            "corrente": 83,
+            "tensao": 18
+          }
+        },
+        "C_max_observado": 8,
+        "T_max_C": 34.3,
+        "V_min_V": 556.8,
+        "fator_entrega_min": 0.286
+      },
+      "esperado": {
+        "limite_8C": "não atingido",
+        "soc_final_min": 0.1,
+        "reserva_fracao_min": 0.2,
+        "T_max_C": 60,
+        "V_min_V": 556.8
+      },
+      "aprovado": false,
+      "criterio": "sem limitação de potência em toda a missão, SoC final > soc_minimo e energia restante útil ≥ 20 % da energia da missão, T ≤ T_max",
+      "graficos": [
+        "resultados/a18_t1_soc.svg",
+        "resultados/a18_t1_corrente_C.svg",
+        "resultados/a18_t1_temperatura.svg",
+        "resultados/a18_t1_potencia.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "18.1ca",
+      "nome": "Missão de referência — pairar rotor com download 10 %, cruzeiro referência 80 kW",
+      "pedido": "90 s pairar + 9 min cruzeiro + 90 s pairar; energia por fase, SoC final, limite 8C, T máx, V mín",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 421.54,
+        "P_cruzeiro_kW": 80
+      },
+      "medido": {
+        "fases": {
+          "decolagem": {
+            "energia_kWh": 9.335,
+            "tempo_s": 90,
+            "P_media_kW": 373.41,
+            "P_pico_kW": 382.52
+          },
+          "cruzeiro": {
+            "energia_kWh": 12.225,
+            "tempo_s": 540,
+            "P_media_kW": 81.5,
+            "P_pico_kW": 81.5
+          },
+          "pouso": {
+            "energia_kWh": 8.48,
+            "tempo_s": 90,
+            "P_media_kW": 339.21,
+            "P_pico_kW": 341.21
+          }
+        },
+        "energia_total_kWh": 30.04,
+        "perdas_internas_kWh": 0.798,
+        "soc_final": 0.229,
+        "energia_restante_util_kWh": 5.557,
+        "reserva_restante_fracao_da_missao": 0.185,
+        "limite_8C": {
+          "bateu": true,
+          "primeiro_t_s": 0,
+          "fase": "decolagem",
+          "tempo_limitado_s": 180,
+          "falta_max_kW": 87.06,
+          "energia_nao_entregue_kWh": 3.336,
+          "motivos_s": {
+            "corrente": 180
+          }
+        },
+        "C_max_observado": 8,
+        "T_max_C": 30.4,
+        "V_min_V": 646.9,
+        "fator_entrega_min": 0.794
+      },
+      "esperado": {
+        "limite_8C": "não atingido",
+        "soc_final_min": 0.1,
+        "reserva_fracao_min": 0.2,
+        "T_max_C": 60,
+        "V_min_V": 556.8
+      },
+      "aprovado": false,
+      "criterio": "sem limitação de potência em toda a missão, SoC final > soc_minimo e energia restante útil ≥ 20 % da energia da missão, T ≤ T_max",
+      "graficos": [
+        "resultados/a18_t1_soc.svg",
+        "resultados/a18_t1_corrente_C.svg",
+        "resultados/a18_t1_temperatura.svg",
+        "resultados/a18_t1_potencia.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "18.1cb",
+      "nome": "Missão de referência — pairar rotor com download 10 %, cruzeiro CD0 0,074 (1900 N), rotor+motor do modelo",
+      "pedido": "90 s pairar + 9 min cruzeiro + 90 s pairar; energia por fase, SoC final, limite 8C, T máx, V mín",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 421.54,
+        "P_cruzeiro_kW": 150.06
+      },
+      "medido": {
+        "fases": {
+          "decolagem": {
+            "energia_kWh": 9.335,
+            "tempo_s": 90,
+            "P_media_kW": 373.41,
+            "P_pico_kW": 382.52
+          },
+          "cruzeiro": {
+            "energia_kWh": 22.733,
+            "tempo_s": 540,
+            "P_media_kW": 151.56,
+            "P_pico_kW": 151.56
+          },
+          "pouso": {
+            "energia_kWh": 7.163,
+            "tempo_s": 90,
+            "P_media_kW": 286.52,
+            "P_pico_kW": 332.93
+          }
+        },
+        "energia_total_kWh": 39.232,
+        "perdas_internas_kWh": 1.114,
+        "soc_final": 0.002,
+        "energia_restante_util_kWh": 0,
+        "reserva_restante_fracao_da_missao": 0,
+        "limite_8C": {
+          "bateu": true,
+          "primeiro_t_s": 0,
+          "fase": "decolagem",
+          "tempo_limitado_s": 180,
+          "falta_max_kW": 327.36,
+          "energia_nao_entregue_kWh": 4.654,
+          "motivos_s": {
+            "corrente": 160,
+            "tensao": 20
+          }
+        },
+        "C_max_observado": 8,
+        "T_max_C": 34.4,
+        "V_min_V": 556.8,
+        "fator_entrega_min": 0.226
+      },
+      "esperado": {
+        "limite_8C": "não atingido",
+        "soc_final_min": 0.1,
+        "reserva_fracao_min": 0.2,
+        "T_max_C": 60,
+        "V_min_V": 556.8
+      },
+      "aprovado": false,
+      "criterio": "sem limitação de potência em toda a missão, SoC final > soc_minimo e energia restante útil ≥ 20 % da energia da missão, T ≤ T_max",
+      "graficos": [
+        "resultados/a18_t1_soc.svg",
+        "resultados/a18_t1_corrente_C.svg",
+        "resultados/a18_t1_temperatura.svg",
+        "resultados/a18_t1_potencia.svg"
+      ],
+      "observacoes": "Cruzeiro realista: arrasto 1900 N → 150.06 kW elétricos (η propulsiva 0.816, η motor 0.862). Pairar com download: 421.54 kW > 8C em qualquer SoC."
+    },
+    {
+      "id": "18.2",
+      "nome": "Fim de carga — pouso vertical (pairar 90 s) a partir de SoC 0,30 … 0,05",
+      "pedido": "potência disponível x necessária; a partir de que SoC o pouso vertical não é mais possível",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "soc_iniciais": [
+          0.3,
+          0.2,
+          0.15,
+          0.1,
+          0.05
+        ],
+        "duracao_s": 90
+      },
+      "medido": {
+        "pousos": [
+          {
+            "pairar": "a",
+            "soc_inicial": 0.3,
+            "P_necessaria_kW": 366.5,
+            "P_disponivel_inicio_kW": 337.64,
+            "P_disponivel_min_kW": 321.41,
+            "T_sobre_W_efetivo_inicio": 0.946,
+            "T_sobre_W_efetivo_min": 0.915,
+            "fator_entrega_min": 0.877,
+            "tempo_limitado_s": 90,
+            "soc_final": 0.1,
+            "V_min_V": 619,
+            "possivel": false
+          },
+          {
+            "pairar": "a",
+            "soc_inicial": 0.2,
+            "P_necessaria_kW": 366.5,
+            "P_disponivel_inicio_kW": 332.66,
+            "P_disponivel_min_kW": 135.21,
+            "T_sobre_W_efetivo_inicio": 0.937,
+            "T_sobre_W_efetivo_min": 0.495,
+            "fator_entrega_min": 0.369,
+            "tempo_limitado_s": 90,
+            "soc_final": 0.01,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "a",
+            "soc_inicial": 0.15,
+            "P_necessaria_kW": 366.5,
+            "P_disponivel_inicio_kW": 328.67,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.929,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "a",
+            "soc_inicial": 0.1,
+            "P_necessaria_kW": 366.5,
+            "P_disponivel_inicio_kW": 319.39,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.911,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "a",
+            "soc_inicial": 0.05,
+            "P_necessaria_kW": 366.5,
+            "P_disponivel_inicio_kW": 297.53,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.869,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "b",
+            "soc_inicial": 0.3,
+            "P_necessaria_kW": 366.88,
+            "P_disponivel_inicio_kW": 337.64,
+            "P_disponivel_min_kW": 321.41,
+            "T_sobre_W_efetivo_inicio": 0.946,
+            "T_sobre_W_efetivo_min": 0.915,
+            "fator_entrega_min": 0.876,
+            "tempo_limitado_s": 90,
+            "soc_final": 0.1,
+            "V_min_V": 619,
+            "possivel": false
+          },
+          {
+            "pairar": "b",
+            "soc_inicial": 0.2,
+            "P_necessaria_kW": 366.88,
+            "P_disponivel_inicio_kW": 332.66,
+            "P_disponivel_min_kW": 135.21,
+            "T_sobre_W_efetivo_inicio": 0.937,
+            "T_sobre_W_efetivo_min": 0.495,
+            "fator_entrega_min": 0.369,
+            "tempo_limitado_s": 90,
+            "soc_final": 0.01,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "b",
+            "soc_inicial": 0.15,
+            "P_necessaria_kW": 366.88,
+            "P_disponivel_inicio_kW": 328.67,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.929,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "b",
+            "soc_inicial": 0.1,
+            "P_necessaria_kW": 366.88,
+            "P_disponivel_inicio_kW": 319.39,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.911,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "b",
+            "soc_inicial": 0.05,
+            "P_necessaria_kW": 366.88,
+            "P_disponivel_inicio_kW": 297.53,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.869,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "c",
+            "soc_inicial": 0.3,
+            "P_necessaria_kW": 423.04,
+            "P_disponivel_inicio_kW": 337.64,
+            "P_disponivel_min_kW": 321.41,
+            "T_sobre_W_efetivo_inicio": 0.86,
+            "T_sobre_W_efetivo_min": 0.832,
+            "fator_entrega_min": 0.76,
+            "tempo_limitado_s": 90,
+            "soc_final": 0.1,
+            "V_min_V": 619,
+            "possivel": false
+          },
+          {
+            "pairar": "c",
+            "soc_inicial": 0.2,
+            "P_necessaria_kW": 423.04,
+            "P_disponivel_inicio_kW": 332.66,
+            "P_disponivel_min_kW": 135.21,
+            "T_sobre_W_efetivo_inicio": 0.851,
+            "T_sobre_W_efetivo_min": 0.45,
+            "fator_entrega_min": 0.32,
+            "tempo_limitado_s": 90,
+            "soc_final": 0.01,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "c",
+            "soc_inicial": 0.15,
+            "P_necessaria_kW": 423.04,
+            "P_disponivel_inicio_kW": 328.67,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.845,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "c",
+            "soc_inicial": 0.1,
+            "P_necessaria_kW": 423.04,
+            "P_disponivel_inicio_kW": 319.39,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.828,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          },
+          {
+            "pairar": "c",
+            "soc_inicial": 0.05,
+            "P_necessaria_kW": 423.04,
+            "P_disponivel_inicio_kW": 297.53,
+            "P_disponivel_min_kW": 0,
+            "T_sobre_W_efetivo_inicio": 0.79,
+            "T_sobre_W_efetivo_min": 0,
+            "fator_entrega_min": 0,
+            "tempo_limitado_s": 90,
+            "soc_final": 0,
+            "V_min_V": 557,
+            "possivel": false
+          }
+        ],
+        "soc_minimo_para_pouso_completo": {
+          "referencia_365kW": 0.919,
+          "rotor_sem_download": 0.923,
+          "rotor_com_download": null
+        }
+      },
+      "esperado": {
+        "pouso_possivel_a_partir_de_soc": 0.1
+      },
+      "aprovado": false,
+      "criterio": "pouso vertical completo (sem limitação de potência) a partir de qualquer SoC ≥ soc_minimo com a potência realista",
+      "graficos": [
+        "resultados/a18_t2_pouso_fim_carga.svg"
+      ],
+      "observacoes": "Com I limitado a 8C, P_máx = I·(OCV − I·R) cai com o SoC. T/W efetivo < 1 significa que a aeronave desce sem controle de razão de descida. SoC mínimo para pouso completo: ref 0.919, rotor 0.923, com download impossível em qualquer SoC."
+    },
+    {
+      "id": "18.3",
+      "nome": "Calor — pairar contínuo até o limite, ambiente 15 °C e 35 °C",
+      "pedido": "temperatura com ambiente 15 °C e 35 °C; derating",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": "max(25, ambiente)",
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "P_pairar_kW": 365.38,
+        "ambientes_C": [
+          15,
+          35
+        ]
+      },
+      "medido": {
+        "15": {
+          "T_inicial_C": 25,
+          "primeira_limitacao_s": 79,
+          "soc_minimo_s": 362,
+          "T_max_s": null,
+          "derating_inicio_s": null,
+          "parada": {
+            "motivo": "entrega < 50 % da demanda",
+            "t_s": 403.1541666663822
+          },
+          "T_max_C": 41.6,
+          "T_no_soc_minimo_C": 39.3,
+          "derating_min": 1,
+          "energia_kWh": 38.592,
+          "perdas_kWh": 1.43,
+          "P_final_kW": 185.33,
+          "soc_final": 0.011
+        },
+        "35": {
+          "T_inicial_C": 35,
+          "primeira_limitacao_s": 92,
+          "soc_minimo_s": 362,
+          "T_max_s": null,
+          "derating_inicio_s": null,
+          "parada": {
+            "motivo": "soc 1 %",
+            "t_s": 403.354166666382
+          },
+          "T_max_C": 50.7,
+          "T_no_soc_minimo_C": 48.4,
+          "derating_min": 1,
+          "energia_kWh": 38.897,
+          "perdas_kWh": 1.153,
+          "P_final_kW": 222.37,
+          "soc_final": 0.01
+        }
+      },
+      "esperado": {
+        "T_max_C_ate_soc_minimo": 60
+      },
+      "aprovado": true,
+      "criterio": "a bateria não passa de T_max antes de chegar ao soc_minimo em pairar contínuo",
+      "graficos": [
+        "resultados/a18_t3_calor_pairar.svg"
+      ],
+      "observacoes": "Corrente limitada a 8C ⇒ potência de pairar não é sustentada após a primeira limitação; o calor gerado é I²R ≈ 15 kW contra hA·ΔT ≤ ~7 kW: a bateria aquece ~4 K/min."
+    },
+    {
+      "id": "18.4",
+      "nome": "Taxa C — potência máxima a 8C ao longo do SoC",
+      "pedido": "P máx 8C x SoC comparada com a potência de pairar necessária",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "temperaturas_C": [
+          0,
+          25,
+          45
+        ]
+      },
+      "medido": {
+        "P_max_kW_25C": {
+          "1": 402.53,
+          "0.9": 382.52,
+          "0.7": 362.58,
+          "0.5": 342.63,
+          "0.3": 337.64,
+          "0.2": 332.66,
+          "0.1": 319.39,
+          "0.05": 297.53
+        },
+        "P_8C_nominal_kW": 364,
+        "soc_minimo_com_Pmax_ge_pairar_ref_mais_aux": 0.74,
+        "soc_minimo_com_Pmax_ge_pairar_rotor": 0.75,
+        "soc_minimo_com_Pmax_ge_pairar_download": null,
+        "Pmax_max_kW_25C": 402.53,
+        "P_pairar_download_kW": 423.04
+      },
+      "esperado": {
+        "Pmax_ge_P_pairar_em_todo_SoC_util": "[0.1, 0.9]"
+      },
+      "aprovado": false,
+      "criterio": "P máx (25 °C) ≥ potência de pairar realista (com download) + auxiliares em toda a janela útil de SoC",
+      "graficos": [
+        "resultados/a18_t4_Pmax_8C_soc.svg"
+      ],
+      "observacoes": "Limite ativo é a corrente (8C) em quase toda a faixa; a tensão de corte só limita abaixo de SoC ≈ 0,02."
+    },
+    {
+      "id": "18.5",
+      "nome": "Sensibilidade — C_max e capacidade para fechar a missão realista com 20 % de reserva",
+      "pedido": "com que C_max (ou capacidade em kWh) a missão de referência fecha com o pairar realista e 20 % de reserva",
+      "condicoes": {
+        "soc_inicial": 0.9,
+        "T_inicial_C": 25,
+        "T_ambiente_C": 15,
+        "P_auxiliares_W": 1500,
+        "capacidade_kWh": 45.5,
+        "C_max": 8,
+        "dt_s": 0.004166666666666667,
+        "vento_m_s": 0,
+        "hipoteses": "R ∝ 1/E, hA ∝ E, massa = E/200 Wh/kg; soc 0,9→ ≥0,1; massa do veículo fixa em 1200 kg salvo em realimentacao_massa"
+      },
+      "medido": {
+        "pairar_rotor_cruzeiro_150kW": {
+          "P_pairar_kW": 365.38,
+          "P_cruzeiro_kW": 150.06,
+          "com_45_5kWh": {
+            "C_max_necessario_potencia": "nenhum C ≤ 30 resolve: a energia acaba antes do fim do pouso",
+            "fecha_energia_com_esse_C": false,
+            "reserva_restante_fracao": null,
+            "soc_final": null
+          },
+          "capacidade_min_kWh_com_8C": 62.6,
+          "massa_kg_200Whkg_8C": 313,
+          "capacidade_min_kWh_so_energia": 62.6,
+          "C_max_necessario_nessa_capacidade": 6.296
+        },
+        "pairar_download_cruzeiro_150kW": {
+          "P_pairar_kW": 421.54,
+          "P_cruzeiro_kW": 150.06,
+          "com_45_5kWh": {
+            "C_max_necessario_potencia": "nenhum C ≤ 30 resolve: a energia acaba antes do fim do pouso",
+            "fecha_energia_com_esse_C": false,
+            "reserva_restante_fracao": null,
+            "soc_final": null
+          },
+          "capacidade_min_kWh_com_8C": 67,
+          "massa_kg_200Whkg_8C": 335,
+          "capacidade_min_kWh_so_energia": 67,
+          "C_max_necessario_nessa_capacidade": 6.803
+        },
+        "referencia_365_80": {
+          "P_pairar_kW": 365,
+          "P_cruzeiro_kW": 80,
+          "com_45_5kWh": {
+            "C_max_necessario_potencia": 8.769,
+            "fecha_energia_com_esse_C": false,
+            "reserva_restante_fracao": 0.164,
+            "soc_final": 0.216
+          },
+          "capacidade_min_kWh_com_8C": 49.3,
+          "massa_kg_200Whkg_8C": 247,
+          "capacidade_min_kWh_so_energia": 46.9,
+          "C_max_necessario_nessa_capacidade": 8.481
+        },
+        "realimentacao_massa_sem_download_150kW": {
+          "C8": {
+            "capacidade_kWh": 66.4,
+            "massa_bateria_kg": 332,
+            "massa_total_kg": 1304,
+            "P_pairar_kW": 413.93,
+            "P_eixo_por_rotor_kW": 93.13,
+            "rotor_saturado": false,
+            "taxa_C_pairar": 6.233
+          },
+          "C10": {
+            "capacidade_kWh": 66.4,
+            "massa_bateria_kg": 332,
+            "massa_total_kg": 1304,
+            "P_pairar_kW": 413.93,
+            "P_eixo_por_rotor_kW": 93.13,
+            "rotor_saturado": false,
+            "taxa_C_pairar": 6.233
+          }
+        },
+        "realimentacao_massa_com_download_150kW": {
+          "C8": "não fecha entre 40 e 120 kWh",
+          "C10": "não fecha entre 40 e 120 kWh"
+        },
+        "realimentacao_massa_com_download_150kW_ignorando_Pmax_rotor": {
+          "C8": {
+            "capacidade_kWh": 72.7,
+            "massa_bateria_kg": 364,
+            "massa_total_kg": 1336,
+            "P_pairar_kW": 494.92,
+            "P_eixo_por_rotor_kW": 111.36,
+            "rotor_saturado": true,
+            "taxa_C_pairar": 6.807
+          },
+          "C10": {
+            "capacidade_kWh": 72.7,
+            "massa_bateria_kg": 364,
+            "massa_total_kg": 1336,
+            "P_pairar_kW": 494.92,
+            "P_eixo_por_rotor_kW": 111.36,
+            "rotor_saturado": true,
+            "taxa_C_pairar": 6.807
+          }
+        },
+        "massa_max_pairar_com_download_rotor_Pmax_kg": 1325,
+        "capacidade_max_bateria_por_Pmax_rotor_kWh": 70.5
+      },
+      "esperado": {
+        "capacidade_atual_kWh": 45.5,
+        "C_max_atual": 8
+      },
+      "aprovado": false,
+      "criterio": "a bateria atual (45,5 kWh, 8C) fecha a missão realista",
+      "graficos": [
+        "resultados/a18_t5_sensibilidade_capacidade.svg"
+      ],
+      "observacoes": "Cruzeiro mantido em 1900 N ao aumentar a massa (o arrasto induzido cresceria ~(m/1200)²). Com realimentação de massa e download de 10 %, a missão só fecha com ~73 kWh (1336 kg), acima do limite de 110 kW de eixo por rotor (massa máx. em pairar com download ≈ 1325 kg): exige motores ≥ ~120 kW de eixo ou reduzir o download."
+    }
+  ]
+}

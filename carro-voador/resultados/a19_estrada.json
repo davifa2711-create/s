@@ -1,0 +1,847 @@
+{
+  "agente": 19,
+  "semente": 20261211,
+  "versao_projeto": "original",
+  "data": "2026-12-11T18:33:56.312Z",
+  "teste": "10 — modo estrada",
+  "cpu_s": 67.9,
+  "estabilidade": [
+    {
+      "nome": "acel/frenagem calmo",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 3.42,
+      "max_z_m": 0
+    },
+    {
+      "nome": "cruzeiro 100 calmo",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "acel/frenagem lateral 5 m/s + turbulência leve",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0.52,
+      "max_theta_rel_graus": 3.43,
+      "max_z_m": 0.24
+    },
+    {
+      "nome": "cruzeiro 100 lateral 5 m/s + turbulência leve",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0.78,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0.43
+    },
+    {
+      "nome": "acel/frenagem lateral 10 m/s + turbulência moderada",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 1.11,
+      "max_theta_rel_graus": 3.44,
+      "max_z_m": 0.5
+    },
+    {
+      "nome": "cruzeiro 100 lateral 10 m/s + turbulência moderada",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 1.99,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0.92
+    },
+    {
+      "nome": "acel/frenagem proa 10 m/s",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 3.39,
+      "max_z_m": 0
+    },
+    {
+      "nome": "cruzeiro 100 proa 10 m/s",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "autonomia calmo",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "rampa A calmo",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 4.59,
+      "max_z_m": 0
+    },
+    {
+      "nome": "rampa B calmo",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 4.68,
+      "max_z_m": 0
+    },
+    {
+      "nome": "rampa C calmo",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 3.84,
+      "max_z_m": 0
+    },
+    {
+      "nome": "rampa A lateral 10 m/s + turbulência moderada",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 2.34,
+      "max_theta_rel_graus": 4.64,
+      "max_z_m": 1.3
+    },
+    {
+      "nome": "rampa B lateral 10 m/s + turbulência moderada",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 1.85,
+      "max_theta_rel_graus": 4.66,
+      "max_z_m": 0.85
+    },
+    {
+      "nome": "rampa C lateral 10 m/s + turbulência moderada",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 1.25,
+      "max_theta_rel_graus": 3.84,
+      "max_z_m": 0.51
+    },
+    {
+      "nome": "varredura 30 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 40 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 50 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 60 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 70 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 80 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 90 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 100 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 110 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 120 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    },
+    {
+      "nome": "varredura 130 km/h",
+      "nan": false,
+      "dano": false,
+      "max_phi_graus": 0,
+      "max_theta_rel_graus": 1.92,
+      "max_z_m": 0
+    }
+  ],
+  "testes": [
+    {
+      "id": "10a",
+      "nome": "0–100 km/h com acelerador total",
+      "pedido": "Tempo de 0 a 100 km/h com acelerador total, parado no chão plano; esperado ideal 6 s, realista 8 s.",
+      "condicoes": {
+        "casos_vento": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          },
+          {
+            "nome": "proa 10 m/s",
+            "medio_m_s": [
+              -10,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          }
+        ],
+        "massa_kg": 1200,
+        "soc_inicial": 0.9,
+        "terreno": "plano",
+        "controle": "sem piloto automático: s.comandos direto (PI de velocidade + manter rumo/faixa)",
+        "partida": "parado, 1 s de assentamento"
+      },
+      "medido": {
+        "t_0_100_s": {
+          "calmo": 7.85,
+          "lateral 5 m/s + turbulência leve": 7.83,
+          "lateral 10 m/s + turbulência moderada": 7.8,
+          "proa 10 m/s": 8.07
+        },
+        "t_0_60_s": {
+          "calmo": 3.44,
+          "lateral 5 m/s + turbulência leve": 3.43,
+          "lateral 10 m/s + turbulência moderada": 3.43,
+          "proa 10 m/s": 3.47
+        },
+        "P_eletrica_pico_kW": {
+          "calmo": 95.71,
+          "lateral 5 m/s + turbulência leve": 95.7,
+          "lateral 10 m/s + turbulência moderada": 95.7,
+          "proa 10 m/s": 95.7
+        }
+      },
+      "esperado": {
+        "t_0_100_ideal_s": 6,
+        "t_0_100_realista_s": 8
+      },
+      "aprovado": true,
+      "criterio": "vento calmo: t(0–100) ≤ 8 s (realista); os outros ventos são informativos",
+      "graficos": [
+        "resultados/a19_t10a_aceleracao.svg"
+      ],
+      "observacoes": "Calmo: 7.85 s. Limite de 2×40 kW de eixo (P/η + 1,5 kW aux. ≈ 95.7 kW elétricos). O ideal de 6 s (½mV²/P) supõe 80 kW desde V=0; na prática o limite de torque (2×1100 N·m / r) restringe abaixo de ~43 km/h, e rolagem + arrasto consomem parte da potência.",
+      "semente": 20261211
+    },
+    {
+      "id": "10b",
+      "nome": "Frenagem 100–0 km/h com freio total",
+      "pedido": "Distância, desaceleração média e regeneração recuperada (Wh) na frenagem total de 100 km/h até parar.",
+      "condicoes": {
+        "casos_vento": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          },
+          {
+            "nome": "proa 10 m/s",
+            "medio_m_s": [
+              -10,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          }
+        ],
+        "massa_kg": 1200,
+        "soc_inicial": 0.9,
+        "terreno": "plano",
+        "controle": "sem piloto automático: s.comandos direto (PI de velocidade + manter rumo/faixa)",
+        "abs": "ligado (padrão de rodas.js)",
+        "regeneracao": "fração 0.6 do torque de freio traseiro"
+      },
+      "medido": {
+        "calmo": {
+          "distancia_m": 40.17,
+          "tempo_s": 2.9,
+          "desaceleracao_media_m_s2": 9.57,
+          "desaceleracao_media_g": 0.975,
+          "desaceleracao_pico_m_s2": 10.06,
+          "regeneracao_motores_Wh": 8.12,
+          "regeneracao_bateria_Wh": 6.96,
+          "energia_liquida_bateria_Wh": -6.91,
+          "energia_cinetica_inicial_Wh": 128.7,
+          "fracao_regenerada": 0.063,
+          "P_regen_pico_kW": 41.1
+        },
+        "lateral 5 m/s + turbulência leve": {
+          "distancia_m": 40.42,
+          "tempo_s": 2.92,
+          "desaceleracao_media_m_s2": 9.53,
+          "desaceleracao_media_g": 0.971,
+          "desaceleracao_pico_m_s2": 10.03,
+          "regeneracao_motores_Wh": 8.07,
+          "regeneracao_bateria_Wh": 6.9,
+          "energia_liquida_bateria_Wh": -6.85,
+          "energia_cinetica_inicial_Wh": 128.6,
+          "fracao_regenerada": 0.063,
+          "P_regen_pico_kW": 40.9
+        },
+        "lateral 10 m/s + turbulência moderada": {
+          "distancia_m": 40.73,
+          "tempo_s": 2.93,
+          "desaceleracao_media_m_s2": 9.47,
+          "desaceleracao_media_g": 0.966,
+          "desaceleracao_pico_m_s2": 10.07,
+          "regeneracao_motores_Wh": 8,
+          "regeneracao_bateria_Wh": 6.83,
+          "energia_liquida_bateria_Wh": -6.77,
+          "energia_cinetica_inicial_Wh": 128.7,
+          "fracao_regenerada": 0.062,
+          "P_regen_pico_kW": 40.7
+        },
+        "proa 10 m/s": {
+          "distancia_m": 39.53,
+          "tempo_s": 2.87,
+          "desaceleracao_media_m_s2": 9.69,
+          "desaceleracao_media_g": 0.988,
+          "desaceleracao_pico_m_s2": 10.29,
+          "regeneracao_motores_Wh": 8.23,
+          "regeneracao_bateria_Wh": 7.09,
+          "energia_liquida_bateria_Wh": -7.03,
+          "energia_cinetica_inicial_Wh": 128.6,
+          "fracao_regenerada": 0.064,
+          "P_regen_pico_kW": 41.5
+        }
+      },
+      "esperado": {
+        "distancia_m": "sem valor no enunciado; referência física μ=1,0 → ~39 m (≈ 1 g); carro de rua típico 35–45 m",
+        "desaceleracao_media_g": "≈ 0,8–1,0"
+      },
+      "aprovado": true,
+      "criterio": "distância 100–0 ≤ 45 m e desaceleração média ≥ 0,75 g (padrão de carro de rua; o enunciado não fixa valor)",
+      "graficos": [
+        "resultados/a19_t10b_frenagem.svg"
+      ],
+      "observacoes": "Regeneração no calmo: 8.1 Wh nos motores de roda (6.3 % da energia cinética de 129 Wh). Em frenagem total a regeneração fica limitada pelo torque disponível do motor (P_max/Ω) e pela fração 0,6 do freio TRASEIRO; o resto vira calor nos freios. Os auxiliares (1,5 kW) continuam consumindo durante a frenagem, por isso o saldo líquido da bateria pode ser menor que a regeneração.",
+      "semente": 20261211
+    },
+    {
+      "id": "10c",
+      "nome": "Consumo a 100 km/h constante",
+      "pedido": "Consumo em Wh/km a 100 km/h constante medido na bateria, com e sem os auxiliares de 1,5 kW, vs 143 Wh/km.",
+      "condicoes": {
+        "casos_vento": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          },
+          {
+            "nome": "proa 10 m/s",
+            "medio_m_s": [
+              -10,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          }
+        ],
+        "massa_kg": 1200,
+        "soc_inicial": 0.9,
+        "terreno": "plano",
+        "controle": "sem piloto automático: s.comandos direto (PI de velocidade + manter rumo/faixa)",
+        "distancia_medida_km": 10,
+        "estabilizacao_s": 25
+      },
+      "medido": {
+        "calmo": {
+          "V_media_kmh": 100,
+          "V_desvio_kmh": 0,
+          "Wh_km_bateria_com_aux": 164.3,
+          "Wh_km_bateria_sem_aux": 149.3,
+          "Wh_km_quimico_com_aux": 164.6,
+          "Wh_km_motores_roda": 149.3,
+          "P_media_bateria_kW": 16.43,
+          "P_media_motores_roda_kW": 14.93
+        },
+        "lateral 5 m/s + turbulência leve": {
+          "V_media_kmh": 100,
+          "V_desvio_kmh": 0.07,
+          "Wh_km_bateria_com_aux": 161.1,
+          "Wh_km_bateria_sem_aux": 146.1,
+          "Wh_km_quimico_com_aux": 161.4,
+          "Wh_km_motores_roda": 146.1,
+          "P_media_bateria_kW": 16.11,
+          "P_media_motores_roda_kW": 14.61
+        },
+        "lateral 10 m/s + turbulência moderada": {
+          "V_media_kmh": 100,
+          "V_desvio_kmh": 0.15,
+          "Wh_km_bateria_com_aux": 153.6,
+          "Wh_km_bateria_sem_aux": 138.6,
+          "Wh_km_quimico_com_aux": 153.8,
+          "Wh_km_motores_roda": 138.6,
+          "P_media_bateria_kW": 15.36,
+          "P_media_motores_roda_kW": 13.86
+        },
+        "proa 10 m/s": {
+          "V_media_kmh": 100,
+          "V_desvio_kmh": 0,
+          "Wh_km_bateria_com_aux": 212.9,
+          "Wh_km_bateria_sem_aux": 197.9,
+          "Wh_km_quimico_com_aux": 213.4,
+          "Wh_km_motores_roda": 197.9,
+          "P_media_bateria_kW": 21.29,
+          "P_media_motores_roda_kW": 19.79
+        }
+      },
+      "esperado": {
+        "Wh_km": 143,
+        "nota": "referência = P_rodas_100/η = 12,2 kW/0,85 sem auxiliares; com 1,5 kW de auxiliares a referência equivalente seria +15 Wh/km"
+      },
+      "aprovado": true,
+      "criterio": "vento calmo: consumo na bateria SEM auxiliares ≤ 143 × 1,10 Wh/km (os outros ventos são informativos)",
+      "graficos": [
+        "resultados/a19_t10f_consumo_velocidade.svg"
+      ],
+      "observacoes": "Calmo: 164.3 Wh/km com auxiliares, 149.3 Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s).",
+      "semente": 20261211
+    },
+    {
+      "id": "10d",
+      "nome": "Autonomia na estrada a 100 km/h",
+      "pedido": "Autonomia total a 100 km/h, da soc_inicial até soc_minimo, vs 250 km.",
+      "condicoes": {
+        "casos_vento": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          },
+          {
+            "nome": "proa 10 m/s",
+            "medio_m_s": [
+              -10,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          }
+        ],
+        "massa_kg": 1200,
+        "soc_inicial": 0.9,
+        "terreno": "plano",
+        "controle": "sem piloto automático: s.comandos direto (PI de velocidade + manter rumo/faixa)",
+        "soc_minimo": 0.1,
+        "auxiliares_W": 1500
+      },
+      "medido": {
+        "calmo_rodado_ate_soc_minimo_km": 220,
+        "parou_por": "soc_minimo",
+        "tempo_simulado_s": 7889,
+        "Wh_km_bateria_com_aux_medio": 164.3,
+        "Wh_km_util_com_aux_medio": 164.7,
+        "T_bateria_fim_C": 15.3,
+        "extrapolado_de_10km_km": {
+          "calmo": 220.1,
+          "lateral 5 m/s + turbulência leve": 224.5,
+          "lateral 10 m/s + turbulência moderada": 235.6,
+          "proa 10 m/s": 169.8
+        }
+      },
+      "esperado": {
+        "autonomia_km": 250
+      },
+      "aprovado": false,
+      "criterio": "autonomia rodada (calmo, com auxiliares ligados) ≥ 90 % de 250 km",
+      "graficos": [
+        "resultados/a19_t10d_autonomia_soc.svg"
+      ],
+      "observacoes": "Calmo rodado de verdade até soc_minimo (220.0 km; extrapolação de 10 km previa 220.1 km, o que valida o método). Os outros ventos foram extrapolados: autonomia = distância rodada + energia útil restante (OCV até soc_minimo) / (Wh/km útil medidos nos primeiros 10 km). A referência de 250 km = 36,4 kWh / 143 Wh/km não inclui os auxiliares de 1,5 kW (~15 Wh/km a 100 km/h).",
+      "semente": 20261211
+    },
+    {
+      "id": "10e",
+      "nome": "Subida de rampa de 10 %",
+      "pedido": "Velocidade máxima sustentada numa rampa de 10 %, potência, e partida parada na rampa.",
+      "condicoes": {
+        "casos_vento": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          },
+          {
+            "nome": "proa 10 m/s",
+            "medio_m_s": [
+              -10,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          }
+        ],
+        "massa_kg": 1200,
+        "soc_inicial": 0.9,
+        "terreno": "Terreno({rampas:[{x0:150, x1:4150, inclinacao:0.10}]})",
+        "controle": "sem piloto automático: s.comandos direto (PI de velocidade + manter rumo/faixa)",
+        "casos_vento_rampa": [
+          "calmo",
+          "lateral 10 m/s + turbulência moderada"
+        ]
+      },
+      "medido": {
+        "calmo": {
+          "V_max_sustentada_kmh": 144.5,
+          "dVdt_fim_m_s2": 0.004,
+          "regime_estimado_kmh": 147.2,
+          "P_bateria_acelerador_total_kW": 95.6,
+          "P_motores_acelerador_total_kW": 94.1,
+          "a_100_kmh": {
+            "V_media_kmh": 100,
+            "P_bateria_kW": 55.4,
+            "P_motores_roda_kW": 53.9,
+            "Wh_km_com_aux": 554
+          },
+          "partida_parada": {
+            "deriva_freado_4s_m": 0.0001,
+            "recuo_na_partida_m": 0,
+            "t_0_50_kmh_s": 3.35,
+            "t_0_100_kmh_s": 11.69
+          }
+        },
+        "lateral 10 m/s + turbulência moderada": {
+          "V_max_sustentada_kmh": 145.8,
+          "dVdt_fim_m_s2": -0.008,
+          "regime_estimado_kmh": 147.2,
+          "P_bateria_acelerador_total_kW": 95.6,
+          "P_motores_acelerador_total_kW": 94.1,
+          "a_100_kmh": {
+            "V_media_kmh": 100,
+            "P_bateria_kW": 54.2,
+            "P_motores_roda_kW": 52.7,
+            "Wh_km_com_aux": 542
+          },
+          "partida_parada": {
+            "deriva_freado_4s_m": 0.0001,
+            "recuo_na_partida_m": 0,
+            "t_0_50_kmh_s": 3.35,
+            "t_0_100_kmh_s": 11.45
+          }
+        }
+      },
+      "esperado": {
+        "V_max_kmh": "sem valor no enunciado; ≥ 100 km/h desejável numa rodovia de 10 %",
+        "partida_parada": "arranca sem recuar mais que 0,5 m e sem patinar"
+      },
+      "aprovado": true,
+      "criterio": "calmo: V sustentada na rampa ≥ 100 km/h; partida parada recua ≤ 0,5 m e chega a 50 km/h",
+      "graficos": [
+        "resultados/a19_t10e_rampa.svg"
+      ],
+      "observacoes": "V ao fim de 4 km de rampa (calmo) 144.5 km/h com dV/dt = 0.004 m/s² (se ainda > 0, o regime é a estimativa P/(mg(sinθ+Crr)+½ρCdAV²) = 147.2 km/h). A 100 km/h na rampa a potência elétrica é 55.4 kW. Partida: freio total segura o carro (deriva 0.1 mm em 4 s); soltando o freio e acelerando no mesmo passo o recuo é 0.0 mm.",
+      "semente": 20261211
+    },
+    {
+      "id": "10f",
+      "nome": "Velocidade ótima de estrada (menor Wh/km)",
+      "pedido": "Varredura de 40 a 130 km/h (passo 10; ponto extra em 30 km/h) do consumo na bateria, para achar a velocidade de menor Wh/km (subsídio ao agente 17).",
+      "condicoes": {
+        "casos_vento": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          },
+          {
+            "nome": "proa 10 m/s",
+            "medio_m_s": [
+              -10,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          }
+        ],
+        "massa_kg": 1200,
+        "soc_inicial": 0.9,
+        "terreno": "plano",
+        "controle": "sem piloto automático: s.comandos direto (PI de velocidade + manter rumo/faixa)",
+        "vento": "calmo",
+        "distancia_por_ponto_km": 2,
+        "estabilizacao_s": 15
+      },
+      "medido": {
+        "pontos": [
+          {
+            "V_kmh": 30,
+            "Wh_km_com_aux": 105.5,
+            "Wh_km_sem_aux": 55.5,
+            "P_bateria_kW": 3.16,
+            "autonomia_estimada_km": 345
+          },
+          {
+            "V_kmh": 40,
+            "Wh_km_com_aux": 100.1,
+            "Wh_km_sem_aux": 62.6,
+            "P_bateria_kW": 4.01,
+            "autonomia_estimada_km": 363
+          },
+          {
+            "V_kmh": 50,
+            "Wh_km_com_aux": 101.9,
+            "Wh_km_sem_aux": 71.9,
+            "P_bateria_kW": 5.09,
+            "autonomia_estimada_km": 357
+          },
+          {
+            "V_kmh": 60,
+            "Wh_km_com_aux": 109.2,
+            "Wh_km_sem_aux": 84.2,
+            "P_bateria_kW": 6.55,
+            "autonomia_estimada_km": 333
+          },
+          {
+            "V_kmh": 69.9,
+            "Wh_km_com_aux": 119,
+            "Wh_km_sem_aux": 97.6,
+            "P_bateria_kW": 8.32,
+            "autonomia_estimada_km": 306
+          },
+          {
+            "V_kmh": 79.9,
+            "Wh_km_com_aux": 132.7,
+            "Wh_km_sem_aux": 113.9,
+            "P_bateria_kW": 10.6,
+            "autonomia_estimada_km": 274
+          },
+          {
+            "V_kmh": 90,
+            "Wh_km_com_aux": 147,
+            "Wh_km_sem_aux": 130.3,
+            "P_bateria_kW": 13.22,
+            "autonomia_estimada_km": 248
+          },
+          {
+            "V_kmh": 100,
+            "Wh_km_com_aux": 164.4,
+            "Wh_km_sem_aux": 149.4,
+            "P_bateria_kW": 16.44,
+            "autonomia_estimada_km": 221
+          },
+          {
+            "V_kmh": 110,
+            "Wh_km_com_aux": 184.8,
+            "Wh_km_sem_aux": 171.1,
+            "P_bateria_kW": 20.32,
+            "autonomia_estimada_km": 197
+          },
+          {
+            "V_kmh": 120,
+            "Wh_km_com_aux": 207.4,
+            "Wh_km_sem_aux": 194.9,
+            "P_bateria_kW": 24.88,
+            "autonomia_estimada_km": 176
+          },
+          {
+            "V_kmh": 130,
+            "Wh_km_com_aux": 232.2,
+            "Wh_km_sem_aux": 220.7,
+            "P_bateria_kW": 30.18,
+            "autonomia_estimada_km": 157
+          }
+        ],
+        "V_otima_com_aux_kmh": 40,
+        "Wh_km_minimo_com_aux": 100.1,
+        "V_otima_sem_aux_kmh": 40,
+        "Wh_km_minimo_sem_aux": 62.6
+      },
+      "esperado": {
+        "nota": "sem valor no enunciado; sem auxiliares o consumo cresce com V (rolagem constante + arrasto ∝ V²); com auxiliares de 1,5 kW (∝ 1/V em Wh/km) o mínimo fica em velocidade baixa"
+      },
+      "aprovado": true,
+      "criterio": "informativo (sempre aprovado se a varredura completa rodou sem instabilidade)",
+      "graficos": [
+        "resultados/a19_t10f_consumo_velocidade.svg"
+      ],
+      "observacoes": "Ponto extra de 30 km/h: 105.5 Wh/km com auxiliares (fora da faixa pedida, só para ver onde fica o mínimo). Na faixa 40–130: menor consumo com auxiliares em 40 km/h (100.1 Wh/km, autonomia ≈ 363 km com 36,4 kWh). Sem auxiliares: 40 km/h (62.6 Wh/km).",
+      "semente": 20261211
+    }
+  ]
+}
