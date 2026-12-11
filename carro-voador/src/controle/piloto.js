@@ -16,7 +16,11 @@ export const CONFIG_PILOTO = {
   delta_fim_transicao_rad: 1.2,  // [rad] inclinação média mínima dos rotores para concluir a transição
   t_max_transicao_s: 120,        // [s] limite de segurança (conclui mesmo assim, com evento)
   V_fim_desacel_m_s: 1.0,        // [m/s] velocidade de solo para concluir transição → pairar
-  V_troca_pairar_frac: 0.7,      // [-] V_ar/V_estol abaixo da qual a lei de pairar termina a frenagem
+  V_troca_pairar_frac: 0.7,
+  V_fechar_asa_frac: 0.45,       // [-] V_ar/V_estol abaixo da qual a asa recolhe na frenagem final
+  t_fechar_asa_frenando_s: 20,  // [s] sem rotor fraco, recolhe a asa se a frenagem final passar disto
+  t_max_frenando_s: 20,          // [s] frenagem final (lei de pairar) mais longa que isto: segue (pouso no lugar)
+      // [-] V_ar/V_estol abaixo da qual a lei de pairar termina a frenagem
   delta_troca_pairar_rad: 0.45,  // [rad] inclinação média máxima dos rotores para a troca
   V_alfa_metrica_m_s: 15,        // [m/s] α só entra na métrica acima desta V_ar (abaixo o ângulo não tem sentido)
   asa_aberta_min: 0.98,          // [-] abertura mínima da asa para começar a acelerar
@@ -179,6 +183,33 @@ export class PilotoAutomatico {
     this._proximaFase(tele);
   }
 
+  /**
+   * Plano após falha PARCIAL (um motor redundante parado; o rotor segue girando com teto menor): pouso de
+   * precaução imediato. Pairar/subida/decolagem: pousar na vertical no lugar. Voo à frente: volta a pairar a
+   * partir de onde está (descida com a asa até ~30 m, transicao_pairar) e pouso vertical.
+   */
+  _planoPrecaucao(tele) {
+    const tipo = this.f.fase.tipo;
+    const noChao = !!(tele.rodas?.no_chao || tele.rodas?.tocando);
+    if (['pousar', 'pouso_emergencia', 'estrada'].includes(tipo)) return;
+    if (tipo === 'transicao_pairar') {
+      this.fases = this.fases.slice(0, this.indice + 1).concat([{ tipo: 'pousar' }]);
+      this._evento('Pouso de precaução: conclui a volta a pairar e pousa na vertical');
+      return;
+    }
+    if (noChao && !['decolar', 'subir'].includes(tipo)) {
+      this._abortar(tele, 'Falha de motor no solo: missão encerrada (rotores cortados)');
+      return;
+    }
+    const frente = (tipo === 'cruzeiro' || tipo === 'transicao_cruzeiro') && (tele.abertura_asa ?? 0) > 0.9;
+    this.fases = this.fases.slice(0, this.indice).concat(frente ? [{ tipo: 'transicao_pairar' }, { tipo: 'pousar' }] : [{ tipo: 'pousar' }]);
+    this.indice--; // a fase atual é substituída
+    this._evento(frente ? 'Pouso de precaução: volta a pairar (descida com a asa) e pouso vertical'
+      : 'Pouso de precaução: pouso vertical no lugar');
+    this._fecharMetricas(tele);
+    this._proximaFase(tele);
+  }
+
   /** Fração da área dos discos sobre a planta da carroceria (retângulo comprimento × largura) [-]. */
   _fracaoDiscoSobreCorpo() {
     if (this._fracDisco !== undefined) return this._fracDisco;
@@ -255,7 +286,7 @@ export class PilotoAutomatico {
   }
 
   _vigiar(tele) {
-    let novaFalha = false;
+    let novaFalha = false, novaParcial = false;
     (tele.rotores || []).forEach((r, i) => {
       if (r.falho && !this._falhasAvisadas[i]) {
         this._falhasAvisadas[i] = true;
@@ -267,10 +298,12 @@ export class PilotoAutomatico {
       const fp = r.fracao_potencia ?? 1;
       if (!r.falho && fp < 1 && (this._parciaisAvisadas[i] ?? 1) > fp) {
         this._parciaisAvisadas[i] = fp;
-        this._evento(`Falha parcial do rotor ${i + 1}: potência ${(100 * fp).toFixed(0)} % (motor redundante parado); missão segue`);
+        this._evento(`Falha parcial do rotor ${i + 1}: potência ${(100 * fp).toFixed(0)} % (motor redundante parado)`);
+        novaParcial = true;
       }
     });
     if (novaFalha && this.f && !this.concluido) this._planoFalha(tele);
+    else if (novaParcial && this.f && !this.concluido) this._planoPrecaucao(tele);
     // reserva: no ar com SoC no mínimo → pousa já (forward: volta a pairar e pousa; a verificação de energia
     // da transição decide pelo pouso corrido se não der)
     const b = this.projeto.bateria, soc = tele.bateria?.soc;
@@ -532,7 +565,13 @@ export class PilotoAutomatico {
           this._evento(`Transição: lei de pairar assume (V_ar = ${Var.toFixed(1)} m/s)`);
         }
         if (F.sub === 'frenando') {
-          if (Vsolo < c.V_fim_desacel_m_s) {
+          // em baixa velocidade a asa quase não sustenta e, com vento, o arrasto dela impede segurar a posição
+          // (com um rotor fraco os outros ficam no teto): recolhe já
+          // (só com rotor enfraquecido ou se a frenagem não converge: com a bateria no limite a asa ainda ajuda)
+          F.tIniFren ??= this.t;
+          const fraco = (tele.rotores || []).some((r) => r.falho || (r.fracao_potencia ?? 1) < 1);
+          if (c.fechar_asa_apos_transicao && Var < c.V_fechar_asa_frac * Vs && (fraco || this.t - F.tIniFren > c.t_fechar_asa_frenando_s)) this.asaCmd = 0;
+          if (Vsolo < c.V_fim_desacel_m_s || (this.asaCmd === 0 && (tele.abertura_asa ?? 0) < 0.05 && this.t - (F.tFrenando ??= this.t) > c.t_max_frenando_s)) {
             F.terminou = true;
             if (c.fechar_asa_apos_transicao) this.asaCmd = 0;
           }
