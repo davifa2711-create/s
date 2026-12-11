@@ -16,6 +16,9 @@ export const CONFIG_PILOTO = {
   delta_fim_transicao_rad: 1.2,  // [rad] inclinação média mínima dos rotores para concluir a transição
   t_max_transicao_s: 120,        // [s] limite de segurança (conclui mesmo assim, com evento)
   V_fim_desacel_m_s: 1.0,        // [m/s] velocidade de solo para concluir transição → pairar
+  V_troca_pairar_frac: 0.7,      // [-] V_ar/V_estol abaixo da qual a lei de pairar termina a frenagem
+  delta_troca_pairar_rad: 0.45,  // [rad] inclinação média máxima dos rotores para a troca
+  V_alfa_metrica_m_s: 15,        // [m/s] α só entra na métrica acima desta V_ar (abaixo o ângulo não tem sentido)
   asa_aberta_min: 0.98,          // [-] abertura mínima da asa para começar a acelerar
   a_nivelar_m_s2: 0.8,             // [m/s²] desaceleração da rampa de altitude ao chegar ao alvo (decolar/subir)
   fechar_asa_apos_transicao: true,  // recolhe a asa ao terminar transicao_pairar (asa aberta em descida vertical
@@ -130,7 +133,7 @@ export class PilotoAutomatico {
     if (!FASES_SEM_PERDA.has(m.tipo)) m.perda_altitude_max_m = Math.max(m.perda_altitude_max_m, this.f.alt0 - alt);
     // α máximo: só em voo à frente com asa aberta (em pairar com vento o α não tem sentido)
     if (FASES_FRENTE.has(m.tipo) && (tele.V_ar_m_s ?? 0) > 8 && (tele.abertura_asa ?? 0) > 0.5) {
-      m.alfa_max_rad = Math.max(m.alfa_max_rad, tele.alfa_rad ?? 0);
+      if ((tele.V_ar_m_s ?? 0) > CONFIG_PILOTO.V_alfa_metrica_m_s) m.alfa_max_rad = Math.max(m.alfa_max_rad, tele.alfa_rad ?? 0);
     }
   }
 
@@ -256,9 +259,22 @@ export class PilotoAutomatico {
       case 'transicao_pairar': {
         const rumo = this.controlador.rumoMem ?? F.psi0;
         if (F.sub === 'inicio') { F.sub = 'desacelerando'; F.altAlvo = fase.altitude_m ?? alt; }
-        if ((tele.V_solo_m_s ?? Math.hypot(tele.vel_m_s[0], tele.vel_m_s[2])) < c.V_fim_desacel_m_s && (tele.V_ar_m_s ?? 0) < 0.5 * this.controlador.Vestol(tele.rho ?? 1.225, this.mi.massa_kg)) {
-          F.terminou = true;
-          if (c.fechar_asa_apos_transicao) this.asaCmd = 0;
+        const Vs = this.controlador.Vestol(tele.rho ?? 1.225, this.mi.massa_kg);
+        const Vsolo = tele.V_solo_m_s ?? Math.hypot(tele.vel_m_s[0], tele.vel_m_s[2]);
+        const Var = tele.V_ar_m_s ?? 0;
+        const dMed = (tele.rotores || []).reduce((a, r) => a + (r.delta_rad ?? 0), 0) / Math.max(1, (tele.rotores || []).length);
+        // abaixo de ~0,7·V_estol, com os rotores já quase verticais, a lei de pairar (posição/velocidade de SOLO)
+        // termina a frenagem: com vento forte não dá para zerar a velocidade do AR, só a de solo
+        if (F.sub === 'desacelerando' && Var < c.V_troca_pairar_frac * Vs && dMed < c.delta_troca_pairar_rad) {
+          F.sub = 'frenando'; F.psiTroca = tele.euler?.psi ?? rumo;
+          this._evento(`Transição: lei de pairar assume (V_ar = ${Var.toFixed(1)} m/s)`);
+        }
+        if (F.sub === 'frenando') {
+          if (Vsolo < c.V_fim_desacel_m_s) {
+            F.terminou = true;
+            if (c.fechar_asa_apos_transicao) this.asaCmd = 0;
+          }
+          return { modo: 'pairar', altitude_m: F.altAlvo, rumo_rad: F.psiTroca };
         }
         return { modo: 'transicao', V_m_s: 0, altitude_m: F.altAlvo, rumo_rad: rumo, linha: { origem_m: F.pos0, rumo_rad: rumo } };
       }

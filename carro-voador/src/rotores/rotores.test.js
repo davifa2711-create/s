@@ -108,7 +108,7 @@ test('eficiência propulsiva no cruzeiro axial (V = 55,6 m/s, T = 260 N) entre 0
   const eta = (s.T_N * V) / s.P_eixo_W;
   t.diagnostic(`η_prop = ${eta.toFixed(4)}, P_eixo = ${s.P_eixo_W.toFixed(0)} W, P_el = ${s.P_eletrica_W.toFixed(0)} W, ΩR = ${(s.Omega_rad_s * r.R).toFixed(1)} m/s, η_motor = ${s.eta_motor.toFixed(3)}`);
   assert.ok(Math.abs(s.T_N - 260) < 0.5);
-  assert.ok(eta > 0.8 && eta < 0.88);
+  assert.ok(eta > 0.84 && eta < 0.86);
   assert.ok(s.F[0] > 259); // empuxo para frente
 });
 
@@ -216,4 +216,47 @@ test('esteira: atinge ponto abaixo do disco, não um acima; deflexão pelo vento
   const recuo = (dz * 20) / (2 * vi); // [m] deslocamento para trás do eixo da esteira
   assert.ok(r.velocidadeEsteira([c[0] - recuo, c[1] - dz, c[2]])[1] < 0);
   assert.deepEqual(r.velocidadeEsteira([c[0], c[1] - dz, c[2]]), [0, 0, 0]);
+});
+
+test('falha em cruzeiro: Q e P decaem juntos e suavemente (sem torque fantasma)', () => {
+  const r = new Rotor(projeto, 0, [0, 0, 0], { delta_inicial_rad: Math.PI / 2 });
+  const ent = { T_cmd_N: 260, delta_cmd_rad: Math.PI / 2, abertura_braco_cmd: 1, u_ar_corpo: [55, 0, 0], rho: rho0 };
+  const s0 = rodar(r, 480, ent);
+  r.falhar();
+  let ant = s0;
+  for (let i = 0; i < 480; i++) {
+    const s = r.passo(dt, ent);
+    // coerência: Q·Ω ≤ P (igual enquanto Ω ≥ Ω_min) e Q nunca acima do valor de cruzeiro
+    assert.ok(s.Q_Nm * s.Omega_rad_s <= s.P_eixo_W * (1 + 1e-9) + 1e-9);
+    assert.ok(s.Q_Nm <= ant.Q_Nm * (1 + 1e-9) + 1e-9, 'Q deve decair monotonamente');
+    assert.ok(Math.abs(s.Q_Nm - ant.Q_Nm) < 0.1 * s0.Q_Nm, 'sem degrau em Q');
+    ant = s;
+  }
+  const s50 = ant;
+  assert.ok(s50.Q_Nm < 1e-3 * s0.Q_Nm && s50.P_eixo_W < 1);
+  // após 4τ o torque já é < 5% do inicial
+  const r2 = new Rotor(projeto, 0, [0, 0, 0], { delta_inicial_rad: Math.PI / 2 });
+  const q0 = rodar(r2, 480, ent).Q_Nm;
+  r2.falhar();
+  assert.ok(rodar(r2, Math.round(0.2 / dt), ent).Q_Nm < 0.05 * q0);
+});
+
+test('entradas não finitas são saneadas', () => {
+  const r = new Rotor(projeto, 0, [0, 0, 0]);
+  let s = rodar(r, 240, pairar(Infinity));
+  assert.ok(Number.isFinite(s.T_N) && s.T_N > 3000 && s.saturado);
+  s = rodar(r, 10, pairar(NaN, { rho: NaN, u_ar_corpo: [NaN, Infinity, 0], h_solo_m: NaN, delta_cmd_rad: NaN, P_max_disponivel_W: NaN }));
+  for (const v of [...s.F, ...s.M, s.T_N, s.P_eixo_W, s.P_eletrica_W, s.Omega_rad_s, s.delta_rad]) assert.ok(Number.isFinite(v));
+  s = rodar(r, 240, pairar(Th));
+  assert.ok(Math.abs(s.T_N - Th) < 1);
+});
+
+test('teto elétrico respeitado em qualquer valor, inclusive abaixo da potência de perfil', () => {
+  for (const Pd of [0, 300, 1000, 5000, 20e3, 60e3, 100e3]) {
+    const r = new Rotor(projeto, 0, [0, 0, 0]);
+    for (let i = 0; i < 240; i++) {
+      const s = r.passo(dt, pairar(Th, { P_max_disponivel_W: Pd, u_ar_corpo: [10, 2, 0] }));
+      assert.ok(s.P_eletrica_W <= Pd * (1 + 1e-9) + 1e-9, `P_el ${s.P_eletrica_W} > ${Pd}`);
+    }
+  }
 });

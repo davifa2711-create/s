@@ -2,9 +2,9 @@
   "agente": 19,
   "semente": 20261211,
   "versao_projeto": "original",
-  "data": "2026-12-11T18:37:51.001Z",
+  "data": "2026-12-11T18:38:55.118Z",
   "teste": "10 — modo estrada",
-  "cpu_s": 63.7,
+  "cpu_s": 57.8,
   "estabilidade": [
     {
       "nome": "acel/frenagem calmo",
@@ -570,7 +570,7 @@
       "graficos": [
         "resultados/a19_t10f_consumo_velocidade.svg"
       ],
-      "observacoes": "Calmo: 164.3 Wh/km com auxiliares, 149.3 Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s).",
+      "observacoes": "Calmo: 164.3 Wh/km com auxiliares, 149.3 Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s). ATENÇÃO (limitação do modelo aero/): com vento LATERAL o consumo CAI (153.6 Wh/km a 10 m/s vs 164.3 calmo). Isolando Aerodinamica.calcular a 100 km/h com asa recolhida: F_x = −313 N (calmo) e −267 N com 10 m/s lateral — o arrasto frontal do corpo usa só ½ρCdA|w_x|w_x (não cresce com a derrapagem β, ao contrário de carros reais, cujo Cd sobe 20–40 % a ~20°) e a deriva vertical da empenagem a β≈20° gera sustentação com componente para a FRENTE (efeito vela). Resultado otimista para vento lateral.",
       "semente": 20261211
     },
     {

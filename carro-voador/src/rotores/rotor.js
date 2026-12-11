@@ -8,9 +8,9 @@
 //   V_z = componente axial da velocidade do CUBO relativa ao ar (> 0 = rotor avança ao longo do eixo,
 //   o ar entra pelo lado de cima do disco); V_x = módulo da componente no plano do disco.
 //   Descida axial em anéis de vórtice (−2·v_h < V_z < 0): polinômio empírico de Johnson/Leishman.
-// • Potência de eixo: P = κ·T·(V_z + v_i) + P_perfil,
+// • Potência de eixo: P = T·V_z + κ·T·v_i + P_perfil   (κ só nas perdas induzidas; T·V_z é potência útil),
 //     P_perfil = (σ·Cd0/8)·ρ·A·(ΩR)³·(1 + 4,65·μ²)   [W]
-// • Rotor de passo fixo e rotação variável: (ΩR)² = T/(C_T·ρ·A) + (V_z⁺/tan θ_ef)²  (ver rotacaoPonta).
+// • Rotor de passo fixo e rotação variável: (ΩR)² = T/(C_T·ρ·A) + (V_z⁺/tan θ_ef)², θ_ef calibrado p/ η_cruzeiro.
 // • Motor: atraso de 1ª ordem (τ) no empuxo/potência, saturação em P_eixo ≤ Pmax_eixo_W e
 //   P_eletrica ≤ P_max_disponivel_W; η(carga) suave.
 // • Efeito solo Cheeseman–Bennett, força H no plano, torque de reação, esteira para a aerodinâmica.
@@ -27,10 +27,10 @@ const VRS_K = [1.0, -1.125, -1.372, -1.718, -0.655];
  *  é removida por uma correção linear em x para que a curva seja contínua nas duas pontas. */
 const VRS_P_MENOS2 = VRS_K[0] - 2 * VRS_K[1] + 4 * VRS_K[2] - 8 * VRS_K[3] + 16 * VRS_K[4];
 
-/** Ângulo efetivo de passo na ponta da pá [rad] usado na correção de rotação em fluxo axial.
- *  Uma pá de passo fixo só produz empuxo se o ângulo de hélice na ponta, atan(V_z/ΩR), ficar
- *  abaixo do passo geométrico; logo ΩR ≥ V_z/tan θ_ef. Para um proprotor torcido θ_ef ≈ 57°. */
-const THETA_EF_RAD = 1.0;
+// Ângulo efetivo de passo na ponta θ_ef (correção de rotação em fluxo axial): uma pá de passo fixo só
+// produz empuxo se o ângulo de hélice na ponta, atan(V_z/ΩR), ficar abaixo do passo geométrico; logo
+// ΩR ≳ V_z/tan θ_ef. θ_ef NÃO é chumbado: é calibrado no construtor para que a eficiência propulsiva no
+// cruzeiro de referência seja projeto.rotores.eta_helice_cruzeiro_ref (ver constructor).
 /** Piso de rotação (fração do Ω de pairar) com o motor ligado: evita Ω → 0 no cruzeiro,
  *  onde o empuxo é ~9% do de pairar. Com o piso a ponta fica ≥ 0,35·190 = 66,5 m/s. */
 const FRACAO_OMEGA_MIN = 0.35;
@@ -189,6 +189,27 @@ export class Rotor {
     this.Cd0 = (8 * Pperfil) / (this.sigma * rho0 * this.A * this.Vponta_pairar ** 3);
     this.OmegaMin = FRACAO_OMEGA_MIN * this.Omega_pairar; // [rad/s]
 
+    // ---- Calibração de θ_ef no cruzeiro de referência ----
+    // V = missao_referencia.V_cruzeiro_m_s, T = referencia.arrasto_cruzeiro_N/numero (≈ 260 N), ρ0, fluxo axial.
+    // P_eixo alvo = T·V/η_ref [W]; P_perfil necessário = P_alvo − T·V − κ·T·v_i [W];
+    // ΩR necessário = ΩR_h·(P_perfil/P_perfil_h)^(1/3) [m/s]; tan θ_ef = V/√((ΩR)² − T/(C_T ρ A)).
+    const Vc = projeto.missao_referencia?.V_cruzeiro_m_s;
+    const Tc = projeto.referencia?.arrasto_cruzeiro_N / pr.numero;
+    const etaRef = pr.eta_helice_cruzeiro_ref;
+    this.tanThetaEf = Math.tan(1.0); // valor de reserva (θ_ef = 57°) se faltar dado no projeto
+    if (Vc > 0 && Tc > 0 && etaRef > 0 && etaRef < 1) {
+      const vic = resolverInducao(Tc, rho0, this.A, Vc, 0); // [m/s]
+      const PperfNec = (Tc * Vc) / etaRef - Tc * Vc - this.kappa * Tc * vic; // [W]
+      if (PperfNec > 0) {
+        const omRnec = this.Vponta_pairar * Math.cbrt(PperfNec / Pperfil); // [m/s]
+        const resto = omRnec ** 2 - Tc / (this.C_T * rho0 * this.A); // [m²/s²]
+        if (resto > 0 && omRnec > this.OmegaMin * this.R) this.tanThetaEf = Vc / Math.sqrt(resto);
+      }
+    }
+    this.thetaEf_rad = Math.atan(this.tanThetaEf);
+    // Teto finito para o empuxo comandado (saneamento): 2× o empuxo de pairar à potência máxima [N]
+    this.T_teto_N = 2 * Th * Math.pow(this.Pmax_eixo_W / (Pideal / pr.figura_merito), 2 / 3);
+
     // ---- Estado ----
     this.T_N = 0; // empuxo atual (com atraso) [N]
     this.P_eixo_W = 0;
@@ -223,7 +244,7 @@ export class Rotor {
    *  Piso: ΩR ≥ 0,35·ΩR_pairar. */
   rotacaoPonta(T, V_z, rho) {
     const Vzp = Math.max(0, V_z);
-    const omR2 = Math.max(0, T) / (this.C_T * rho * this.A) + (Vzp / Math.tan(THETA_EF_RAD)) ** 2; // [m²/s²]
+    const omR2 = Math.max(0, T) / (this.C_T * rho * this.A) + (Vzp / this.tanThetaEf) ** 2; // [m²/s²]
     return Math.max(Math.sqrt(omR2), this.OmegaMin * this.R);
   }
 
@@ -252,8 +273,8 @@ export class Rotor {
     const OmegaR = fatorMotor * this.rotacaoPonta(Toge, V_z, rho); // [m/s]
     const Omega = OmegaR / this.R; // [rad/s]
     const mu = OmegaR > 1e-6 ? Math.min(V_x / OmegaR, MU_MAX) : 0; // razão de avanço [-]
-    // Potência induzida + parasita axial: κ·T·(V_z + v_i) [N·m/s = W]
-    const Pind = this.kappa * Toge * (V_z + v_oge);
+    // Potência útil axial T·V_z (sem perdas) + induzida com perdas κ·T·v_i  [N·m/s = W]
+    const Pind = Toge * V_z + this.kappa * Toge * v_oge;
     // Perfil: (σ·Cd0/8)·ρ·A·(ΩR)³·(1 + 4,65μ²) [W]
     const Pperf = ((this.sigma * this.Cd0) / 8) * rho * this.A * OmegaR ** 3 * (1 + 4.65 * mu * mu);
     // Eixo ≥ 0: em descida rápida o rotor poderia autorrotar; a hélice de passo fixo apenas reduz a
@@ -266,6 +287,8 @@ export class Rotor {
 
   /** Maior empuxo [N] com P_eixo(T) ≤ P_lim [W] (bisseção; P é crescente em T). */
   _empuxoPorPotencia(P_lim, Tmax, V_z, V_x, rho, h, fm) {
+    if (!Number.isFinite(Tmax) || Tmax > this.T_teto_N) Tmax = this.T_teto_N;
+    if (!(Tmax > 0)) return 0;
     let lo = 0;
     let hi = Tmax;
     if (this.desempenho(lo, V_z, V_x, rho, h, fm).P >= P_lim) return 0;
@@ -279,8 +302,8 @@ export class Rotor {
 
   /** Maior potência de eixo [W] cuja potência elétrica P/η(P/Pmax) não passa de P_el [W]. */
   _eixoPorEletrica(P_el) {
-    if (!(P_el < Infinity)) return Infinity;
-    if (P_el <= 0) return 0;
+    if (Number.isNaN(P_el) || P_el === Infinity) return Infinity;
+    if (!(P_el > 0)) return 0;
     const f = (P) => P / eficienciaMotor(P / this.Pmax_eixo_W, this.etaPico, this.etaParcial);
     let lo = 0;
     let hi = this.Pmax_eixo_W;
@@ -293,10 +316,19 @@ export class Rotor {
   }
 
   passo(dt, entrada = {}) {
-    const rho = entrada.rho ?? 1.225;
-    const u = entrada.u_ar_corpo ?? [0, 0, 0];
-    const h = entrada.h_solo_m ?? Infinity;
-    const Pdisp = entrada.P_max_disponivel_W ?? Infinity;
+    // ---- Saneamento das entradas (NaN/Infinity não podem envenenar o estado) ----
+    const fin = (x, padrao) => (Number.isFinite(x) ? x : padrao);
+    const rho = fin(entrada.rho, 1.225) > 0 ? fin(entrada.rho, 1.225) : 1.225; // [kg/m³]
+    const u0 = Array.isArray(entrada.u_ar_corpo) ? entrada.u_ar_corpo : [0, 0, 0];
+    const u = [fin(u0[0], 0), fin(u0[1], 0), fin(u0[2], 0)]; // [m/s]
+    const h = Number.isNaN(entrada.h_solo_m) ? Infinity : Math.max(0, entrada.h_solo_m ?? Infinity); // [m]
+    // teto elétrico: NaN/ausente = livre; negativo = 0
+    const Pdisp = Number.isNaN(entrada.P_max_disponivel_W) ? Infinity : Math.max(0, entrada.P_max_disponivel_W ?? Infinity);
+    const Tcmd0 = entrada.T_cmd_N;
+    // T_cmd: NaN → 0; ±Infinity e valores enormes → teto finito T_teto_N
+    const T_cmd_san = Number.isNaN(Tcmd0) || Tcmd0 == null ? 0 : clamp(Tcmd0, 0, this.T_teto_N);
+    entrada = { ...entrada, delta_cmd_rad: fin(entrada.delta_cmd_rad, this.delta_rad), abertura_braco_cmd: fin(entrada.abertura_braco_cmd, this.abertura_braco) };
+    if (!(dt > 0) || !Number.isFinite(dt)) dt = 0;
 
     // ---- Braço: abertura varia a 1/tempo_desdobrar por segundo ----
     const alvoAb = clamp(entrada.abertura_braco_cmd ?? this.abertura_braco, 0, 1);
@@ -317,13 +349,13 @@ export class Rotor {
 
     // ---- Motor: atraso de 1ª ordem (discretização exata) ----
     const ativo = !this.falho && this.abertura_braco >= 1 - 1e-9;
-    const a = 1 - Math.exp(-dt / this.tau); // [-]
+    const a = dt > 0 ? 1 - Math.exp(-dt / this.tau) : 0; // [-]
     this.fatorMotor += ((ativo ? 1 : 0) - this.fatorMotor) * a;
     const fm = this.fatorMotor;
 
     // ---- Limites de potência ----
     const P_lim = Math.min(this.Pmax_eixo_W, this._eixoPorEletrica(Pdisp)); // [W] de eixo
-    const T_cmd = ativo ? Math.max(0, entrada.T_cmd_N ?? 0) : 0;
+    const T_cmd = ativo ? T_cmd_san : 0;
     let saturado = false;
     let T_alvo = T_cmd;
     if (T_cmd > 0 && this.desempenho(T_cmd, Vz, Vx, rho, h, fm).P > P_lim) {
@@ -340,6 +372,18 @@ export class Rotor {
       r = this.desempenho(this.T_N, Vz, Vx, rho, h, fm);
       saturado = true;
     }
+    if (ativo && r.P > P_lim * (1 + 1e-9)) {
+      // Teto abaixo até da potência de perfil no piso de rotação: empuxo zero e rotação reduzida
+      // (fator s ∈ [0,1] em Ω por bisseção) para que P_eixo ≤ P_lim — e portanto P_eletrica ≤ P_max_disponivel.
+      this.T_N = 0;
+      let lo = 0, hi = 1;
+      for (let it = 0; it < 40; it++) {
+        const m = 0.5 * (lo + hi);
+        if (this.desempenho(0, Vz, Vx, rho, h, fm * m).P > P_lim) hi = m; else lo = m;
+      }
+      r = this.desempenho(0, Vz, Vx, rho, h, fm * lo);
+      saturado = true;
+    }
     if (ativo && r.P >= P_lim * (1 - 1e-6)) saturado = true;
 
     this.P_eixo_W = r.P;
@@ -349,10 +393,14 @@ export class Rotor {
 
     // ---- Elétrica ----
     const eta = eficienciaMotor(r.P / this.Pmax_eixo_W, this.etaPico, this.etaParcial);
-    const P_el = r.P > 0 ? r.P / eta : 0; // [W]
+    let P_el = r.P > 0 ? r.P / eta : 0; // [W]
+    if (P_el > Pdisp) P_el = Pdisp; // garantia final (diferença só de arredondamento da bisseção)
 
     // ---- Forças e momentos ----
-    const Q = r.Omega > 1e-6 ? r.P / r.Omega : 0; // torque [N·m] = P [W] / Ω [rad/s]
+    // Torque [N·m] = P [W] / Ω [rad/s]. Com o motor ligado Ω ≥ Ω_min (piso) e Q = P/Ω exato. Com o motor
+    // desligando (falha/braço) Ω cai junto com P; dividir por max(Ω, Ω_min) faz Q decair suavemente
+    // junto com P (sem o "torque fantasma" P/Ω = constante e sem degrau final).
+    const Q = r.P > 0 ? r.P / Math.max(r.Omega, this.OmegaMin) : 0;
     const Fempuxo = scale(eixo, this.T_N); // [N]
     const Fh = Vx > 1e-9 ? scale(uPlano, -r.H / Vx) : [0, 0, 0]; // H opõe-se ao movimento no plano [N]
     const F = add(Fempuxo, Fh);

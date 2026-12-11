@@ -40,6 +40,10 @@ const TAU_AMORT_PNEU_S = 0.05;   // constante de tempo do amortecimento de baixa
 const KAPPA_ABS = 0.12;          // escorregamento-alvo do ABS [-]
 const V_REGEN_MIN_M_S = 2.0;     // abaixo disto a regeneração some (rampa linear) e o freio de fricção assume [m/s]
 const OMEGA_MIN_POT = 1.0;       // Ω mínimo para limitar torque por potência T ≤ P/Ω [rad/s]
+const V_MAX_MOTOR_M_S = 50.0;    // velocidade periférica máxima do motor de roda (180 km/h) [m/s] (hipótese)
+const FAIXA_CORTE_ROT = 0.1;     // o torque cai linearmente a zero nos últimos 10 % de Ω_max [-]
+const T_MANCAL_AR_NM = 2.0;      // atrito de mancal/freio residual com a roda no ar [N·m] (hipótese)
+const KAPPA_ESTADO_MAX = 1.0;    // limite dos estados de escorregamento transitório |κ_t|, |β_t| [-]
 const COS_MIN = 0.3;             // menor cosseno entre normal do terreno e y do corpo para o contato [-]
 
 /** Função de Pacejka normalizada (D = 1): sin(C·atan(B·s − E·(B·s − atan(B·s)))). s ≥ 0. */
@@ -53,7 +57,12 @@ export class Rodas {
    * @param {object} projeto  objeto de projeto.json
    * @param {number[]} cg_O_m posição do CG relativa a O no corpo [m]
    */
-  constructor(projeto, cg_O_m) {
+  /**
+   * @param {object} [opcoes]
+   * @param {number} [opcoes.massa_kg] massa real do veículo [kg] para o comprimento livre da suspensão
+   *                                    (padrão: projeto.massa.mtow_kg)
+   */
+  constructor(projeto, cg_O_m, opcoes = {}) {
     const e = projeto.estrada;
     const g = projeto.constantes.g;                   // [m/s²]
     this.cg_O_m = cg_O_m.slice();
@@ -76,11 +85,12 @@ export class Rodas {
     this.T_motor_max = mr.torque_max_Nm;              // [N·m] por motor
     this.P_motor_max = mr.Pmax_W;                     // [W] mecânico por motor
     this.eta = mr.eta;
+    this.Omega_max = V_MAX_MOTOR_M_S / this.r;        // rotação máxima do motor de roda [rad/s]
     this.fracRegen = mr.fracao_regeneracao;
     this.abs = true;                                  // ABS simples ligado por padrão (pode ser desligado)
 
-    // Carga estática por roda [N] com a massa de projeto (mtow) e o CG dado: estática de viga em x e em z.
-    const m = projeto.massa.mtow_kg;                  // [kg]
+    // Carga estática por roda [N] com a massa real (ou o mtow) e o CG dado: estática de viga em x e em z.
+    const m = opcoes.massa_kg ?? projeto.massa.mtow_kg; // [kg]
     const W = m * g;                                  // [N]
     const P = e.rodas_posicoes_m;
     const xF = (P[0][0] + P[1][0]) / 2, xT = (P[2][0] + P[3][0]) / 2;
@@ -196,7 +206,10 @@ export class Rodas {
       if (w.motor && tracao) {
         const Om = Math.max(Math.abs(w.Omega), OMEGA_MIN_POT);
         const T_disp = Math.min(this.T_motor_max, P_lim / Om); // [N·m]
-        T_m = acel * T_disp;
+        // Corte por rotação máxima: T cai a zero entre (1 − faixa)·Ω_max e Ω_max (Ω > 0 = para frente)
+        const fRot = clamp((this.Omega_max - w.Omega) / (FAIXA_CORTE_ROT * this.Omega_max), 0, 1);
+        // Sem carga (roda no ar) não há torque de tração: evita disparo da roda e escorregamento enorme no toque
+        T_m = noChao ? acel * T_disp * fRot : 0;
         if (T_dem > 0 && w.Omega > 0) {
           const rampa = clamp((w.Omega * r) / V_REGEN_MIN_M_S, 0, 1);
           T_reg = Math.min(this.fracRegen * T_dem, T_disp) * rampa;
@@ -216,13 +229,18 @@ export class Rodas {
           T_fric *= f; T_reg *= f; T_atr_freio = T_cap;
         }
       }
-      const T_atr_max = T_atr_freio + T_rr; // magnitude máxima do torque de atrito [N·m]
+      // magnitude máxima do torque de atrito [N·m]; no ar, atrito residual de mancal
+      const T_atr_max = T_atr_freio + T_rr + (noChao ? 0 : T_MANCAL_AR_NM);
 
       // ---- Solução implícita conjunta de Ω e κ_t (linear em Ω') ----
       const sig = this.sigma;
       const den = 1 + (dt * avx) / sig;
       const wfade = avx < V_BAIXA_M_S ? 0.5 * (1 + Math.cos((Math.PI * avx) / V_BAIXA_M_S)) : 0;
-      const tauD = TAU_AMORT_PNEU_S * wfade;
+      // A rigidez/amortecimento do pneu em baixa velocidade cresce com Fz (D = μ·Fz); como a força no corpo é
+      // explícita, o amortecimento é limitado ao valor da carga estática (c ≤ D_est·B·C·τ/σ) para não instabilizar
+      // quando Fz salta num toque duro.
+      const fCarga = Fz > w.Fz_estatica_N ? w.Fz_estatica_N / Fz : 1;
+      const tauD = TAU_AMORT_PNEU_S * wfade * fCarga;
       // κ' = A0 + A1·Ω'
       const A0 = (w.kappa - (dt / sig) * vx) / den, A1 = ((dt / sig) * r) / den;
       // dκ/dt' = (Ω'r − v_x − |v_x|κ')/σ = B0 + B1·Ω'
@@ -240,7 +258,11 @@ export class Rodas {
         const fx = (k) => { const s = Math.hypot(k, betaEf); return s < 1e-9 ? D * this.B * this.C * k : D * pacejka(s, this.B, this.C, this.E) * k / s; };
         const k0 = C0 + C1 * w.Omega; // linearização em torno de Ω atual
         const hk = 1e-4;
-        const Kx = Math.max(0, (fx(k0 + hk) - fx(k0 - hk)) / (2 * hk)); // ∂Fx/∂κ [N]
+        // Inclinação para a linearização implícita: a maior entre tangente e secante. Além do pico a tangente é
+        // ~0 (ou negativa) e a solução implícita perderia a restauração → oscilação passo a passo de Ω e Fx.
+        const tang = (fx(k0 + hk) - fx(k0 - hk)) / (2 * hk);           // [N]
+        const sec = Math.abs(k0) > 1e-6 ? fx(k0) / k0 : D * this.B * this.C; // [N]
+        const Kx = Math.max(0, tang, sec);                              // ∂Fx/∂κ efetivo [N]
         const G0 = fx(k0) + Kx * (C0 - k0), G1 = Kx * C1; // Fx' ≈ G0 + G1·Ω'  [N]
         const numer = this.I * w.Omega + dt * (T_m - r * G0); // [N·m·s]
         const denO = this.I + dt * r * G1;                    // [kg·m²]
@@ -260,15 +282,18 @@ export class Rodas {
       // Potências [W] com Ω médio do passo. O atrito aplicado é repartido proporcionalmente entre
       // regeneração, fricção e rolagem.
       const Om_med = 0.5 * (w.Omega + Omega_n);   // [rad/s]
-      const Pm = T_m * Om_med;                    // mecânica de tração [W]
+      const Pm = T_m * Om_med;                    // potência mecânica real do motor T·Ω [W] (sinal real)
       const fAplic = T_atr_max > 0 ? T_atr_aplic / T_atr_max : 0;
       P_mec_motor += Pm;
+      // Elétrica por roda: motor (Pm > 0) consome Pm/η; se Ω < 0 contra o torque (Pm < 0) o motor é freado e
+      // devolve no máximo η·|Pm|. Regeneração do freio: −η·P_mec_regenerada.
+      P_el += (Pm >= 0 ? Pm / this.eta : Pm * this.eta) - this.eta * T_reg * fAplic * Math.abs(Om_med);
       P_regen_mec += T_reg * fAplic * Math.abs(Om_med);
       P_freio_W += T_fric * fAplic * Math.abs(Om_med);
 
       w.Omega = Omega_n;
-      w.kappa = noChao ? kappaN : 0;
-      w.beta = noChao ? betaN : 0;
+      w.kappa = noChao ? clamp(kappaN, -KAPPA_ESTADO_MAX, KAPPA_ESTADO_MAX) : 0;
+      w.beta = noChao ? clamp(betaN, -KAPPA_ESTADO_MAX, KAPPA_ESTADO_MAX) : 0;
       w.angulo = (w.angulo + Om_med * dt) % (2 * Math.PI);
 
       // ---- Forças do pneu (não lineares, no estado novo) ----
@@ -298,7 +323,6 @@ export class Rodas {
     }
 
     // Potência elétrica dos motores de roda [W]: tração P_mec/η, regeneração −η·P_mec_regenerada
-    P_el = P_mec_motor / this.eta - this.eta * P_regen_mec;
     this.energiaEletrica_J += P_el * dt;
 
     return {
