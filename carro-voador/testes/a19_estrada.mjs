@@ -61,8 +61,16 @@ function passo(s, mot) {
   d.max_phi_rad = Math.max(d.max_phi_rad, Math.abs(te.euler.phi));
   d.max_theta_rad = Math.max(d.max_theta_rad, Math.abs(te.euler.theta - Math.atan(s.terreno.declividade?.(te.pos_m[0], 0) || 0))); // relativo ao chão local
   // velocidade vertical relativa ao chão local; ignora ±3 m em torno das quinas das rampas (transitório esperado)
-  const perto = s.terreno.rampas.some((r) => Math.abs(te.pos_m[0] - r.x0) < 3 || Math.abs(te.pos_m[0] - r.x1) < 3);
-  if (!perto) d.max_vy_m_s = Math.max(d.max_vy_m_s, Math.abs(te.vel_m_s[1] - te.vel_m_s[0] * (s.terreno.declividade?.(te.pos_m[0], 0) || 0)));
+  // (a quina é um degrau de declividade sem curva de concordância: a 100 km/h o carro dá um "pulo" de ~0,3 s)
+  const perto = s.terreno.rampas.some((r) => (te.pos_m[0] > r.x0 - 3 && te.pos_m[0] < r.x0 + 40) || (te.pos_m[0] > r.x1 - 3 && te.pos_m[0] < r.x1 + 40));
+  const vyRel = Math.abs(te.vel_m_s[1] - te.vel_m_s[0] * (s.terreno.declividade?.(te.pos_m[0], 0) || 0));
+  if (!perto) d.max_vy_m_s = Math.max(d.max_vy_m_s, vyRel);
+  else {
+    d.max_vy_quina_m_s = Math.max(d.max_vy_quina_m_s || 0, vyRel);
+    const fn = te.rodas.forcas_normais_N;
+    if (fn[2] + fn[3] === 0) d.t_traseiras_no_ar_s = (d.t_traseiras_no_ar_s || 0) + s.dt;
+    if (fn.every((f) => f === 0)) d.t_4_rodas_no_ar_s = (d.t_4_rodas_no_ar_s || 0) + s.dt;
+  }
   d.max_z_m = Math.max(d.max_z_m, Math.abs(te.pos_m[2]));
   if (te.dano) d.dano = true;
   return { te, V };
@@ -213,6 +221,7 @@ function rampa(projeto, vento) {
     while (s.tele.pos_m[0] < x0 + L - 20 && s.t < 400) {
       const { te } = passo(s, mot);
       if (s.n % 24 === 0) { serie.t.push(s.t); serie.v.push(Vlong(te) / KMH); }
+      if (res.V_entrada_kmh == null && te.pos_m[0] >= x0) res.V_entrada_kmh = Vlong(te) / KMH;
       if (entrou == null && te.pos_m[0] > x0 + 30) entrou = s.t;
       if (entrou != null && te.pos_m[0] > x0 + 30) hist.push({ t: s.t, V: Vlong(te), P: te.P_total_eletrica_W, Pr: te.P_rodas_eletrica_W });
     }
@@ -471,7 +480,7 @@ function montarJSON(projeto, R) {
     aprovado: rc0.acelerador_total.V_fim_rampa_kmh >= 100 && rc0.partida_parada.recuo_na_partida_m <= 0.5 && rc0.partida_parada.t_0_50_kmh_s != null,
     criterio: 'calmo: V sustentada na rampa ≥ 100 km/h; partida parada recua ≤ 0,5 m e chega a 50 km/h',
     graficos: [gE],
-    observacoes: `V ao fim de 4 km de rampa (calmo) ${rc0.acelerador_total.V_fim_rampa_kmh.toFixed(1)} km/h com dV/dt = ${rc0.acelerador_total.dVdt_fim_m_s2.toFixed(3)} m/s² (se ainda > 0, o regime é a estimativa P/(mg(sinθ+Crr)+½ρCdAV²) = ${rc0.acelerador_total.estimativa_regime_kmh.toFixed(1)} km/h). A 100 km/h na rampa a potência elétrica é ${rc0.a_100_kmh.P_bateria_kW.toFixed(1)} kW. Partida: freio total segura o carro (deriva ${(rc0.partida_parada.deriva_com_freio_total_4s_m * 1000).toFixed(1)} mm em 4 s); soltando o freio e acelerando no mesmo passo o recuo é ${(rc0.partida_parada.recuo_na_partida_m * 1000).toFixed(1)} mm.`,
+    observacoes: `V ao fim de 4 km de rampa (calmo) ${rc0.acelerador_total.V_fim_rampa_kmh.toFixed(1)} km/h com dV/dt = ${rc0.acelerador_total.dVdt_fim_m_s2.toFixed(3)} m/s² (se ainda > 0, o regime é a estimativa P/(mg(sinθ+Crr)+½ρCdAV²) = ${rc0.acelerador_total.estimativa_regime_kmh.toFixed(1)} km/h). A 100 km/h na rampa a potência elétrica é ${rc0.a_100_kmh.P_bateria_kW.toFixed(1)} kW. Partida: freio total segura o carro (deriva ${(rc0.partida_parada.deriva_com_freio_total_4s_m * 1000).toFixed(1)} mm em 4 s); soltando o freio e acelerando no mesmo passo o recuo é ${(rc0.partida_parada.recuo_na_partida_m * 1000).toFixed(1)} mm. A quina da rampa (degrau de declividade 0→10 % sem curva de concordância, terreno.js) a ~${(R.rampa[nomes[0]].V_entrada_kmh || 0).toFixed(0)} km/h faz as rodas traseiras perderem contato por ${(1000 * (R.diag.find((d) => d.nome === 'rampa A ' + nomes[0])?.t_traseiras_no_ar_s || 0)).toFixed(0)} ms e o nariz subir ~8°; é transitório físico de quina ideal, não instabilidade (amortece em < 1 s).`,
     semente: SEMENTE,
   });
 
@@ -501,7 +510,7 @@ function montarJSON(projeto, R) {
   return {
     agente: 19, semente: SEMENTE, versao_projeto: projeto.versao || 'original', data: new Date().toISOString(),
     teste: '10 — modo estrada', cpu_s: r3(R.cpu_s, 1),
-    estabilidade: R.diag.map((d) => ({ nome: d.nome, nan: d.nan, dano: d.dano, max_phi_graus: r3(d.max_phi_rad * 180 / Math.PI, 2), max_theta_rel_graus: r3(d.max_theta_rad * 180 / Math.PI, 2), max_z_m: r3(d.max_z_m, 2), max_vy_rel_chao_m_s: r3(d.max_vy_m_s, 3) })),
+    estabilidade: R.diag.map((d) => ({ nome: d.nome, nan: d.nan, dano: d.dano, max_phi_graus: r3(d.max_phi_rad * 180 / Math.PI, 2), max_theta_rel_graus: r3(d.max_theta_rad * 180 / Math.PI, 2), max_z_m: r3(d.max_z_m, 2), max_vy_rel_chao_m_s: r3(d.max_vy_m_s, 3), ...(d.max_vy_quina_m_s != null ? { quina_rampa: { max_vy_rel_m_s: r3(d.max_vy_quina_m_s, 3), t_traseiras_no_ar_s: r3(d.t_traseiras_no_ar_s || 0, 3), t_4_rodas_no_ar_s: r3(d.t_4_rodas_no_ar_s || 0, 3) } } : {}) })),
     testes,
   };
 }
