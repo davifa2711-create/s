@@ -243,7 +243,8 @@ export class Simulacao {
     }
     const acel = est.acel_mundo || [0, 0, 0];
     const yCorpo = qRot(est.q, [0, 1, 0]);
-    const n = dot(add(acel, [0, this.g, 0]), yCorpo) / this.g;
+    // fator de carga: aceleração específica (F/m, sem gravidade) projetada no eixo y do corpo
+    const n = dot(est.acel_especifica_mundo || add(acel, [0, this.g, 0]), yCorpo) / this.g;
     const rb = res?.resBat;
     const Ah = (p.bateria.capacidade_instalada_kWh * 1000) / (p.bateria.celulas_serie * p.bateria.celula_V_nominal);
     const ra = res?.resAero;

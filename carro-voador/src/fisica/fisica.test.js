@@ -74,7 +74,7 @@ function rotacaoLivre(omega0, T) {
   const serie = [];
   const n = Math.round(T / dt);
   for (let i = 0; i < n; i++) {
-    const F = [0, 0, mi.massa_kg * g * 0]; // nenhuma força além da gravidade (g = 0 aqui)
+    const F = [0, 0, 0]; // sem forças (e g = 0)
     e = integrar(e, F, [0, 0, 0], mi, 0, dt);
     const E = energiaMecanica(e, mi, 0).rotacional_J;
     const L = qRot(e.q, m3MulV(mi.I_cg, e.omega));
@@ -90,7 +90,7 @@ test('rotação livre: conserva energia e momento angular (10 s a 240 Hz)', (t) 
   t.diagnostic(`erro máx. energia rot. = ${(maxErrE * 100).toExponential(2)} %; erro máx. |ΔL|/|L| = ${(maxErrL * 100).toExponential(2)} %`);
   assert.ok(maxErrE < 0.005);
   assert.ok(maxErrL < 0.005);
-  assert.ok(Math.abs(norm(e.q) - 1) < 1e-12);
+  assert.ok(Math.abs(Math.hypot(...e.q) - 1) < 1e-12);
 });
 
 test('efeito Dzhanibekov (eixo intermediário) sem explosão numérica', (t) => {
@@ -197,7 +197,8 @@ test('queda sobre o casco: sem ricochete, dano > 3 m/s, estável', (t) => {
     const pior = Math.max(...s.hist.map((h) => h.r.pior_penetracao_m));
     t.diagnostic(`${nome}: penetração máx. ${(pior * 1000).toFixed(1)} mm, dano=${s.dano}, deixou o chão=${s.deixouChao}`);
     assert.ok(s.tocou && !s.deixouChao, `${nome}: ricocheteou`);
-    assert.equal(s.dano, Math.abs(vy) > 3 || nome.startsWith('rolagem'));
+    // inclinados caem de +1 m: chegam a > 3 m/s; plano a 2 m/s não danifica
+    assert.equal(s.dano, nome !== 'plano 2 m/s');
     assert.ok(norm(s.e.vel) < 1e-3 && norm(s.e.omega) < 1e-3, `${nome}: não parou`);
     assert.ok(pior < 0.15);
   }

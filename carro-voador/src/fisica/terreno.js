@@ -33,6 +33,7 @@ export class Terreno {
 
   /** Normal unitária do chão no mundo: n ∝ (−dh/dx, 1, −dh/dz). */
   normal(x, z) {
-    return normalize([-this.declividade(x, z), 1, 0]);
+    const s = this.declividade(x, z);
+    return normalize([s === 0 ? 0 : -s, 1, 0]);
   }
 }

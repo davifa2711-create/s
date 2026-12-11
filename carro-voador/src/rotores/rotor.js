@@ -68,8 +68,12 @@ function razaoInducaoAxial(x) {
     return -x / 2 + Math.sqrt((x * x) / 4 + 1);
   }
   if (x <= -2) {
-    // Moinho (windmill brake): v_i/v_h = −x/2 − √(x²/4 − 1)
-    return -x / 2 - Math.sqrt(Math.max((x * x) / 4 - 1, 0));
+    // Moinho (windmill brake): v_i/v_h = −x/2 − √(x²/4 − 1). Essa curva tem tangente vertical em x = −2;
+    // entre x = −2,6 e −2 ela é misturada com o valor 1 por smoothstep (peso ∝ (x+2)²), o que deixa a
+    // derivada finita e a curva contínua com o polinômio de anéis de vórtice (que vale 1 em x = −2).
+    const moinho = -x / 2 - Math.sqrt(Math.max((x * x) / 4 - 1, 0));
+    const s = smoothstep(-2, -2.6, x);
+    return 1 + s * (moinho - 1);
   }
   // Anéis de vórtice: polinômio empírico + correção linear de continuidade em x = −2
   const p = VRS_K[0] + x * (VRS_K[1] + x * (VRS_K[2] + x * (VRS_K[3] + x * VRS_K[4])));
@@ -243,7 +247,9 @@ export class Rotor {
     const k = this.fatorSolo(Tp, V_x, rho, h_solo_m);
     const Toge = k * Tp; // [N]
     const v_oge = resolverInducao(Toge, rho, this.A, V_z, V_x); // [m/s]
-    const OmegaR = fatorMotor * this.rotacaoPonta(Tp, V_z, rho); // [m/s]
+    // Ω pela carga equivalente fora do solo: assim P_IGE(T) = P_OGE(k·T) e, a potência constante,
+    // T_IGE/T_OGE = 1/k exatamente (Cheeseman–Bennett).
+    const OmegaR = fatorMotor * this.rotacaoPonta(Toge, V_z, rho); // [m/s]
     const Omega = OmegaR / this.R; // [rad/s]
     const mu = OmegaR > 1e-6 ? Math.min(V_x / OmegaR, MU_MAX) : 0; // razão de avanço [-]
     // Potência induzida + parasita axial: κ·T·(V_z + v_i) [N·m/s = W]
