@@ -1,0 +1,1045 @@
+{
+  "agente": 17,
+  "semente": 20261211,
+  "versao_projeto": "original",
+  "data": "2026-12-11T19:04:50.096Z",
+  "cpu_s": 377.8,
+  "resumo": {
+    "V_max_alcance_ar_m_s": 40,
+    "V_max_autonomia_ar_m_s": 37.5,
+    "Wh_km_min_ar": 592,
+    "alcance_missao_reserva20_Vopt_km": 15.9,
+    "alcance_missao_reserva20_200kmh_km": 12.8,
+    "missao_medida_ou_estimada": "estimada (não decola)",
+    "alcance_missao_soc_minimo_Vopt_km": 28.1,
+    "alcance_missao_soc0_Vopt_km": 34.8,
+    "cruzeiro_puro_ar_ate_soc_minimo_km": [
+      {
+        "V_m_s": 40,
+        "rodado_km": 60.85,
+        "ate_parar_km": 67.41,
+        "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro"
+      },
+      {
+        "V_m_s": 55.56,
+        "rodado_km": 47.7,
+        "ate_parar_km": 52.51,
+        "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro"
+      }
+    ],
+    "estrada_Vopt_kmh": 40,
+    "estrada_Vopt_ate_soc_minimo_km": 362.8,
+    "estrada_Vopt_ate_soc0_km": 403,
+    "estrada_100_ate_soc_minimo_km": 220.1,
+    "estrada_100_ate_soc0_km": 244.6
+  },
+  "testes": [
+    {
+      "id": "17.1",
+      "nome": "Varredura de velocidade de cruzeiro no ar",
+      "pedido": "Wh/km e potência no cruzeiro nivelado de 30 a 65 m/s (passo 5, + 37,5 e 42,5 de refino), começando no ar; V de máximo alcance (mín. Wh/km) e de máxima autonomia (mín. potência).",
+      "condicoes": {
+        "vento": "calmo",
+        "estadoInicial": {
+          "pairando": 300,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "assentar_km": 1,
+        "distancia_medida_km": 4,
+        "massa_kg": 1200,
+        "soc_inicial": 0.9
+      },
+      "medido": {
+        "pontos": [
+          {
+            "V_m_s": 30,
+            "V_kmh": 108,
+            "vento": "calmo",
+            "Wh_km_terminal": 1144.9,
+            "Wh_km_quimico": 1159.1,
+            "P_media_kW": 123.7,
+            "V_ar_media_m_s": 30,
+            "V_solo_media_m_s": 30,
+            "delta_medio_graus": 12.8,
+            "CL_medio": 0.914,
+            "alfa_medio_graus": 4.35,
+            "arrasto_medio_N": 834,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 31.4,
+              "ate_soc_0": 34.9
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0
+          },
+          {
+            "V_m_s": 35,
+            "V_kmh": 126,
+            "vento": "calmo",
+            "Wh_km_terminal": 829.2,
+            "Wh_km_quimico": 837.8,
+            "P_media_kW": 104.5,
+            "V_ar_media_m_s": 35,
+            "V_solo_media_m_s": 35,
+            "delta_medio_graus": 30.9,
+            "CL_medio": 0.901,
+            "alfa_medio_graus": 7.13,
+            "arrasto_medio_N": 1492,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 43.4,
+              "ate_soc_0": 48.3
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0
+          },
+          {
+            "V_m_s": 37.5,
+            "V_kmh": 135,
+            "vento": "calmo",
+            "Wh_km_terminal": 627.1,
+            "Wh_km_quimico": 632.3,
+            "P_media_kW": 84.7,
+            "V_ar_media_m_s": 37.5,
+            "V_solo_media_m_s": 37.5,
+            "delta_medio_graus": 37.4,
+            "CL_medio": 0.966,
+            "alfa_medio_graus": 5.42,
+            "arrasto_medio_N": 1338,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 57.6,
+              "ate_soc_0": 63.9
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0
+          },
+          {
+            "V_m_s": 40,
+            "V_kmh": 144,
+            "vento": "calmo",
+            "Wh_km_terminal": 592,
+            "Wh_km_quimico": 596.9,
+            "P_media_kW": 85.2,
+            "V_ar_media_m_s": 40,
+            "V_solo_media_m_s": 40,
+            "delta_medio_graus": 63.9,
+            "CL_medio": 0.956,
+            "alfa_medio_graus": 5.86,
+            "arrasto_medio_N": 1478,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 61,
+              "ate_soc_0": 67.7
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.01
+          },
+          {
+            "V_m_s": 42.5,
+            "V_kmh": 153,
+            "vento": "calmo",
+            "Wh_km_terminal": 601.4,
+            "Wh_km_quimico": 606.9,
+            "P_media_kW": 92,
+            "V_ar_media_m_s": 42.5,
+            "V_solo_media_m_s": 42.5,
+            "delta_medio_graus": 91.9,
+            "CL_medio": 0.886,
+            "alfa_medio_graus": 5.7,
+            "arrasto_medio_N": 1574,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 60,
+              "ate_soc_0": 66.6
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.13
+          },
+          {
+            "V_m_s": 45,
+            "V_kmh": 162,
+            "vento": "calmo",
+            "Wh_km_terminal": 616.3,
+            "Wh_km_quimico": 622.4,
+            "P_media_kW": 99.8,
+            "V_ar_media_m_s": 45,
+            "V_solo_media_m_s": 45,
+            "delta_medio_graus": 93.2,
+            "CL_medio": 0.789,
+            "alfa_medio_graus": 5.27,
+            "arrasto_medio_N": 1619,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 58.5,
+              "ate_soc_0": 65
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.08
+          },
+          {
+            "V_m_s": 50,
+            "V_kmh": 180,
+            "vento": "calmo",
+            "Wh_km_terminal": 670.3,
+            "Wh_km_quimico": 678.3,
+            "P_media_kW": 120.7,
+            "V_ar_media_m_s": 50,
+            "V_solo_media_m_s": 50,
+            "delta_medio_graus": 93.5,
+            "CL_medio": 0.649,
+            "alfa_medio_graus": 3.44,
+            "arrasto_medio_N": 1774,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 53.7,
+              "ate_soc_0": 59.6
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.01
+          },
+          {
+            "V_m_s": 55,
+            "V_kmh": 198,
+            "vento": "calmo",
+            "Wh_km_terminal": 741.3,
+            "Wh_km_quimico": 752.1,
+            "P_media_kW": 146.8,
+            "V_ar_media_m_s": 55,
+            "V_solo_media_m_s": 55,
+            "delta_medio_graus": 91.9,
+            "CL_medio": 0.543,
+            "alfa_medio_graus": 2.07,
+            "arrasto_medio_N": 1980,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 48.4,
+              "ate_soc_0": 53.8
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.01
+          },
+          {
+            "V_m_s": 60,
+            "V_kmh": 216,
+            "vento": "calmo",
+            "Wh_km_terminal": 824.8,
+            "Wh_km_quimico": 839.4,
+            "P_media_kW": 178.2,
+            "V_ar_media_m_s": 60,
+            "V_solo_media_m_s": 60,
+            "delta_medio_graus": 90.7,
+            "CL_medio": 0.463,
+            "alfa_medio_graus": 1.03,
+            "arrasto_medio_N": 2231,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 43.4,
+              "ate_soc_0": 48.2
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.01
+          },
+          {
+            "V_m_s": 65,
+            "V_kmh": 234,
+            "vento": "calmo",
+            "Wh_km_terminal": 918.5,
+            "Wh_km_quimico": 938.1,
+            "P_media_kW": 214.9,
+            "V_ar_media_m_s": 65,
+            "V_solo_media_m_s": 65,
+            "delta_medio_graus": 89.9,
+            "CL_medio": 0.403,
+            "alfa_medio_graus": 0.25,
+            "arrasto_medio_N": 2524,
+            "distancia_medida_km": 4,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 38.8,
+              "ate_soc_0": 43.1
+            },
+            "ok": true,
+            "max_desvio_alt_m": 0.05
+          }
+        ],
+        "V_max_alcance_m_s": 40,
+        "Wh_km_minimo": 592,
+        "V_max_autonomia_m_s": 37.5,
+        "P_minima_kW": 84.7,
+        "autonomia_cruzeiro_puro_max_min": 25.8
+      },
+      "esperado": {
+        "V_cruzeiro_ref_m_s": 55.56,
+        "Wh_km_ref_200kmh": 400,
+        "P_cruzeiro_ref_kW": 80
+      },
+      "aprovado": true,
+      "criterio": "informativo (aprovado se a varredura rodou sem instabilidade)",
+      "graficos": [
+        "resultados/a17_ar_whkm_V.svg",
+        "resultados/a17_ar_potencia_V.svg",
+        "resultados/a17_alcance_V.svg"
+      ],
+      "observacoes": "Mínimo Wh/km em 40 m/s (144 km/h): 592 Wh/km; mínima potência em 37.5 m/s: 84.7 kW. Abaixo de ~40 m/s os rotores voltam a inclinar para cima (δ médio 30.9° a 35 m/s) e passam a sustentar parte do peso — o consumo sobe rápido. A 200 km/h: 741.3 Wh/km a 55 m/s vs referência 400 Wh/km (80 kW).",
+      "semente": 20261211
+    },
+    {
+      "id": "17.2",
+      "nome": "Cruzeiro na velocidade ótima e a 200 km/h com vento",
+      "pedido": "Wh/km (por km de solo) e potência na V de máximo alcance e a 200 km/h, nos 3 casos de vento (vento lateral: o piloto segura a linha, a velocidade de solo cai).",
+      "condicoes": {
+        "ventos": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          }
+        ],
+        "distancia_medida_km": 4,
+        "assentar_km": 1
+      },
+      "medido": {
+        "V_40_m_s": [
+          {
+            "vento": "calmo",
+            "Wh_km_terminal": 592,
+            "Wh_km_quimico": 596.9,
+            "P_media_kW": 85.2,
+            "V_solo_media_m_s": 40,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 61,
+              "ate_soc_0": 67.7
+            },
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 0,
+              "max_desvio_alt_m": 0.01,
+              "limitado_s": 0
+            }
+          },
+          {
+            "vento": "lateral 5 m/s + turbulência leve",
+            "Wh_km_terminal": 570.4,
+            "Wh_km_quimico": 575.3,
+            "P_media_kW": 82.4,
+            "V_solo_media_m_s": 40.1,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 63.3,
+              "ate_soc_0": 70.3
+            },
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 1.82,
+              "max_desvio_alt_m": 0.15,
+              "limitado_s": 0
+            }
+          },
+          {
+            "vento": "lateral 10 m/s + turbulência moderada",
+            "Wh_km_terminal": 560.4,
+            "Wh_km_quimico": 565.8,
+            "P_media_kW": 79.9,
+            "V_solo_media_m_s": 39.6,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 64.3,
+              "ate_soc_0": 71.4
+            },
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 4.37,
+              "max_desvio_alt_m": 0.61,
+              "limitado_s": 0
+            }
+          }
+        ],
+        "V_55.56_m_s": [
+          {
+            "vento": "calmo",
+            "Wh_km_terminal": 750.1,
+            "Wh_km_quimico": 761.2,
+            "P_media_kW": 150,
+            "V_solo_media_m_s": 55.56,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 47.8,
+              "ate_soc_0": 53.1
+            },
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 0,
+              "max_desvio_alt_m": 0.01,
+              "limitado_s": 0
+            }
+          },
+          {
+            "vento": "lateral 5 m/s + turbulência leve",
+            "Wh_km_terminal": 740.3,
+            "Wh_km_quimico": 751.5,
+            "P_media_kW": 149.1,
+            "V_solo_media_m_s": 55.94,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 48.4,
+              "ate_soc_0": 53.8
+            },
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 2.79,
+              "max_desvio_alt_m": 0.27,
+              "limitado_s": 0
+            }
+          },
+          {
+            "vento": "lateral 10 m/s + turbulência moderada",
+            "Wh_km_terminal": 737.7,
+            "Wh_km_quimico": 749.7,
+            "P_media_kW": 148.3,
+            "V_solo_media_m_s": 55.82,
+            "alcance_cruzeiro_puro_previsto_km": {
+              "ate_soc_minimo": 48.5,
+              "ate_soc_0": 53.9
+            },
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 5.9,
+              "max_desvio_alt_m": 0.66,
+              "limitado_s": 0
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "nota": "sem valor no enunciado; vento lateral reduz a velocidade de solo (V_solo ≈ √(V² − w²)) e aumenta Wh/km de solo"
+      },
+      "aprovado": true,
+      "criterio": "informativo: cruzeiro estável (sem NaN/dano) nos 3 ventos",
+      "graficos": [],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "17.3",
+      "nome": "Cruzeiro no ar até soc_minimo e até a bateria esgotar (começando no ar)",
+      "pedido": "Distância de cruzeiro puro (sem decolagem e pouso) da soc_inicial até soc_minimo e até a bateria deixar de sustentar o voo.",
+      "condicoes": {
+        "vento": "calmo",
+        "soc_inicial": 0.9,
+        "soc_minimo": 0.1,
+        "criterio_parada": "bateria.esgotada, ou potência limitada > 5 s, ou perda de 30 m"
+      },
+      "medido": [
+        {
+          "V_m_s": 40,
+          "V_kmh": 144,
+          "ate_soc_minimo_km": 60.85,
+          "P_disponivel_em_soc_minimo_kW": 317.7,
+          "ate_parar_km": 67.41,
+          "t_s": 1685.3,
+          "soc_final": 0.0016,
+          "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro",
+          "P_disponivel_final_kW": 67.9,
+          "V_terminal_final_V": 556.8,
+          "T_bateria_final_C": 22.4,
+          "Wh_km_terminal": 592,
+          "previsto_pela_energia_km": {
+            "ate_soc_minimo": 61,
+            "ate_soc_0": 67.7
+          },
+          "diag": {
+            "nan": false,
+            "dano": false,
+            "max_phi_graus": 0,
+            "max_desvio_alt_m": 0.34,
+            "limitado_s": 6.23
+          }
+        },
+        {
+          "V_m_s": 55.56,
+          "V_kmh": 200,
+          "ate_soc_minimo_km": 47.7,
+          "P_disponivel_em_soc_minimo_kW": 320.4,
+          "ate_parar_km": 52.51,
+          "t_s": 945.3,
+          "soc_final": 0.0081,
+          "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro",
+          "P_disponivel_final_kW": 117.7,
+          "V_terminal_final_V": 556.8,
+          "T_bateria_final_C": 28.6,
+          "Wh_km_terminal": 750.1,
+          "previsto_pela_energia_km": {
+            "ate_soc_minimo": 47.8,
+            "ate_soc_0": 53.1
+          },
+          "diag": {
+            "nan": false,
+            "dano": false,
+            "max_phi_graus": 0,
+            "max_desvio_alt_m": 0.03,
+            "limitado_s": 5
+          }
+        }
+      ],
+      "esperado": {
+        "nota": "cruzeiro puro com a energia útil a 80 kW/200 km/h: 91 km (referência)"
+      },
+      "aprovado": true,
+      "criterio": "informativo (sem NaN). O voo além de soc_minimo é teórico: sem energia para pouso vertical.",
+      "graficos": [
+        "resultados/a17_ar_soc_distancia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "17.4",
+      "nome": "Missão completa de alcance máximo (V ótima = 40 m/s), reserva 20 %",
+      "pedido": "desdobrar → decolar 15 m → subir a 100 m → transição → cruzeiro na V ótima até sobrar a energia de transição+pouso vertical (medida numa missão de calibração) + 20 % da útil → transição → pouso vertical. Comparar com 30 km.",
+      "condicoes": {
+        "vento": "calmo",
+        "fases": [
+          {
+            "tipo": "desdobrar"
+          },
+          {
+            "tipo": "decolar",
+            "altitude_m": 15,
+            "vz_m_s": 2
+          },
+          {
+            "tipo": "subir",
+            "altitude_m": 100,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 40,
+            "altitude_m": 100
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 40,
+            "altitude_m": 100,
+            "distancia_m": "dinâmico",
+            "rumo_rad": 0
+          },
+          {
+            "tipo": "transicao_pairar"
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1.5
+          }
+        ],
+        "soc_inicial": 0.9,
+        "reserva_fracao": 0.2,
+        "calibracao": {
+          "modo": "calibrar",
+          "V_m_s": 40,
+          "V_kmh": 144,
+          "vento": "calmo",
+          "concluida": false,
+          "fase_final": "abortado",
+          "alcance_km": 0,
+          "distancia_cruzeiro_km": 0,
+          "energia_subida_kWh": 0.002,
+          "energia_descida_kWh": 0,
+          "distancia_subida_km": 0,
+          "distancia_descida_km": 0,
+          "energia_cruzeiro_kWh": 0,
+          "tempo_total_s": 6,
+          "soc_final": 0.8999,
+          "energia_util_inicial_kWh": 36.395,
+          "energia_restante_util_kWh": 36.393,
+          "energia_restante_ate_soc0_kWh": 40.426,
+          "reserva_restante_fracao_da_util": 1,
+          "v_toque_m_s": null,
+          "dano": false,
+          "eventos_criticos": [
+            "6 s Decolagem vertical inviável: pairar precisa ~424 kW, bateria dá 382 kW — missão abortada no solo"
+          ],
+          "E_alvo_fim_cruzeiro_kWh": null,
+          "soc_fim_cruzeiro": null,
+          "por_fase": {
+            "desdobrar": {
+              "tempo_s": 6,
+              "energia_quimica_kWh": 0.002,
+              "energia_terminal_kWh": 0.002,
+              "distancia_km": 0,
+              "P_pico_kW": 2,
+              "limitado_s": 0
+            },
+            "abortado": {
+              "tempo_s": 0,
+              "energia_quimica_kWh": 0,
+              "energia_terminal_kWh": 0,
+              "distancia_km": 0,
+              "P_pico_kW": 2,
+              "limitado_s": 0
+            }
+          },
+          "diag": {
+            "nan": false,
+            "dano": false,
+            "max_phi_graus": 0,
+            "max_desvio_alt_m": 0,
+            "limitado_s": 0
+          }
+        }
+      },
+      "medido": {
+        "decolou": false,
+        "eventos": [
+          "6 s Decolagem vertical inviável: pairar precisa ~424 kW, bateria dá 382 kW — missão abortada no solo"
+        ],
+        "estimativa": {
+          "fonte_energia_vertical": "missão idêntica com C_max = 12 (diagnóstico)",
+          "energia_subida_kWh": 8.339,
+          "energia_descida_kWh": 12.091,
+          "distancia_subida_descida_km": 1.33,
+          "Wh_km_cruzeiro_quimico_original": 596.9,
+          "energia_util_kWh": 36.4,
+          "alcance_com_reserva_20_km": 15.9,
+          "alcance_ate_soc_minimo_km": 28.1,
+          "alcance_ate_soc_0_km": 34.8,
+          "P_pico_subida_kW": 487,
+          "P_disponivel_8C_kW": 382
+        }
+      },
+      "esperado": {
+        "alcance_km": 30,
+        "reserva_fracao_min": 0.2
+      },
+      "aprovado": false,
+      "criterio": "missão concluída sem dano nem pouso de emergência, reserva ≥ ~20 % da útil e alcance (solo, decolagem→pouso) ≥ 30 km",
+      "graficos": [
+        "resultados/a17_alcance_V.svg"
+      ],
+      "observacoes": "O original NÃO decola (piloto aborta: pairar precisa ~424 kW, a bateria a 8C dá ~382 kW). O cruzeiro foi medido começando no ar (17.1–17.3) e a energia de decolagem/subida/transição e de transição/pouso veio da MESMA missão rodada com C_max = 12 (veículo idêntico; só o teto de corrente muda; a energia é a que o original gastaria se a bateria entregasse a potência). alcance = dist. subida+descida + (E_útil·0,8 − E_subida − E_descida)/Wh_km(cruzeiro do original). Mesmo assim o pouso vertical do original também ficaria limitado pela potência.",
+      "semente": 20261211
+    },
+    {
+      "id": "17.5",
+      "nome": "Missão completa a 200 km/h, reserva 20 %",
+      "pedido": "Mesma missão com cruzeiro a 55,56 m/s (V de referência), comparada com 30 km.",
+      "condicoes": {
+        "vento": "calmo",
+        "V_m_s": 55.56,
+        "calibracao": {
+          "modo": "calibrar",
+          "V_m_s": 55.56,
+          "V_kmh": 200,
+          "vento": "calmo",
+          "concluida": false,
+          "fase_final": "abortado",
+          "alcance_km": 0,
+          "distancia_cruzeiro_km": 0,
+          "energia_subida_kWh": 0.002,
+          "energia_descida_kWh": 0,
+          "distancia_subida_km": 0,
+          "distancia_descida_km": 0,
+          "energia_cruzeiro_kWh": 0,
+          "tempo_total_s": 6,
+          "soc_final": 0.8999,
+          "energia_util_inicial_kWh": 36.395,
+          "energia_restante_util_kWh": 36.393,
+          "energia_restante_ate_soc0_kWh": 40.426,
+          "reserva_restante_fracao_da_util": 1,
+          "v_toque_m_s": null,
+          "dano": false,
+          "eventos_criticos": [
+            "6 s Decolagem vertical inviável: pairar precisa ~424 kW, bateria dá 382 kW — missão abortada no solo"
+          ],
+          "E_alvo_fim_cruzeiro_kWh": null,
+          "soc_fim_cruzeiro": null,
+          "por_fase": {
+            "desdobrar": {
+              "tempo_s": 6,
+              "energia_quimica_kWh": 0.002,
+              "energia_terminal_kWh": 0.002,
+              "distancia_km": 0,
+              "P_pico_kW": 2,
+              "limitado_s": 0
+            },
+            "abortado": {
+              "tempo_s": 0,
+              "energia_quimica_kWh": 0,
+              "energia_terminal_kWh": 0,
+              "distancia_km": 0,
+              "P_pico_kW": 2,
+              "limitado_s": 0
+            }
+          },
+          "diag": {
+            "nan": false,
+            "dano": false,
+            "max_phi_graus": 0,
+            "max_desvio_alt_m": 0,
+            "limitado_s": 0
+          }
+        }
+      },
+      "medido": {
+        "decolou": false,
+        "estimativa": {
+          "fonte_energia_vertical": "missão idêntica com C_max = 12 (diagnóstico)",
+          "energia_subida_kWh": 8.918,
+          "energia_descida_kWh": 12.203,
+          "distancia_subida_descida_km": 2.34,
+          "Wh_km_cruzeiro_quimico_original": 761.2,
+          "energia_util_kWh": 36.4,
+          "alcance_com_reserva_20_km": 12.8,
+          "alcance_ate_soc_minimo_km": 22.4,
+          "alcance_ate_soc_0_km": 27.7,
+          "P_pico_subida_kW": 487,
+          "P_disponivel_8C_kW": 382
+        }
+      },
+      "esperado": {
+        "alcance_km": 30,
+        "reserva_fracao_min": 0.2
+      },
+      "aprovado": false,
+      "criterio": "idem 17.4",
+      "graficos": [],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "17.6",
+      "nome": "Missão completa até soc_minimo (sem reserva) e até esgotar (soc 0)",
+      "pedido": "Alcance com pouso vertical chegando exatamente em soc_minimo e, como diagnóstico, com soc_minimo = 0 (bateria esgotada no toque).",
+      "condicoes": {
+        "vento": "calmo",
+        "nota": "'esgotar' usa cópia do projeto com bateria.soc_minimo = 0 (também desliga a checagem de energia do piloto acima de 0)"
+      },
+      "medido": {
+        "decolou": false,
+        "estimativas": {
+          "V_40": {
+            "fonte_energia_vertical": "missão idêntica com C_max = 12 (diagnóstico)",
+            "energia_subida_kWh": 8.339,
+            "energia_descida_kWh": 12.091,
+            "distancia_subida_descida_km": 1.33,
+            "Wh_km_cruzeiro_quimico_original": 596.9,
+            "energia_util_kWh": 36.4,
+            "alcance_com_reserva_20_km": 15.9,
+            "alcance_ate_soc_minimo_km": 28.1,
+            "alcance_ate_soc_0_km": 34.8,
+            "P_pico_subida_kW": 487,
+            "P_disponivel_8C_kW": 382
+          },
+          "V_55.56": {
+            "fonte_energia_vertical": "missão idêntica com C_max = 12 (diagnóstico)",
+            "energia_subida_kWh": 8.918,
+            "energia_descida_kWh": 12.203,
+            "distancia_subida_descida_km": 2.34,
+            "Wh_km_cruzeiro_quimico_original": 761.2,
+            "energia_util_kWh": 36.4,
+            "alcance_com_reserva_20_km": 12.8,
+            "alcance_ate_soc_minimo_km": 22.4,
+            "alcance_ate_soc_0_km": 27.7,
+            "P_pico_subida_kW": 487,
+            "P_disponivel_8C_kW": 382
+          }
+        }
+      },
+      "esperado": {
+        "nota": "sem valor no enunciado; referência de energia da missão 30,3 kWh para 30 km"
+      },
+      "aprovado": true,
+      "criterio": "informativo",
+      "graficos": [],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "17.7",
+      "nome": "Alcance na estrada: velocidade ótima (a19) e 100 km/h",
+      "pedido": "Corrida real de 20 km (após acelerar e estabilizar) na V de menor consumo do a19 e a 100 km/h, 3 ventos; extrapolação da autonomia pela energia restante (OCV) até soc_minimo e até soc 0. Comparar com 250 km.",
+      "condicoes": {
+        "ventos": [
+          {
+            "nome": "calmo",
+            "medio_m_s": [
+              0,
+              0,
+              0
+            ],
+            "W20_m_s": 0
+          },
+          {
+            "nome": "lateral 5 m/s + turbulência leve",
+            "medio_m_s": [
+              0,
+              0,
+              5
+            ],
+            "W20_m_s": 7.7
+          },
+          {
+            "nome": "lateral 10 m/s + turbulência moderada",
+            "medio_m_s": [
+              0,
+              0,
+              10
+            ],
+            "W20_m_s": 15.4
+          }
+        ],
+        "distancia_medida_km": 20,
+        "auxiliares_W": 1500,
+        "fonte_V_otima": "resultados/a19_estrada.json (10f)",
+        "a19": {
+          "arquivo": "resultados/a19_estrada.json",
+          "pontos": [
+            {
+              "V_kmh": 30,
+              "Wh_km_com_aux": 105.5,
+              "Wh_km_sem_aux": 55.5,
+              "P_bateria_kW": 3.16,
+              "autonomia_estimada_km": 345
+            },
+            {
+              "V_kmh": 40,
+              "Wh_km_com_aux": 100.1,
+              "Wh_km_sem_aux": 62.6,
+              "P_bateria_kW": 4.01,
+              "autonomia_estimada_km": 363
+            },
+            {
+              "V_kmh": 50,
+              "Wh_km_com_aux": 101.9,
+              "Wh_km_sem_aux": 71.9,
+              "P_bateria_kW": 5.09,
+              "autonomia_estimada_km": 357
+            },
+            {
+              "V_kmh": 60,
+              "Wh_km_com_aux": 109.2,
+              "Wh_km_sem_aux": 84.2,
+              "P_bateria_kW": 6.55,
+              "autonomia_estimada_km": 333
+            },
+            {
+              "V_kmh": 69.9,
+              "Wh_km_com_aux": 119,
+              "Wh_km_sem_aux": 97.6,
+              "P_bateria_kW": 8.32,
+              "autonomia_estimada_km": 306
+            },
+            {
+              "V_kmh": 79.9,
+              "Wh_km_com_aux": 132.7,
+              "Wh_km_sem_aux": 113.9,
+              "P_bateria_kW": 10.6,
+              "autonomia_estimada_km": 274
+            },
+            {
+              "V_kmh": 90,
+              "Wh_km_com_aux": 147,
+              "Wh_km_sem_aux": 130.3,
+              "P_bateria_kW": 13.22,
+              "autonomia_estimada_km": 248
+            },
+            {
+              "V_kmh": 100,
+              "Wh_km_com_aux": 164.4,
+              "Wh_km_sem_aux": 149.4,
+              "P_bateria_kW": 16.44,
+              "autonomia_estimada_km": 221
+            },
+            {
+              "V_kmh": 110,
+              "Wh_km_com_aux": 184.8,
+              "Wh_km_sem_aux": 171.1,
+              "P_bateria_kW": 20.32,
+              "autonomia_estimada_km": 197
+            },
+            {
+              "V_kmh": 120,
+              "Wh_km_com_aux": 207.4,
+              "Wh_km_sem_aux": 194.9,
+              "P_bateria_kW": 24.88,
+              "autonomia_estimada_km": 176
+            },
+            {
+              "V_kmh": 130,
+              "Wh_km_com_aux": 232.2,
+              "Wh_km_sem_aux": 220.7,
+              "P_bateria_kW": 30.18,
+              "autonomia_estimada_km": 157
+            }
+          ],
+          "V_otima_com_aux_kmh": 40,
+          "Wh_km_minimo_com_aux": 100.1,
+          "V_otima_sem_aux_kmh": 40,
+          "Wh_km_minimo_sem_aux": 62.6,
+          "autonomia_100_rodada_km": 220
+        }
+      },
+      "medido": {
+        "40_kmh": [
+          {
+            "V_kmh": 40,
+            "vento": "calmo",
+            "V_media_kmh": 39.99,
+            "distancia_rodada_km": 20.19,
+            "distancia_medida_km": 20,
+            "Wh_km_terminal": 100.2,
+            "Wh_km_quimico": 100.3,
+            "P_media_kW": 4.01,
+            "soc_ao_fim_da_corrida": 0.8585,
+            "autonomia_ate_soc_minimo_km": 362.8,
+            "autonomia_ate_soc_0_km": 403,
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 0,
+              "max_desvio_alt_m": 0,
+              "limitado_s": 0
+            }
+          },
+          {
+            "V_kmh": 40,
+            "vento": "lateral 5 m/s + turbulência leve",
+            "V_media_kmh": 39.99,
+            "distancia_rodada_km": 20.19,
+            "distancia_medida_km": 20,
+            "Wh_km_terminal": 100.2,
+            "Wh_km_quimico": 100.3,
+            "P_media_kW": 4.01,
+            "soc_ao_fim_da_corrida": 0.8585,
+            "autonomia_ate_soc_minimo_km": 362.6,
+            "autonomia_ate_soc_0_km": 402.9,
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 0.57,
+              "max_desvio_alt_m": 0,
+              "limitado_s": 0
+            }
+          },
+          {
+            "V_kmh": 40,
+            "vento": "lateral 10 m/s + turbulência moderada",
+            "V_media_kmh": 39.99,
+            "distancia_rodada_km": 20.19,
+            "distancia_medida_km": 20,
+            "Wh_km_terminal": 97.5,
+            "Wh_km_quimico": 97.5,
+            "P_media_kW": 3.9,
+            "soc_ao_fim_da_corrida": 0.8596,
+            "autonomia_ate_soc_minimo_km": 373,
+            "autonomia_ate_soc_0_km": 414.4,
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 1.63,
+              "max_desvio_alt_m": 0,
+              "limitado_s": 0
+            }
+          }
+        ],
+        "100_kmh": [
+          {
+            "V_kmh": 100,
+            "vento": "calmo",
+            "V_media_kmh": 100,
+            "distancia_rodada_km": 20.56,
+            "distancia_medida_km": 20,
+            "Wh_km_terminal": 164.3,
+            "Wh_km_quimico": 164.6,
+            "P_media_kW": 16.43,
+            "soc_ao_fim_da_corrida": 0.8279,
+            "autonomia_ate_soc_minimo_km": 220.1,
+            "autonomia_ate_soc_0_km": 244.6,
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 0,
+              "max_desvio_alt_m": 0,
+              "limitado_s": 0
+            }
+          },
+          {
+            "V_kmh": 100,
+            "vento": "lateral 5 m/s + turbulência leve",
+            "V_media_kmh": 100,
+            "distancia_rodada_km": 20.56,
+            "distancia_medida_km": 20,
+            "Wh_km_terminal": 165.2,
+            "Wh_km_quimico": 165.5,
+            "P_media_kW": 16.52,
+            "soc_ao_fim_da_corrida": 0.8275,
+            "autonomia_ate_soc_minimo_km": 218.9,
+            "autonomia_ate_soc_0_km": 243.3,
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 0.78,
+              "max_desvio_alt_m": 0,
+              "limitado_s": 0
+            }
+          },
+          {
+            "V_kmh": 100,
+            "vento": "lateral 10 m/s + turbulência moderada",
+            "V_media_kmh": 100,
+            "distancia_rodada_km": 20.56,
+            "distancia_medida_km": 20,
+            "Wh_km_terminal": 166.8,
+            "Wh_km_quimico": 167.1,
+            "P_media_kW": 16.68,
+            "soc_ao_fim_da_corrida": 0.8269,
+            "autonomia_ate_soc_minimo_km": 216.8,
+            "autonomia_ate_soc_0_km": 240.9,
+            "diag": {
+              "nan": false,
+              "dano": false,
+              "max_phi_graus": 1.99,
+              "max_desvio_alt_m": 0,
+              "limitado_s": 0
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "autonomia_100_kmh_km": 250
+      },
+      "aprovado": false,
+      "criterio": "autonomia a 100 km/h, calmo, até soc_minimo, com auxiliares ≥ 90 % de 250 km (mesmo critério do a19)",
+      "graficos": [
+        "resultados/a17_alcance_V.svg"
+      ],
+      "observacoes": "Extrapolação: autonomia = distância rodada (aceleração + estabilização + 20 km) + energia OCV restante / Wh/km químico medido nos 20 km. O a19 validou este método (10 km extrapolados → 220,1 km; rodado de verdade até soc_minimo → 220,0 km). A 40 km/h: 362.8 km; a 100 km/h: 220.1 km.",
+      "semente": 20261211
+    }
+  ]
+}

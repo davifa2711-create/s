@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="22" fill="#191919" font-size="14" font-weight="600">Alcance × velocidade (calmo)</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="316" text-anchor="end" fill="#666666">0</text>
+<line x1="64" x2="610" y1="244" y2="244" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="248" text-anchor="end" fill="#666666">100</text>
+<line x1="64" x2="610" y1="176" y2="176" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="180" text-anchor="end" fill="#666666">200</text>
+<line x1="64" x2="610" y1="108" y2="108" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="112" text-anchor="end" fill="#666666">300</text>
+<line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="44" text-anchor="end" fill="#666666">400</text>
+<line x1="117.52941176470588" x2="117.52941176470588" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="117.52941176470588" y="330" text-anchor="middle" fill="#666666">50</text>
+<line x1="251.35294117647058" x2="251.35294117647058" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="251.35294117647058" y="330" text-anchor="middle" fill="#666666">100</text>
+<line x1="385.1764705882353" x2="385.1764705882353" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="385.1764705882353" y="330" text-anchor="middle" fill="#666666">150</text>
+<line x1="519" x2="519" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="519" y="330" text-anchor="middle" fill="#666666">200</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
+<text x="337" y="352" text-anchor="middle" fill="#666666">V (km/h)</text>
+<text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">alcance (km)</text>
+<line x1="64" x2="610" y1="291.6" y2="291.6" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="286.6" text-anchor="end" fill="#191919">missão ref. 30 km</text>
+<line x1="64" x2="610" y1="142" y2="142" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="137" text-anchor="end" fill="#191919">estrada ref. 250 km</text>
+<path d="M272.8 290.6L320.9 282.5L345.0 272.8L369.1 270.5L393.2 271.2L417.3 272.2L465.5 275.5L513.6 279.1L561.8 282.5L610.0 285.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.8 306.0L320.9 304.0L345.0 301.7L369.1 301.2L393.2 301.4L417.3 301.6L465.5 302.4L513.6 303.2L561.8 304.0L610.0 304.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 77.4L90.8 65.2L117.5 69.2L144.3 85.6L170.8 103.9L197.6 125.7L224.6 143.4L251.4 161.7L278.1 178.0L304.9 192.3L331.6 205.2" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90.8 65.3L251.4 162.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="618" x2="632" y1="162.332" y2="162.332" stroke="#f2a600" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="166.332" fill="#191919">estrada a17 (20 km)</text>
+<line x1="618" x2="632" y1="205.24" y2="205.24" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="209.24" fill="#191919">estrada (a19) até soc_min</text>
+<line x1="618" x2="632" y1="285.616" y2="285.616" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="289.616" fill="#191919">ar: só cruzeiro até soc_min</text>
+<line x1="618" x2="632" y1="304.792" y2="304.792" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="308.792" fill="#191919">ar: missão VTOL c/ reserva 20 %</text>
+</svg>

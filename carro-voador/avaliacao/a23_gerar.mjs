@@ -8,7 +8,7 @@ import { calcularMassaInercia } from '../src/fisica/inercia.js';
 import { Rotor } from '../src/rotores/rotor.js';
 import { arrastoParasitaDetalhado } from '../src/aero/aerodinamica.js';
 import { calcularReferencia } from '../src/referencia/calculos.js';
-import { RAIZ, ler, medirPairar, aeroCruzeiro, potenciaCruzeiro, missaoBateria, potenciaBateria, empuxoMaximo } from './a23_util.mjs';
+import { RAIZ, ler, medirPairar, aeroCruzeiro, potenciaCruzeiro, missaoBateria, potenciaBateria, empuxoMaximo, falhaParcial } from './a23_util.mjs';
 
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
@@ -31,6 +31,9 @@ export const ESCOLHAS = {
   TW_min: 1.25,                                  // T/W mínimo com 4 motores no máximo, descontado o download
   reserva_min: 0.20,                             // reserva de energia (fração da missão), como o enunciado
   TW_bateria_min: 1.10,                          // T/W limitado pela bateria no SoC do fim da missão
+  motores_por_rotor: Number(arg('--motores', 2)), // 2 motores (e 2 inversores) por rotor: falha de um motor = meio teto
+  margem_falha_min: 1.05,                        // empuxo disponível/peso com um motor parado (T1 = T4, T2 = T3)
+  kg_inversor_extra: 2,                          // massa de cada inversor adicional [kg]
   torque_roda_Nm: Number(arg('--torque', 1250)), // 1100 → 1250 N·m por motor de roda (mantém 0–100 ≈ 8 s com +massa)
   margem_fracao: 0.03,                           // margem de massa de projeto (3 % do MTOW, como bagagem/lastro)
 };
@@ -54,7 +57,7 @@ function montar(m_est, E_kWh, Pmax_W) {
   const m_fus = 230 * ks, m_asa = 90 * ks;
   const dS = (E.S_h_m2 - 2.2) + (E.S_v_m2 - 1.0);                   // m² de empenagem acrescentados
   const m_emp = 12 * dS;                                            // 12 kg/m² (compósito)
-  const m_motor = Pmax_W / 5000;                                    // 5 kW/kg
+  const m_motor = Pmax_W / 5000 + (E.motores_por_rotor - 1) * E.kg_inversor_extra; // 5 kW/kg do total + inversores extras
   // braço + rotor: pás ∝ D² (6 kg a 2,0 m) + 1,5 kg de articulação das pás; braço ∝ empuxo máximo (9 kg a 3,57 kN)
   const Tmax_ratio = Math.pow(Pmax_W / r0.Pmax_eixo_W, 2 / 3) * Math.pow(D / r0.diametro_m, 2 / 3);
   const m_pas = 6 * (D / 2) ** 2 + 1.5, m_braco = 9 * Tmax_ratio;
@@ -113,6 +116,8 @@ function montar(m_est, E_kWh, Pmax_W) {
   // dobrados: cubos em |x| = 1,3 (pás de 1,2 m apontando para o centro → |x| ≥ 0,1; folga de 0,2 m entre dianteiro e traseiro)
   pr.posicoes_dobrado_m = geo.xs.map((x, i) => [Math.sign(x) * 1.3, 0.55, Math.sign(geo.zs[i]) * 0.55]);
   pr.Pmax_eixo_W = Pmax_W;
+  pr.motores_por_rotor = E.motores_por_rotor;
+  pr.motores_por_rotor_legenda = 'Pmax_eixo_W é a potência TOTAL do rotor; com 2 motores, falhar() derruba um e o teto do rotor cai para Pmax_eixo_W/2. massa_motor_kg inclui os 2 motores e o inversor extra (2 kg).';
   pr.massa_motor_kg = +m_motor.toFixed(2);
   pr.hipotese_dobra = 'Braço com pivô vertical na quina da carroceria (x ≈ ±2,15; z ≈ ±0,85; ~1,0 m até o cubo). As 3 pás têm ' +
     'articulação na raiz e se alinham ao braço (dobradas apontam para o centro do teto), ' +
@@ -170,7 +175,8 @@ function pmaxNecessario(p, dl) {
     const q = { ...p, rotores: { ...p.rotores, Pmax_eixo_W: m } };
     const rot = new Rotor(q, 0, mi.cg_O_m);
     const T = rot._empuxoPorPotencia(m, 3 * W / 4, 0, 0, p.constantes.rho0, Infinity, 1);
-    if (4 * T * (1 - dl) / W > E.TW_min) hi = m; else lo = m;
+    const fa = falhaParcial(q, { download_fracao: dl });
+    if (4 * T * (1 - dl) / W > E.TW_min && (E.motores_por_rotor < 2 || fa.margem_empuxo >= E.margem_falha_min)) hi = m; else lo = m;
   }
   return Math.ceil(hi / 5000) * 5000;
 }
@@ -189,7 +195,9 @@ for (let k = 0; k < 10; k++) {
     const r = missaoBateria(q, h.P_rot_el_W, cru.P_el_W);
     const Pf = potenciaBateria(q, [Math.max(r.soc_final, 0.01)])[Math.max(r.soc_final, 0.01)];
     const tw = empuxoMaximo(q, { download_fracao: h.download_fracao, P_bat_W: Pf }).T_sobre_W_bateria;
-    return r.reserva_fracao >= E.reserva_min && r.energia_nao_entregue_kWh < 1e-6 && tw >= E.TW_bateria_min;
+    // caso de falha parcial: a bateria (8C) no SoC do fim da missão entrega o empuxo máximo com um motor parado
+    const Pfalha = E.motores_por_rotor >= 2 ? falhaParcial(q, { download_fracao: h.download_fracao }).P_el_maximo_W + q.bateria.P_auxiliares_W : 0;
+    return r.reserva_fracao >= E.reserva_min && r.energia_nao_entregue_kWh < 1e-6 && tw >= E.TW_bateria_min && Pf >= Pfalha;
   };
   let lo = 30, hi = 120;
   for (let i = 0; i < 30; i++) { const e = (lo + hi) / 2; if (ok(e)) hi = e; else lo = e; }

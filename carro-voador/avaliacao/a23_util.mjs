@@ -244,7 +244,9 @@ export function medirFalhaParcialSim(p, { soc = 0.9, h = 20 } = {}) {
       T_N: acc.T.map((x) => x / acc.n), passos_saturados: acc.sat, passos_bateria_limitada: acc.lim, passos: acc.n,
       omega_y_final: s.tele.omega_rad_s[1], theta_phi_graus: [s.tele.euler.theta * 57.3, s.tele.euler.phi * 57.3] };
   };
-  const max = rodar(fa.T_meio_N, fa.T_cheio_N * 1.5); // T2 acima do possível: rotores 2 e 3 saturam em Pmax
+  // máximo: T2 = T3 = T_cheio (comandar acima disso dispara a repartição do teto da bateria por demanda anterior,
+  // veiculo.js, achado 1 do agente 22, que corta artificialmente os rotores 1 e 4)
+  const max = rodar(fa.T_meio_N, fa.T_cheio_N);
   let lo = 0, hi = fa.T_cheio_N * 1.2, eq;
   for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; eq = rodar(fa.T_meio_N, m); if (eq.a_y > 0) hi = m; else lo = m; }
   eq = rodar(fa.T_meio_N, (lo + hi) / 2);

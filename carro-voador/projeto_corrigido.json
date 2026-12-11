@@ -15,12 +15,12 @@
     "semente_padrao": 20261211
   },
   "massa": {
-    "mtow_kg": 1281.8,
+    "mtow_kg": 1304,
     "orcamento_kg": {
-      "bateria": 275,
-      "motores_voo": 88,
-      "rotores_carenagens_bracos": 81.2,
-      "estrutura_fuselagem_asa": 338.1,
+      "bateria": 280,
+      "motores_voo": 100,
+      "rotores_carenagens_bracos": 82.4,
+      "estrutura_fuselagem_asa": 341.1,
       "chassi_rodas_freios_motores_roda": 161.5,
       "interior_vidros_sistemas": 120,
       "ocupantes_bagagem": 180
@@ -29,24 +29,24 @@
       {
         "nome": "bateria",
         "grupo": "bateria",
-        "massa_kg": 275,
+        "massa_kg": 280,
         "pos_m": [
           0,
-          -0.605,
+          -0.604,
           0
         ],
         "dim_m": [
           2.4,
-          0.169,
+          0.172,
           1.5
         ]
       },
       {
         "nome": "motor_voo_1",
         "grupo": "motores_voo",
-        "massa_kg": 22,
+        "massa_kg": 25,
         "pos_m": [
-          1.756,
+          1.755,
           0.45,
           -1.8
         ],
@@ -59,9 +59,9 @@
       {
         "nome": "motor_voo_2",
         "grupo": "motores_voo",
-        "massa_kg": 22,
+        "massa_kg": 25,
         "pos_m": [
-          1.756,
+          1.755,
           0.45,
           1.8
         ],
@@ -74,9 +74,9 @@
       {
         "nome": "motor_voo_3",
         "grupo": "motores_voo",
-        "massa_kg": 22,
+        "massa_kg": 25,
         "pos_m": [
-          -1.644,
+          -1.645,
           0.45,
           -1.8
         ],
@@ -89,9 +89,9 @@
       {
         "nome": "motor_voo_4",
         "grupo": "motores_voo",
-        "massa_kg": 22,
+        "massa_kg": 25,
         "pos_m": [
-          -1.644,
+          -1.645,
           0.45,
           1.8
         ],
@@ -104,11 +104,11 @@
       {
         "nome": "braco_rotor_1",
         "grupo": "rotores_bracos",
-        "massa_kg": 20.3,
+        "massa_kg": 20.61,
         "pos_m": [
-          1.854,
+          1.855,
           0.45,
-          -1.562
+          -1.559
         ],
         "dim_m": [
           0.5,
@@ -119,11 +119,11 @@
       {
         "nome": "braco_rotor_2",
         "grupo": "rotores_bracos",
-        "massa_kg": 20.3,
+        "massa_kg": 20.61,
         "pos_m": [
-          1.854,
+          1.855,
           0.45,
-          1.562
+          1.559
         ],
         "dim_m": [
           0.5,
@@ -134,11 +134,11 @@
       {
         "nome": "braco_rotor_3",
         "grupo": "rotores_bracos",
-        "massa_kg": 20.3,
+        "massa_kg": 20.61,
         "pos_m": [
-          -1.771,
+          -1.773,
           0.45,
-          -1.562
+          -1.559
         ],
         "dim_m": [
           0.5,
@@ -149,11 +149,11 @@
       {
         "nome": "braco_rotor_4",
         "grupo": "rotores_bracos",
-        "massa_kg": 20.3,
+        "massa_kg": 20.61,
         "pos_m": [
-          -1.771,
+          -1.773,
           0.45,
-          1.562
+          1.559
         ],
         "dim_m": [
           0.5,
@@ -164,7 +164,7 @@
       {
         "nome": "fuselagem",
         "grupo": "estrutura",
-        "massa_kg": 237.8,
+        "massa_kg": 240,
         "pos_m": [
           0,
           -0.05,
@@ -180,7 +180,7 @@
       {
         "nome": "asa",
         "grupo": "estrutura",
-        "massa_kg": 93.1,
+        "massa_kg": 93.9,
         "pos_m": [
           0.12,
           0.98,
@@ -271,7 +271,7 @@
       {
         "nome": "margem_bagagem",
         "grupo": "margem",
-        "massa_kg": 38,
+        "massa_kg": 39,
         "pos_m": [
           -0.5,
           -0.3,
@@ -282,7 +282,7 @@
           0.4,
           1
         ],
-        "hipotese": "38 kg (3 % do MTOW) de margem de projeto tratados como bagagem atrás dos bancos (x = -0.5 m) (antes: 54 kg no traseiro)"
+        "hipotese": "39 kg (3 % do MTOW) de margem de projeto tratados como bagagem atrás dos bancos (x = -0.5 m) (antes: 54 kg no traseiro)"
       },
       {
         "nome": "empenagem_acrescimo",
@@ -362,22 +362,22 @@
         0.9
       ],
       [
-        2.956,
+        2.955,
         0.45,
         -1.8
       ],
       [
-        2.956,
+        2.955,
         0.45,
         1.8
       ],
       [
-        -2.844,
+        -2.845,
         0.45,
         -1.8
       ],
       [
-        -2.844,
+        -2.845,
         0.45,
         1.8
       ],
@@ -400,22 +400,22 @@
     "numeracao": "1 dianteiro esquerdo, 2 dianteiro direito, 3 traseiro esquerdo, 4 traseiro direito",
     "posicoes_m": [
       [
-        1.756,
+        1.755,
         0.45,
         -1.8
       ],
       [
-        1.756,
+        1.755,
         0.45,
         1.8
       ],
       [
-        -1.644,
+        -1.645,
         0.45,
         -1.8
       ],
       [
-        -1.644,
+        -1.645,
         0.45,
         1.8
       ]
@@ -454,8 +454,8 @@
     "solidez": 0.09,
     "numero_pas": 3,
     "velocidade_ponta_pairar_m_s": 190,
-    "Pmax_eixo_W": 110000,
-    "massa_motor_kg": 22,
+    "Pmax_eixo_W": 115000,
+    "massa_motor_kg": 25,
     "eta_motor_inversor_pico": 0.9,
     "eta_motor_inversor_carga_parcial": 0.85,
     "eta_helice_cruzeiro_ref": 0.85,
@@ -465,6 +465,8 @@
     "taxa_inclinacao_rad_s": 0.6,
     "tempo_desdobrar_s": 6,
     "hipotese_inclinacao": "Os braços articulados também inclinam o eixo do rotor para frente (0 = eixo para cima, pi/2 = eixo para frente) para dar o empuxo de cruzeiro; o enunciado usa eficiência de hélice 0,85 no cruzeiro.",
+    "motores_por_rotor": 2,
+    "motores_por_rotor_legenda": "Pmax_eixo_W é a potência TOTAL do rotor; com 2 motores, falhar() derruba um e o teto do rotor cai para Pmax_eixo_W/2. massa_motor_kg inclui os 2 motores e o inversor extra (2 kg).",
     "hipotese_dobra": "Braço com pivô vertical na quina da carroceria (x ≈ ±2,15; z ≈ ±0,85; ~1,0 m até o cubo). As 3 pás têm articulação na raiz e se alinham ao braço (dobradas apontam para o centro do teto), de modo que rotores de 2.4 m cabem na caixa de 4,6 × 1,9 × 2,0 m (cubos dobrados em |x| = 1,3, pás até |x| = 0,1)."
   },
   "asa": {
@@ -583,20 +585,20 @@
     "esterco_max_rad": 0.6
   },
   "bateria": {
-    "capacidade_instalada_kWh": 55,
+    "capacidade_instalada_kWh": 56,
     "fracao_util": 0.8,
     "soc_inicial": 0.9,
     "soc_minimo": 0.1,
-    "massa_kg": 275,
+    "massa_kg": 280,
     "densidade_Wh_kg": 200,
     "C_max": 8,
     "celulas_serie": 192,
     "celula_V_max": 4.2,
     "celula_V_nominal": 3.65,
     "celula_V_corte": 2.9,
-    "R_pack_25C_ohm": 0.0455,
+    "R_pack_25C_ohm": 0.0447,
     "cp_J_kgK": 1000,
-    "hA_resfriamento_W_K": 218,
+    "hA_resfriamento_W_K": 222,
     "T_inicial_C": 25,
     "T_max_C": 60,
     "P_auxiliares_W": 1500
@@ -619,33 +621,33 @@
   },
   "referencia": {
     "area_rotor_m2": 4.5239,
-    "carga_disco_N_m2": 694.9,
-    "v_induzida_m_s": 16.8,
-    "P_ideal_pairar_W": 211770,
-    "P_eixo_pairar_W": 302529,
-    "P_eletrica_pairar_W": 336143,
-    "P_por_motor_W": 84036,
-    "T_sobre_W": 1.2837,
-    "V_estol_m_s": 32.7,
-    "CL_cruzeiro": 0.6843,
-    "CDi_cruzeiro": 0.0276,
-    "CD_cruzeiro": 0.0882,
-    "L_sobre_D": 7.7584,
-    "arrasto_cruzeiro_N": 1621,
-    "P_mec_cruzeiro_W": 81038,
-    "P_eletrica_cruzeiro_W": 112163,
-    "energia_pairar_kWh": 16.8,
-    "energia_cruzeiro_kWh": 18.7,
-    "energia_missao_kWh": 35.5,
-    "energia_util_kWh": 42.6,
+    "carga_disco_N_m2": 706.9,
+    "v_induzida_m_s": 17,
+    "P_ideal_pairar_W": 217295,
+    "P_eixo_pairar_W": 310422,
+    "P_eletrica_pairar_W": 344913,
+    "P_por_motor_W": 86228,
+    "T_sobre_W": 1.2998,
+    "V_estol_m_s": 33,
+    "CL_cruzeiro": 0.6962,
+    "CDi_cruzeiro": 0.0286,
+    "CD_cruzeiro": 0.0892,
+    "L_sobre_D": 7.8074,
+    "arrasto_cruzeiro_N": 1638,
+    "P_mec_cruzeiro_W": 81924,
+    "P_eletrica_cruzeiro_W": 113390,
+    "energia_pairar_kWh": 17.2,
+    "energia_cruzeiro_kWh": 18.9,
+    "energia_missao_kWh": 36.1,
+    "energia_util_kWh": 43.4,
     "arrasto_estrada_100_N": 248.1,
-    "rolagem_N": 150.9,
-    "P_rodas_100_W": 11084,
-    "consumo_estrada_Wh_km": 130.4,
-    "autonomia_estrada_km": 337.4,
-    "t_0_100_ideal_s": 6.1815,
+    "rolagem_N": 153.5,
+    "P_rodas_100_W": 11156,
+    "consumo_estrada_Wh_km": 131.3,
+    "autonomia_estrada_km": 341.3,
+    "t_0_100_ideal_s": 6.2886,
     "t_0_100_realista_s": 8,
-    "massa_soma_kg": 1244,
-    "margem_massa_kg": 38
+    "massa_soma_kg": 1265,
+    "margem_massa_kg": 39
   }
 }
