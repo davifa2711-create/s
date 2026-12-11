@@ -49,8 +49,8 @@ export const CONFIG_CONTROLE = {
     a_h_max_m_s2: 3.5,        // [m/s²] aceleração horizontal máxima em pairar
     a_z_min_m_s2: -4.0,       // [m/s²]
     a_z_max_m_s2: 3.0,        // [m/s²]
-    fracao_empuxo_util: 0.9,  // [-] fração da soma dos T_max usada para força (resto: momentos)
-    reserva_horizontal_rad: 0.17, // [rad] a força vertical nunca usa tudo: sobra ≥ sin(·)·T_disp para a horizontal
+    fracao_empuxo_util: 1.0,  // [-] fração da soma dos T_max usada para força (a prioridade dos momentos fica na alocação)
+    reserva_horizontal_rad: 0.10, // [rad] a força vertical nunca usa tudo: sobra ≥ sin(·)·T_disp para a horizontal
   },
   // --- atitude (erro de quatérnio → taxa desejada), eixos do corpo [x, y, z] ---
   atitude: {
@@ -933,7 +933,10 @@ export class ControladorVoo {
       Tmin.push(ca.T_min_frac * Tm);
     }
 
-    const qPa = 0.5 * ctx.rho * ctx.V_ar * ctx.V_ar * ctx.abertAsa; // [Pa] (asa recolhida: sem superfícies)
+    // [Pa] pressão dinâmica para as superfícies: só a componente FRONTAL do vento relativo conta (em descida
+    // vertical o ar vem de baixo e o profundor não age como o modelo linear supõe); asa recolhida: sem superfícies
+    const uFrente = Math.max(0, ctx.u[0]);
+    const qPa = 0.5 * ctx.rho * uFrente * uFrente * ctx.abertAsa;
     const v = [lei.Fb[0], lei.Fb[1], Mdes[0], Mdes[1], Mdes[2]];
     const al = this.alocador.alocar({
       v, delta0, Tmax, Tmin, falho: ctx.falho, pesos: lei.pesos, custo_b: lei.custo_b,

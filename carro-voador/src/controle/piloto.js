@@ -17,7 +17,8 @@ export const CONFIG_PILOTO = {
   t_max_transicao_s: 120,        // [s] limite de segurança (conclui mesmo assim, com evento)
   V_fim_desacel_m_s: 1.0,        // [m/s] velocidade de solo para concluir transição → pairar
   asa_aberta_min: 0.98,          // [-] abertura mínima da asa para começar a acelerar
-  fechar_asa_apos_transicao: false, // recolhe a asa ao terminar transicao_pairar
+  fechar_asa_apos_transicao: true,  // recolhe a asa ao terminar transicao_pairar (asa aberta em descida vertical
+                                 // recebe o ar por baixo: momento de arfagem grande e superfícies sem efeito)
   t_pos_toque_s: 1.0,            // [s] após o corte do empuxo para concluir o pouso
   frenagem_estrada_m_s2: 2.5,    // [m/s²] desaceleração planejada no fim do trecho de estrada
   vz_decolar_padrao_m_s: 2.0,
@@ -260,6 +261,11 @@ export class PilotoAutomatico {
       }
       case 'pousar': {
         const vz = Math.abs(fase.vz_m_s ?? c.vz_pousar_padrao_m_s);
+        // asa aberta: recolhe e espera (pairando) antes de descer
+        if (c.fechar_asa_apos_transicao && !F.tocou) this.asaCmd = 0;
+        if (!F.tocou && (tele.abertura_asa ?? 0) > 0.05 && !noChao) {
+          return { modo: 'pairar', pos_m: F.pos0.slice(), rumo_rad: F.psi0 };
+        }
         if (!F.tocou && noChao) {
           F.tocou = true; F.tToque = this.t;
           const vt = tele.rodas?.v_impacto_m_s ?? -(tele.vz_m_s ?? tele.vel_m_s[1]);

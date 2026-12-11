@@ -86,6 +86,7 @@ function lerTeclado() {
 }
 
 novaSim(null);
+window.__simulacao = () => sim; // acesso para depuração e testes automáticos do navegador
 let tAnterior = performance.now();
 let acumulado = 0;
 function quadro(agora) {
