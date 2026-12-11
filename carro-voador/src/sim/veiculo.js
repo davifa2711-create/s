@@ -185,7 +185,7 @@ export class Simulacao {
     };
     const asaPontoMundo = add(est.pos, qRot(est.q, sub([0, p.asa.y_m, 0], this.mi.cg_O_m)));
     const resAero = this.aero.calcular({
-      w_ar, rho,
+      w_ar, rho, u_ar_cg: this._uCG,
       h_solo_m: Math.max(0.05, asaPontoMundo[1] - this.terreno.altura(asaPontoMundo[0], asaPontoMundo[2])),
       abertura_asa: this.abertura_asa,
       ...this.sup,

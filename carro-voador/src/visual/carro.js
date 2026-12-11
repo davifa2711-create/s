@@ -197,8 +197,8 @@ export function criarCarro(THREE, projeto, cg_O_m) {
   };
   // contorno anti-horário: topo de frente para trás, fundo de trás para frente
   perfilCarroceria.push(
-    [xf - 0.12, yFundo], [xf - 0.02, -0.55], [xf, -0.3], [xf - 0.02, -0.08], [xf - 0.1, 0.06],
-    [xf - 0.4, 0.17], [xf - 0.85, 0.24], [0.98, 0.29], // capô até a base do para-brisa
+    [xf - 0.12, yFundo], [xf - 0.02, -0.55], [xf, -0.32], [xf - 0.05, -0.12], [xf - 0.22, 0.04],
+    [xf - 0.6, 0.16], [xf - 1.0, 0.24], [0.98, 0.29], // capô até a base do para-brisa
     [0.0, 0.33], [-1.2, 0.36], [xt + 0.45, 0.36], [xt + 0.12, 0.3], [xt, 0.12], [xt - 0.01, -0.25], [xt + 0.08, -0.55], [xt + 0.2, yFundo],
   );
   arco(xEixoT);
@@ -216,19 +216,20 @@ export function criarCarro(THREE, projeto, cg_O_m) {
   }
 
   // estufa de vidro (cabine 2 lugares) — perfil curto para não interferir com os braços dobrados
-  const perfilEstufa = [[1.0, 0.27], [0.62, 0.62], [0.12, 0.9], [-0.55, 0.92], [-0.85, 0.66], [-1.02, 0.36], [-0.95, 0.27]];
+  const perfilEstufa = [[1.0, 0.27], [0.55, 0.52], [0.15, 0.62], [-0.45, 0.63], [-0.75, 0.5], [-1.0, 0.33], [-0.95, 0.27]];
   malha(extrudarPerfil(THREE, perfilEstufa, 1.5, 0.08), M.vidro, raiz, false);
   // teto opaco (faixa sobre o vidro) e colunas
-  const teto = malha(caixaArredondada(THREE, 0.8, 0.05, 1.42, 0.02), M.destaque);
-  teto.position.set(-0.2, 0.935, 0);
+  const teto = malha(caixaArredondada(THREE, 0.62, 0.05, 1.42, 0.02), M.destaque);
+  teto.position.set(-0.15, 0.645, 0);
   for (const lado of [-1, 1]) {
-    const colB = malha(new THREE.BoxGeometry(0.1, 0.6, 0.04), M.escuro);
-    colB.position.set(-0.45, 0.62, lado * 0.73);
+    const colB = malha(new THREE.BoxGeometry(0.1, 0.36, 0.04), M.escuro);
+    colB.position.set(-0.42, 0.46, lado * 0.73);
     colB.rotation.z = -0.15;
   }
-  // carenagem de fixação da asa sobre o teto
-  const pilone = malha(caixaArredondada(THREE, 1.0, 0.09, 0.5, 0.04), M.grafite);
-  pilone.position.set(projeto.asa.x_bordo_ataque_m - projeto.asa.corda_media_m / 2, 0.93, 0);
+  // pilone carenado que sustenta a asa acima do teto (asa alta tipo parassol)
+  const yTeto = 0.64; // m
+  const pilone = malha(caixaArredondada(THREE, 1.05, projeto.asa.y_m - yTeto, 0.32, 0.1), M.grafite);
+  pilone.position.set(projeto.asa.x_bordo_ataque_m - projeto.asa.corda_media_m / 2, (projeto.asa.y_m + yTeto) / 2, 0);
 
   // interior visível pelo vidro: bancos e painel
   for (const zb of [-0.38, 0.38]) {
@@ -430,7 +431,7 @@ export function criarCarro(THREE, projeto, cg_O_m) {
   const espessura = tc * c; // m
   const paineisExt = [];
   for (const lado of [1, -1]) {
-    const hDob = lado > 0 ? espessura * 0.6 : espessura * 1.75; // m acima do plano da corda
+    const hDob = lado > 0 ? espessura * 0.55 : espessura * 1.12; // m acima do plano da corda
     const dob = new THREE.Group();
     dob.position.set(0, hDob, lado * meioPainel);
     asaInc.add(dob);
