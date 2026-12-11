@@ -28,7 +28,9 @@ export const CONST_AERO = {
   eta_munk: 0.7, // redução viscosa do momento de Munk para corpo rombudo (Multhopp/Hopkins, empírico)
   q_min_Pa: 1.0, // abaixo disso a faixa é ignorada nos diagnósticos (≈ 1,3 m/s)
   q_estol_Pa: 15.0, // faixas com q menor não contam para "estolada" (≈ 5 m/s)
-  fracao_estolada: 0.5, // fração (ponderada por q·S) de faixas em pós-estol para declarar estol
+  fracao_estolada: 0.5,
+  K_beta_arrasto: 2.5, // ganho do arrasto axial da carroceria com sin²β (hipótese, ver corpo)
+  beta_lim_arrasto_rad: (20 * Math.PI) / 180, // saturação do aumento em β = 20° // fração (ponderada por q·S) de faixas em pós-estol para declarar estol
 };
 
 /** Coeficientes de massa adicional de esferoide prolato (Lamb): retorna k2 − k1 (adimensional).
@@ -423,7 +425,15 @@ export class Aerodinamica {
       // Aproximação: na transição real braços e asa abrem com tempos diferentes (6 s e 8 s).
       const rO = scale(this.cg, -1);
       const wO = w_ar(rO);
-      const CdAx = C.Cd_frontal * C.area_frontal_m2 + C.CdA_extra_voo_m2 * abertura;
+      // Aumento do arrasto axial com a derrapagem β (vento cruzado) típico de carrocerias de automóvel:
+      //   Cd_x(β) = Cd_frontal·(1 + K_β·min(sin²β, sin²β_lim)),  K_β = 2,5, β_lim = 20°
+      // Hipótese de modelo baseada em ensaios de túnel de carros de passeio (Hucho, "Aerodynamics of Road
+      // Vehicles": Cd cresce ~20–40 % entre 0° e 15–20° de guinada e satura depois). sin²β = w_z²/(w_x²+w_z²)
+      // no plano horizontal do corpo. A força lateral continua vindo do fluxo cruzado (Cd_lateral) abaixo.
+      const wxz2 = wO[0] * wO[0] + wO[2] * wO[2];
+      const s2b = wxz2 > 1e-12 ? (wO[2] * wO[2]) / wxz2 : 0;
+      const fatorBeta = 1 + CONST_AERO.K_beta_arrasto * Math.min(s2b, Math.sin(CONST_AERO.beta_lim_arrasto_rad) ** 2);
+      const CdAx = C.Cd_frontal * C.area_frontal_m2 * fatorBeta + C.CdA_extra_voo_m2 * abertura;
       acumular(corpo, [0.5 * rho * CdAx * Math.abs(wO[0]) * wO[0], 0, 0], rO);
       // Fluxo cruzado lateral (4 pontos ao longo de x): F_z = ½ρ·Cd_lat·(A_lat/4)·|w_z|·w_z
       for (const p of this.ptsLateral) {

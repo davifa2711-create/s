@@ -229,3 +229,25 @@ test('continuidade de F e M com a abertura da asa de 0 a 1 (sem degrau nem pico 
     assert.ok(maxEps <= eAberta + 1e-9);
   }
 });
+
+test('arrasto axial do corpo cresce com a derrapagem (vento lateral na estrada)', (t) => {
+  const V100 = 100 / 3.6;
+  const estrada = new Aerodinamica(projeto, CG); // modo estrada: abertura 0 (empenagem presente)
+  const r0 = estrada.calcular({ w_ar: () => [-V100, 0, 0], rho, abertura_asa: 0 });
+  const r1 = estrada.calcular({ w_ar: () => [-V100, 0, -10], rho, abertura_asa: 0 });
+  const r2 = estrada.calcular({ w_ar: () => [-V100, 0, 10], rho, abertura_asa: 0 });
+  t.diagnostic(`100 km/h: −F_x sem vento = ${(-r0.F[0]).toFixed(1)} N; com 10 m/s lateral = ${(-r1.F[0]).toFixed(1)} N; F_z = ${r1.F[2].toFixed(1)} N`);
+  const c0 = -r0.componentes.corpo.F[0], c1 = -r1.componentes.corpo.F[0];
+  t.diagnostic(`só carroceria: ${c0.toFixed(1)} N → ${c1.toFixed(1)} N (a deriva em β ≈ 20° dá componente de "vela" para frente)`);
+  assert.ok(c1 > 1.25 * c0 && -r1.F[0] > -r0.F[0]);
+  assert.ok(Math.abs(r1.F[0] - r2.F[0]) < 1e-9 && r1.F[2] < 0 && r2.F[2] > 0);
+  // saturação contínua acima de 20°
+  let ant = null;
+  for (let b = 0; b <= 60; b += 0.5) {
+    const bb = b * graus;
+    const r = estrada.calcular({ w_ar: () => [-30 * Math.cos(bb), 0, 30 * Math.sin(bb)], rho, abertura_asa: 0 });
+    const fx = r.componentes.corpo.F[0];
+    if (ant !== null) assert.ok(Math.abs(fx - ant) < 15, `salto em β = ${b}°`);
+    ant = fx;
+  }
+});

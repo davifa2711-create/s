@@ -180,3 +180,88 @@ test('modo voo: trem de pouso, sem tração, devolve velocidade de impacto', () 
   assert.ok(vimp > 2 && vimp < 3.5);
   assert.ok(s.V < 0.01 && Math.abs(s.estado.vel[0]) < 1e-3);
 });
+
+// ---------------- Testes de regressão dos achados do agente 22 ----------------
+
+test('regressão: roda girando para trás contra o acelerador não cria energia (η, nunca 1/η)', () => {
+  const s = criarSim({ vel: [-10, 0, 0] });
+  let Wmec = 0, Wel = 0;
+  for (let i = 0; i < 240 * 3; i++) {
+    const r = s.passo({ acelerador: 0.5 });
+    Wmec += r.P_mec_motores_W * dt; // [J] trabalho mecânico real T·Ω
+    Wel += r.P_eletrica_W * dt;     // [J]
+  }
+  const eta = projeto.estrada.motores_roda.eta;
+  console.log(`  ré contra o acelerador: W_mec ${(Wmec / 1000).toFixed(1)} kJ, W_el ${(Wel / 1000).toFixed(1)} kJ, razão ${(Wel / Wmec).toFixed(3)}`);
+  assert.ok(Wmec < 0, 'motor sendo freado (Ω < 0 com torque > 0)');
+  assert.ok(Wel >= Wmec * eta - 1e-6 && Wel <= 0, 'devolve no máximo η·|W_mec|');
+  // em tração normal: W_el ≥ W_mec/η
+  const s2 = criarSim();
+  let Wm2 = 0, We2 = 0;
+  for (let i = 0; i < 240 * 3; i++) { const r = s2.passo({ acelerador: 1 }); Wm2 += r.P_mec_motores_W * dt; We2 += r.P_eletrica_W * dt; }
+  assert.ok(We2 >= Wm2 / eta - 1e-6);
+});
+
+test('regressão: toque duro (6–12 m/s) sem oscilação passo a passo de Ω e Fx', () => {
+  for (const [h, vx] of [[2, 0], [5, 0], [2, 20], [5, 20]]) {
+    const s = criarSim({ pos: [0, 1.0 + cg[1] + h, 0], vel: [vx, 0, 0], modo: 'voo' });
+    for (const w of s.rodas.rodas) w.Omega = 0; // rodas paradas no ar (pior caso no toque)
+    let ant = null, invO = 0, invF = 0, alterna = 0, FxMax = 0, FzMax = 0, vimp = 0;
+    const hist = [[], [], [], []];
+    for (let i = 0; i < 240 * 4; i++) {
+      const r = s.passo({});
+      vimp = Math.max(vimp, r.v_impacto_m_s);
+      r.rodas.forEach((w, k) => {
+        if (!w.no_chao) return;
+        FxMax = Math.max(FxMax, Math.abs(w.Fx_N)); FzMax = Math.max(FzMax, w.Fz_N);
+        assert.ok(Math.abs(w.Fx_N) <= projeto.estrada.pneu_pacejka.D_mu * w.Fz_N * 1.0001, '|Fx| ≤ μ·Fz');
+        if (ant && ant[k].no_chao) {
+          if (Math.sign(w.Omega_rad_s) * Math.sign(ant[k].O) < 0 && Math.abs(w.Omega_rad_s) > 5) invO++;
+          if (Math.sign(w.Fx_N) * Math.sign(ant[k].F) < 0 && Math.abs(w.Fx_N) > 2000) { invF++; hist[k].push(i); }
+        }
+      });
+      ant = r.rodas.map((w) => ({ O: w.Omega_rad_s, F: w.Fx_N, no_chao: w.no_chao }));
+    }
+    // "alternância": 3 inversões seguidas em passos consecutivos na mesma roda
+    for (const hk of hist) for (let j = 2; j < hk.length; j++) if (hk[j] - hk[j - 2] === 2) alterna++;
+    console.log(`  queda ${h} m, vx ${vx} m/s: v_toque ${vimp.toFixed(2)} m/s, Fz_max ${(FzMax / 1000).toFixed(1)} kN, ` +
+      `|Fx|max ${(FxMax / 1000).toFixed(1)} kN, inversões Ω ${invO}, inversões Fx>2 kN ${invF}, alternâncias ${alterna}`);
+    assert.equal(invO, 0, 'Ω não troca de sinal');
+    assert.equal(alterna, 0, 'Fx não alterna a cada passo');
+    assert.ok(invF <= 12);
+    console.log(`    final: vx ${s.estado.vel[0].toFixed(3)} vy ${s.estado.vel[1].toFixed(4)} m/s`);
+    assert.ok(Math.abs(s.estado.vel[1]) < 0.05, 'assentou');
+    if (vx === 0) assert.ok(Math.abs(s.estado.vel[0]) < 0.05, 'sem deriva horizontal');
+  }
+});
+
+test('regressão: roda no ar com acelerador não dispara; rotação limitada no chão', () => {
+  const s = criarSim({ pos: [0, 50, 0], modo: 'estrada' });
+  let Omax = 0;
+  for (let i = 0; i < 240 * 2; i++) {
+    s.estado.vel = [0, 0, 0]; s.estado.pos = [0, 50, 0]; // mantém no ar
+    const r = s.passo({ acelerador: 1 });
+    Omax = Math.max(Omax, ...r.rodas.map((w) => Math.abs(w.Omega_rad_s)));
+    assert.equal(r.P_eletrica_W, 0, 'sem carga não há torque nem consumo');
+  }
+  assert.ok(Omax < 1e-9, `Ω no ar ${Omax}`);
+  // no chão, acelerador cheio por muito tempo: periferia ≤ 180 km/h (corte do motor)
+  const s2 = criarSim();
+  for (let i = 0; i < 240 * 60; i++) s2.passo({ acelerador: 1 });
+  const Om = Math.max(...s2.rodas.rodas.map((w) => w.Omega));
+  console.log(`  acelerador cheio 60 s: V ${(s2.V * 3.6).toFixed(1)} km/h, Ω_tras ${Om.toFixed(1)} rad/s (máx ${s2.rodas.Omega_max.toFixed(1)})`);
+  assert.ok(Om <= s2.rodas.Omega_max * 1.001);
+});
+
+test('regressão: comprimento livre da suspensão usa a massa real (opcoes.massa_kg)', () => {
+  const padrao = new Rodas(projeto, cg);
+  const leve = new Rodas(projeto, cg, { massa_kg: 1020 });
+  const r = leve.compressoesEstaticas_m[0] / padrao.compressoesEstaticas_m[0];
+  assert.ok(Math.abs(r - 1020 / 1200) < 1e-9);
+  // assentado com 1020 kg o CG fica na altura de projeto
+  const mi2 = { ...mi, massa_kg: 1020 };
+  let e = { pos: [0, 1.0 + cg[1] + 0.02, 0], vel: [0, 0, 0], q: [1, 0, 0, 0], omega: [0, 0, 0] };
+  const t = new TerrenoTeste();
+  for (let i = 0; i < 240 * 4; i++) { const res = leve.passo(dt, { estado: e, terreno: t }); e = integrar(e, res.F, res.M, mi2, g, dt); }
+  assert.ok(Math.abs(e.pos[1] - (1.0 + cg[1])) < 0.003, `erro ${e.pos[1] - (1.0 + cg[1])}`);
+});

@@ -55,6 +55,7 @@ export const CONFIG_CONTROLE = {
   // --- atitude (erro de quatérnio → taxa desejada), eixos do corpo [x, y, z] ---
   atitude: {
     inclinacao_max_rad: 0.35,          // [rad] inclinação máxima do corpo em pairar (≈ 20°)
+    inclinacao_max_asa_rad: 0.17, // [rad] idem com a asa aberta e V_ar > 8 m/s
     Kp_1_s: [4.5, 1.6, 4.5],           // [1/s] pairar
     Kp_frente_1_s: [3.0, 1.5, 3.0],    // [1/s] voo à frente (mistura por σ)
     omega_max_rad_s: [0.9, 0.4, 0.8],  // [rad/s]
@@ -783,7 +784,9 @@ export class ControladorVoo {
     if (Fh > FhMax) { Fw[0] *= FhMax / Fh; Fw[2] *= FhMax / Fh; }
     // eixo y desejado com limite de inclinação
     let by = normalize(Fw);
-    const tiltMax = this.tocou ? 0 : cA.inclinacao_max_rad;
+    // asa aberta com vento relativo: inclinação menor (evita α alto/estol da asa ao frear cabrando)
+    const tiltMax = this.tocou ? 0
+      : (ctx.abertAsa > 0.5 && ctx.V_ar > 8 ? cA.inclinacao_max_asa_rad : cA.inclinacao_max_rad);
     const ang = Math.acos(clamp(by[1], -1, 1));
     if (ang > tiltMax) {
       const hz = Math.hypot(by[0], by[2]);

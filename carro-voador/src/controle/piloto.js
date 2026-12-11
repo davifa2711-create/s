@@ -133,7 +133,7 @@ export class PilotoAutomatico {
     if (!FASES_SEM_PERDA.has(m.tipo)) m.perda_altitude_max_m = Math.max(m.perda_altitude_max_m, this.f.alt0 - alt);
     // α máximo: só em voo à frente com asa aberta (em pairar com vento o α não tem sentido)
     if (FASES_FRENTE.has(m.tipo) && (tele.V_ar_m_s ?? 0) > 8 && (tele.abertura_asa ?? 0) > 0.5) {
-      if ((tele.V_ar_m_s ?? 0) > CONFIG_PILOTO.V_alfa_metrica_m_s) m.alfa_max_rad = Math.max(m.alfa_max_rad, tele.alfa_rad ?? 0);
+      if ((tele.V_ar_m_s ?? 0) > this.cfg.V_alfa_metrica_m_s) m.alfa_max_rad = Math.max(m.alfa_max_rad, tele.alfa_rad ?? 0);
     }
   }
 
