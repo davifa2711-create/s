@@ -276,7 +276,14 @@ export function rodarCaso11(projeto, caso, vento, semente) {
   const altP = 10, altC = 60;
   const col = criarColetor();
   const sim = criarSimulacao({ projeto, carga: caso.carga, semente, vento, fases: fasesMissao11(V, altP, altC) });
-  sim.rodar(700, col.aoPasso);
+  // para se uma fase (exceto o cruzeiro) passar de 200 s: piloto preso (ex.: subida sem potência, carro de volta ao chão)
+  let travado = null, faseT = null, t0F = 0;
+  sim.rodar(700, (t) => {
+    if (col.aoPasso(t) === false) return false;
+    if (t.fase !== faseT) { faseT = t.fase; t0F = t.t_s; }
+    if (t.fase !== 'cruzeiro' && t.t_s - t0F > 200) { travado = `${t.fase} por > 200 s (h_agl ${t.h_agl_m.toFixed(1)} m)`; return false; }
+    return true;
+  });
   const abortou = sim.piloto.faseAtual === 'abortado';
   const out = {
     massa_kg: r1(mi.massa_kg), cg_O_m: mi.cg_O_m.map(r3),
@@ -284,11 +291,11 @@ export function rodarCaso11(projeto, caso, vento, semente) {
     decolou: !abortou, pairar: resumoPairar(col.fases.pairar, projeto, altP),
     transicao_cruzeiro: resumoTransicao(col.fases.transicao_cruzeiro), cruzeiro: resumoCruzeiro(col.fases.cruzeiro, projeto),
     transicao_pairar: resumoTransicao(col.fases.transicao_pairar), pouso: abortou ? null : resumoPouso(sim),
-    energia_total_kWh: r3(sim.tele.bateria.energia_usada_kWh),
+    energia_total_kWh: r3(sim.tele.bateria.energia_usada_kWh), piloto_travado: travado,
   };
   const bugs = [...col.bugs];
   let simRegistro = sim;
-  if (abortou) {
+  if (!col.fases.pairar) {
     // Variante A: pairar 30 s partindo do ar (CG a 10 m) com a bateria real, depois pousar.
     const cA = criarColetor();
     const sA = criarSimulacao({ projeto, carga: caso.carga, semente, vento, estadoInicial: { pairando: 9 - mi.cg_O_m[1] },
@@ -297,6 +304,8 @@ export function rodarCaso11(projeto, caso, vento, semente) {
     out.variante_pairar_do_ar = { pairar: resumoPairar(cA.fases.pairar, projeto, altP), pouso: resumoPouso(sA) };
     bugs.push(...cA.bugs);
     simRegistro = sA;
+  }
+  if (!col.fases.cruzeiro) {
     // Variante B: cruzeiro de 3 km iniciado no ar a 60 m, asa aberta e rotores a 90°.
     const cB = criarColetor();
     const sB = criarSimulacao({ projeto, carga: caso.carga, semente, vento,
@@ -320,6 +329,7 @@ function avaliar11(o, me) {
   const po = o.pouso ?? o.variante_cruzeiro_do_ar?.pouso;
   const falhas = [];
   if (!o.decolou) falhas.push('decolagem vertical abortada (bateria)');
+  if (o.piloto_travado) falhas.push(`piloto preso na fase ${o.piloto_travado}`);
   if (!pa) falhas.push('sem pairar');
   else {
     if (pa.perda_altitude_max_m > C.perda_alt_pairar_max_m) falhas.push(`perdeu ${pa.perda_altitude_max_m} m pairando`);
@@ -394,7 +404,8 @@ export function executarTeste11(projeto, { ventos = VENTOS, casos = CASOS_CARGA,
         criterio: 'Todos os itens de "esperado" atendidos na missão completa (decolando do solo).',
         graficos: graf,
         observacoes: (falhas.length ? 'Falhas: ' + falhas.join('; ') + '. ' : '')
-          + (out.decolou ? '' : 'Piloto abortou a decolagem; pairar e cruzeiro medidos em variantes partindo do ar (bateria real). ')
+          + (out.decolou ? '' : 'Piloto abortou a decolagem. ')
+          + (out.variante_pairar_do_ar || out.variante_cruzeiro_do_ar ? `Medido em variante partindo do ar (bateria real): ${[out.variante_pairar_do_ar && 'pairar', out.variante_cruzeiro_do_ar && 'cruzeiro/pouso'].filter(Boolean).join(', ')}. ` : '')
           + 'Margem estática pela aerodinâmica (sem rotores).',
         semente,
       });

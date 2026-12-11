@@ -281,6 +281,7 @@ export class Simulacao {
           T_N: r?.T_N ?? 0, P_eixo_W: r?.P_eixo_W ?? 0, P_eletrica_W: r?.P_eletrica_W ?? 0,
           delta_rad: rot.delta_rad ?? 0, Omega_rad_s: r?.Omega_rad_s ?? 0, v_induzida_m_s: r?.v_induzida_m_s ?? 0,
           saturado: !!r?.saturado, falho: !!rot.falho, abertura_braco: rot.abertura_braco ?? 0,
+          fracao_potencia: rot.fracao_potencia ?? (rot.falho ? 0 : 1), T_max_N: r?.T_max_N,
         };
       }),
       aero: {
