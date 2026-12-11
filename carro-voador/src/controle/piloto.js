@@ -4,7 +4,7 @@
 // Convenções: altitude_m das fases na escala de tele.altitude_m (CG). rumo_rad na convenção de ψ
 // (0 = +X do mundo, > 0 para a esquerda). Distâncias em m, velocidades em m/s, tempos em s.
 
-import { sub, dot, qToEuler } from '../util/vetor.js';
+import { sub, dot, qToEuler, clamp } from '../util/vetor.js';
 import { ControladorVoo, mesclar } from './controlador.js';
 
 export const CONFIG_PILOTO = {
@@ -35,7 +35,13 @@ export const CONFIG_PILOTO = {
   emerg_freio_max: 0.1,          // [-] freio máximo na rolagem em alta velocidade (frear forte com vento cruzado e
                                  // corpo direcionalmente instável faz o veículo rodar: cavalo-de-pau)
   emerg_V_freio_total_m_s: 15,   // [m/s] abaixo desta velocidade de solo o freio é liberado por completo
-  fator_esteira_pairar: 1.12,    // [-] empuxo de pairar / peso (esteira dos rotores empurra o corpo para baixo ~10 %)
+  // estimativa da potência de pairar: valor inicial pela geometria (fração dos discos sobre a carroceria →
+  // esteira empurrando o corpo para baixo) e correção por medida em voo (pairar parado, longe do chão)
+  k_esteira_corpo: 0.38,         // [-] força da esteira no corpo / (fração de disco sobre o corpo · empuxo)
+                                 // (calibrado no projeto original: ~10 % do peso com 28 % de sobreposição)
+  tau_medida_pairar_s: 5,        // [s] constante da média móvel da razão P_medida/P_modelo
+  t_min_medida_pairar_s: 3,      // [s] tempo mínimo medido para confiar na correção
+  h_min_medida_pairar_m: 3,      // [m] altura mínima das rodas (sem efeito solo) para medir
   margem_potencia_pairar: 0.97,  // [-] pairar só é tentado se P_estimada < margem·P_disponível da bateria
   margem_energia_pairar: 0.9,    // [-] idem para a energia restante (descida pairando + frenagem)
   vz_pousar_energia_m_s: 2.5,    // [m/s] razão de descida média suposta na estimativa de energia
@@ -162,14 +168,62 @@ export class PilotoAutomatico {
     this._proximaFase(tele);
   }
 
-  /** Potência elétrica estimada para pairar [W]: 4·T^1,5/(√(2ρA)·FM·η) + auxiliares, T = k_esteira·m·g/4. */
-  _potenciaPairarEstimada(tele) {
+  /** Fração da área dos discos sobre a planta da carroceria (retângulo comprimento × largura) [-]. */
+  _fracaoDiscoSobreCorpo() {
+    if (this._fracDisco !== undefined) return this._fracDisco;
+    const pr = this.projeto.rotores, G = this.projeto.geometria || {};
+    const R = pr.diametro_m / 2, hz = (G.largura_m ?? 0) / 2, hx = (G.comprimento_m ?? 0) / 2;
+    // segmento circular além de uma reta a distância d do centro (d < 0: mais da metade) [fração do disco]
+    const seg = (d) => {
+      const u = clamp(d / R, -1, 1);
+      return (Math.acos(u) - u * Math.sqrt(1 - u * u)) / Math.PI;
+    };
+    let soma = 0;
+    for (const p of pr.posicoes_m) {
+      // sobreposição ≈ produto das frações dentro de |z| ≤ hz e de |x| ≤ hx (aprox. separável)
+      const fz = clamp(seg(Math.abs(p[2]) - hz) - seg(Math.abs(p[2]) + hz), 0, 1);
+      const fx = clamp(seg(Math.abs(p[0]) - hx) - seg(Math.abs(p[0]) + hx), 0, 1);
+      soma += fz * fx;
+    }
+    this._fracDisco = soma / pr.posicoes_m.length;
+    return this._fracDisco;
+  }
+
+  /** Potência elétrica de pairar pelo modelo [W] (teoria do momento; empuxo = peso/(1 − k·fração)). */
+  _potenciaPairarModelo(tele) {
     const pr = this.projeto.rotores, c = this.cfg;
     const rho = tele.rho ?? this.projeto.constantes.rho0;
     const A = Math.PI * (pr.diametro_m / 2) ** 2; // [m²]
-    const T = c.fator_esteira_pairar * this.mi.massa_kg * this.projeto.constantes.g / pr.numero; // [N] por rotor
+    const fator = 1 / Math.max(0.5, 1 - c.k_esteira_corpo * this._fracaoDiscoSobreCorpo());
+    const m = tele.massa_kg ?? this.mi.massa_kg;
+    const T = fator * m * this.projeto.constantes.g / pr.numero; // [N] por rotor
     const Peixo = Math.pow(T, 1.5) / Math.sqrt(2 * rho * A) / pr.figura_merito; // [W]
-    return pr.numero * Peixo / pr.eta_motor_inversor_pico + (this.projeto.bateria.P_auxiliares_W ?? 0);
+    return pr.numero * Peixo / pr.eta_motor_inversor_pico; // [W] elétrica dos rotores
+  }
+
+  /** Atualiza a correção medida: razão P_rotores_medida / P_modelo em pairar parado (média móvel). */
+  _medirPairar(dt, tele) {
+    const c = this.cfg;
+    const Pmed = tele.P_rotores_eletrica_W;
+    if (!(Pmed > 0) || !(dt > 0)) return;
+    const Vsolo = tele.V_solo_m_s ?? Math.hypot(tele.vel_m_s[0], tele.vel_m_s[2]);
+    const vz = tele.vz_m_s ?? tele.vel_m_s[1];
+    const parado = Vsolo < 0.5 && Math.abs(vz) < 0.3 && (tele.V_ar_m_s ?? 0) < 4
+      && (tele.h_rodas_m ?? 0) > c.h_min_medida_pairar_m && !(tele.rodas?.no_chao || tele.rodas?.tocando)
+      && !(tele.rotores || []).some((r) => r.falho || r.saturado) && !tele.bateria?.limitada
+      && (tele.rotores || []).every((r) => Math.abs(r.delta_rad ?? 0) < 0.2);
+    if (!parado) return;
+    const r = Pmed / this._potenciaPairarModelo(tele);
+    if (this._razaoPairar === undefined) { this._razaoPairar = r; this._tMedPairar = 0; }
+    this._razaoPairar += (r - this._razaoPairar) * Math.min(1, dt / c.tau_medida_pairar_s);
+    this._tMedPairar += dt;
+  }
+
+  /** Potência elétrica estimada para pairar [W]: modelo (geometria) corrigido pela medida em voo + auxiliares. */
+  _potenciaPairarEstimada(tele) {
+    const c = this.cfg;
+    const corr = this._tMedPairar >= c.t_min_medida_pairar_s ? this._razaoPairar : 1;
+    return this._potenciaPairarModelo(tele) * corr + (this.projeto.bateria.P_auxiliares_W ?? 0);
   }
 
   _medir(dt, tele) {
@@ -213,6 +267,7 @@ export class PilotoAutomatico {
         this._proximaFase(tele);
       }
     }
+    this._medirPairar(tele.t_s - (this._tAnt ?? tele.t_s), tele);
     this._tAnt = tele.t_s;
     if (tele.aero?.estolada && (tele.V_ar_m_s ?? 0) > this.cfg.V_alfa_metrica_m_s && !this.f?.avisoEstol) {
       if (this.f) this.f.avisoEstol = true;
