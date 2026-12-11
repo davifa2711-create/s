@@ -450,7 +450,11 @@ export class PilotoAutomatico {
           this.metricas[this.metricas.length - 1].v_toque_m_s = vt;
           this._evento(`Toque no solo: v = ${vt.toFixed(2)} m/s`);
         }
-        if (F.tocou && this.t - F.tToque > this.controlador.cfg.pouso.tempo_corte_s + c.t_pos_toque_s) {
+        // termina depois do corte gradual do empuxo (que só começa com as 4 rodas apoiadas) + espera
+        const cPo = this.controlador.cfg.pouso;
+        if (F.tocou && this.controlador.corteConcluido && F.tCorte === undefined) F.tCorte = this.t;
+        if (F.tocou && ((F.tCorte !== undefined && this.t - F.tCorte > c.t_pos_toque_s)
+          || this.t - F.tToque > cPo.t_max_espera_apoio_s + cPo.tempo_corte_s + c.t_pos_toque_s + 1)) {
           F.terminou = true;
           return { modo: 'solo' };
         }

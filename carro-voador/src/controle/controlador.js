@@ -56,6 +56,8 @@ export const CONFIG_CONTROLE = {
   atitude: {
     inclinacao_max_rad: 0.35,          // [rad] inclinação máxima do corpo em pairar (≈ 20°)
     inclinacao_max_asa_rad: 0.17, // [rad] idem com a asa aberta e V_ar > 8 m/s
+    alfa_lim_pairar_rad: 0.15,    // [rad] α máximo admitido pela lei de pairar com asa aberta (cabrar para frear)
+    V_lim_alfa_pairar_m_s: 8,     // [m/s] componente frontal do vento relativo a partir da qual o limite age
     Kp_1_s: [4.5, 1.6, 4.5],           // [1/s] pairar
     Kp_frente_1_s: [3.0, 1.5, 3.0],    // [1/s] voo à frente (mistura por σ)
     omega_max_rad_s: [0.9, 0.4, 0.8],  // [rad/s]
@@ -66,6 +68,7 @@ export const CONFIG_CONTROLE = {
     Ki_1_s2: [2.5, 0.8, 2.5],       // [1/s²]
     alfa_max_rad_s2: [2.0, 1.2, 2.0], // [rad/s²] limite da aceleração angular pedida (evita pedir momento impossível)
     i_max_Nm: [2500, 2000, 3500],   // [N·m]
+    frac_integrar_alfa: 0.5,        // [-] só integra se |Kp·erro de ω| < fração·alfa_max (anti-windup em transitório)
     limiar_residuo_Nm: 150,         // [N·m] resíduo da alocação acima do qual o integrador do eixo congela
     // [N·m/(rad·Pa)] dM_guinada/dβ por pressão dinâmica (medido na planta real: +14 000 N·m/rad a 55,6 m/s,
     // q ≈ 1855 Pa → o veículo é direcionalmente INSTÁVEL; a pré-alimentação cancela a maior parte)
@@ -133,7 +136,9 @@ export const CONFIG_CONTROLE = {
                           // na planta real ~0,5 m/s² com 110 kW por rotor e a esteira empurrando o corpo para baixo)
     a_inicio_m_s2: 1.0,   // [m/s²] rampa da velocidade de descida no início do pouso
     v_toque_m_s: 0.35,    // [m/s] velocidade de descida mínima (toque)
-    tempo_corte_s: 1.2,   // [s] rampa de corte do empuxo após o toque
+    tempo_corte_s: 1.5,   // [s] rampa (cosseno) de corte do empuxo depois das 4 rodas apoiadas
+    limiar_apoio_frac: 0.08, // [-] roda "carregada" se força normal > fração·m·g/4
+    t_max_espera_apoio_s: 2.5, // [s] corta mesmo sem as 4 rodas carregadas depois deste tempo do 1º toque
   },
   // --- estrada ---
   estrada: {
@@ -571,7 +576,8 @@ export class ControladorVoo {
     this.posMem = null;         // [m] posição de espera
     this.rumoMem = null;        // [rad]
     this.modoAnt = null;
-    this.tocou = false; this.t_toque = 0; this.t_inicioPouso = 0;
+    this.tocou = false; this.t_toque = 0; this.t_inicioPouso = 0; this.t_apoio = null;
+    this.corteConcluido = false; // [-] corte de empuxo do pouso terminado (lido pelo piloto)
     this.residuoAnt = [0, 0, 0, 0, 0];
     this.TmaxAdapt = [null, null, null, null];
     this.bracoCmd = null; this.asaCmd = null;
@@ -654,7 +660,7 @@ export class ControladorVoo {
     if (novo === 'solo' || novo === 'estrada') {
       this.iAcc = [0, 0, 0]; this.iTaxa = [0, 0, 0]; this.dAlfaInt = 0; this.iEstrada = 0;
     }
-    if (novo === 'pouso') { this.tocou = false; this.t_inicioPouso = this.t; }
+    if (novo === 'pouso') { this.tocou = false; this.t_inicioPouso = this.t; this.t_apoio = null; this.corteConcluido = false; }
     if (novo === 'transicao' || novo === 'cruzeiro') {
       if (antigo !== 'transicao' && antigo !== 'cruzeiro') { this.Vref = null; this.psiArFilt = null; }
     }
@@ -742,11 +748,22 @@ export class ControladorVoo {
       vc[1] = -Math.min(vzProg, vRampa + cPo.v_toque_m_s, Math.sqrt(cPo.v_toque_m_s ** 2 + 2 * cPo.a_arredondamento_m_s2 * h),
         Math.max(cPo.v_toque_m_s, cPo.K_h_1_s * h));
       if (!this.tocou && tele.rodas && (tele.rodas.tocando || tele.rodas.no_chao)) {
-        this.tocou = true; this.t_toque = this.t;
+        this.tocou = true; this.t_toque = this.t; this.t_apoio = null;
       }
       if (this.tocou) {
-        fatorCorte = clamp(1 - (this.t - this.t_toque) / cPo.tempo_corte_s, 0, 1);
-        if (fatorCorte <= 0) return { solo: true };
+        // o empuxo só começa a ser cortado com as 4 rodas carregadas (forcas_normais_N); até lá o veículo
+        // continua nivelado (inclinação máx. 0) descendo devagar sobre as rodas que faltam. Sem o dado de
+        // forças normais, ou se uma roda não carrega em t_max_espera_apoio_s, corta assim mesmo.
+        const Fn = tele.rodas?.forcas_normais_N;
+        const limiar = cPo.limiar_apoio_frac * m * g / 4; // [N] por roda
+        const apoiado = !Array.isArray(Fn) || Fn.length < 4 || Fn.every((f) => f > limiar);
+        if (this.t_apoio === null && (apoiado || this.t - this.t_toque > cPo.t_max_espera_apoio_s)) this.t_apoio = this.t;
+        if (this.t_apoio !== null) {
+          // rampa suave (cosseno): sem degrau de empuxo no início nem no fim do corte
+          const x = clamp((this.t - this.t_apoio) / cPo.tempo_corte_s, 0, 1);
+          fatorCorte = 0.5 * (1 + Math.cos(Math.PI * x));
+          if (x >= 1) { this.corteConcluido = true; return { solo: true }; }
+        }
       }
     }
 
@@ -787,8 +804,9 @@ export class ControladorVoo {
     // eixo y desejado com limite de inclinação
     let by = normalize(Fw);
     // asa aberta com vento relativo: inclinação menor (evita α alto/estol da asa ao frear cabrando)
-    const tiltMax = this.tocou ? 0
-      : (ctx.abertAsa > 0.5 && ctx.V_ar > 8 ? cA.inclinacao_max_asa_rad : cA.inclinacao_max_rad);
+    // (mistura contínua entre 4 e 8 m/s: um salto do limite fazia o veículo cabrar de repente ao frear)
+    const wTilt = ctx.abertAsa > 0.5 ? clamp((ctx.V_ar - 4) / 4, 0, 1) : 0;
+    const tiltMax = this.tocou ? 0 : lerp(cA.inclinacao_max_rad, cA.inclinacao_max_asa_rad, wTilt);
     const ang = Math.acos(clamp(by[1], -1, 1));
     if (ang > tiltMax) {
       const hz = Math.hypot(by[0], by[2]);
@@ -796,6 +814,20 @@ export class ControladorVoo {
       by = [by[0] * s, Math.cos(tiltMax), by[2] * s];
     }
     const xc = [Math.cos(psiDes), 0, -Math.sin(psiDes)];
+    // asa aberta com escoamento frontal: limita a arfagem cabrada para que α não passe de alfa_lim_pairar
+    // (ao trocar da lei de voo à frente para esta, frear cabrando estolava a asa com vento forte)
+    if (!this.tocou && ctx.abertAsa > 0.5 && ctx.u[0] > 0.5 * cA.V_lim_alfa_pairar_m_s) {
+      const alfa = tele.alfa_rad ?? Math.atan2(-ctx.u[1], ctx.u[0]);
+      // abaixo de V_lim o limite relaxa continuamente (+0,5 rad em 0,5·V_lim): sem salto de referência
+      const relax = 0.5 * clamp(1 - (ctx.u[0] - 0.5 * cA.V_lim_alfa_pairar_m_s) / (0.5 * cA.V_lim_alfa_pairar_m_s), 0, 1);
+      const thMax = ctx.euler.theta + (cA.alfa_lim_pairar_rad + relax - alfa); // [rad]
+      const bx0 = dot(by, xc);
+      const thBy = Math.atan2(-bx0, by[1]); // [rad] arfagem cabrada pedida
+      if (thBy > thMax) {
+        const n = normalize(sub(by, scale(xc, bx0)));
+        by = sub(scale(n, Math.cos(thMax)), scale(xc, Math.sin(thMax)));
+      }
+    }
     const bz = normalize(cross(xc, by));
     const bx = cross(by, bz);
     const qDes = quatDeMatriz([[bx[0], by[0], bz[0]], [bx[1], by[1], bz[1]], [bx[2], by[2], bz[2]]]);
@@ -970,7 +1002,10 @@ export class ControladorVoo {
       const di = cT.Ki_1_s2[k] * this.Idiag[k] * ew[k] * dt;
       const resid = Math.abs(this.residuoAnt[2 + k]) > cT.limiar_residuo_Nm;
       const reduz = Math.sign(di) !== Math.sign(this.iTaxa[k]);
+      // integração condicional: com a malha de taxa saturada (erro grande, transitório) o integrador não acumula
+      const satTaxa = Math.abs(cT.Kp_1_s[k] * ew[k]) > cT.frac_integrar_alfa * cT.alfa_max_rad_s2[k];
       if (lei.congelarTaxa) this.iTaxa[k] *= 0.98;
+      else if (satTaxa && !reduz) { /* congela */ }
       else if ((!resid && !ctx.algumSat) || reduz) this.iTaxa[k] = clamp(this.iTaxa[k] + di, -cT.i_max_Nm[k], cT.i_max_Nm[k]);
     }
     const Iw = [0, 1, 2].map((k) => this.I[k][0] * w[0] + this.I[k][1] * w[1] + this.I[k][2] * w[2]);
