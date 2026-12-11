@@ -182,7 +182,7 @@ O motor fica em 110 kW: o rotor maior compensa os +82 kg.
 
 | Grandeza | Antes | Depois |
 |---|---:|---:|
-| 0–100 km/h | 7,86 s | **8,07 s** (com 1250 N·m; com 1100 N·m e +82 kg seria ≈ 8,4 s) |
+| 0–100 km/h | 7,86 s | **8,07 s** (com 1250 N·m; medido com 1100 N·m na massa nova: 8,34 s) |
 | Consumo só das rodas | 154 Wh/km | **130 Wh/km** (Cd menor) |
 | Autonomia de referência | 250 km | 337 km |
 
@@ -224,7 +224,7 @@ valor do enunciado. 250 Wh/kg no nível do pacote é o estado da arte de 2025–
 | Cd 0,30 e extras 0,06 | 1303,2 | 58,5 | 110 | |
 | D = 2,2 m | 1327,5 | 61 | 125 | Pairar 387 kW |
 | V = 47,5 m/s | 1267,1 | 53,5 | 105 | 1,34·V_estol |
-| Torque de roda 1100 N·m | 1263,7 | 54 | 105 | 0–100 ≈ 8,4 s. O salto vem dos degraus de 5 kW e 0,5 kWh. |
+| Torque de roda 1100 N·m | 1263,7 | 54 | 105 | 0–100 de 8,34 s. O salto vem dos degraus de 5 kW e 0,5 kWh. |
 
 ## Missão com o piloto automático (`src/controle/piloto.js` atual)
 
