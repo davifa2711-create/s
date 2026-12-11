@@ -2,29 +2,29 @@
   "agente": 17,
   "semente": 20261211,
   "versao_projeto": "corrigido",
-  "data": "2026-12-11T19:16:19.164Z",
-  "cpu_s": 678.5,
+  "data": "2026-12-11T19:56:04.965Z",
+  "cpu_s": 830.3,
   "resumo": {
     "V_max_alcance_ar_m_s": 42.5,
     "V_max_autonomia_ar_m_s": 40,
     "Wh_km_min_ar": 590.3,
-    "alcance_missao_reserva20_Vopt_km": 35.08,
-    "alcance_missao_reserva20_200kmh_km": 30.06,
+    "alcance_missao_reserva20_Vopt_km": 43.85,
+    "alcance_missao_reserva20_200kmh_km": 37.96,
     "missao_medida_ou_estimada": "medida",
-    "alcance_missao_soc_minimo_Vopt_km": 49.98,
-    "alcance_missao_soc0_Vopt_km": 58.24,
+    "alcance_missao_soc_minimo_Vopt_km": 58.75,
+    "alcance_missao_soc0_Vopt_km": 66.99,
     "cruzeiro_puro_ar_ate_soc_minimo_km": [
       {
         "V_m_s": 42.5,
-        "rodado_km": 75.19,
-        "ate_parar_km": 83.36,
-        "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro"
+        "rodado_km": null,
+        "ate_parar_km": 74.85,
+        "motivo": "perdeu > 30 m de altitude"
       },
       {
         "V_m_s": 55.56,
-        "rodado_km": 63.95,
-        "ate_parar_km": 70.6,
-        "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro"
+        "rodado_km": null,
+        "ate_parar_km": 63.88,
+        "motivo": "perdeu > 30 m de altitude"
       }
     ],
     "estrada_Vopt_kmh": 40,
@@ -182,40 +182,40 @@
             "V_m_s": 50,
             "V_kmh": 180,
             "vento": "calmo",
-            "Wh_km_terminal": 631.8,
-            "Wh_km_quimico": 637.5,
-            "P_media_kW": 113.7,
+            "Wh_km_terminal": 631.2,
+            "Wh_km_quimico": 636.9,
+            "P_media_kW": 113.6,
             "V_ar_media_m_s": 50,
             "V_solo_media_m_s": 50,
-            "delta_medio_graus": 94.9,
-            "CL_medio": 0.728,
-            "alfa_medio_graus": 4.48,
-            "arrasto_medio_N": 1628,
+            "delta_medio_graus": 94.8,
+            "CL_medio": 0.725,
+            "alfa_medio_graus": 4.44,
+            "arrasto_medio_N": 1626,
             "distancia_medida_km": 4,
             "alcance_cruzeiro_puro_previsto_km": {
               "ate_soc_minimo": 70.3,
               "ate_soc_0": 78.1
             },
             "ok": true,
-            "max_desvio_alt_m": 0.01
+            "max_desvio_alt_m": 0
           },
           {
             "V_m_s": 55,
             "V_kmh": 198,
             "vento": "calmo",
-            "Wh_km_terminal": 684.5,
-            "Wh_km_quimico": 691.9,
-            "P_media_kW": 135.5,
+            "Wh_km_terminal": 683.9,
+            "Wh_km_quimico": 691.3,
+            "P_media_kW": 135.4,
             "V_ar_media_m_s": 55,
             "V_solo_media_m_s": 55,
-            "delta_medio_graus": 93.3,
-            "CL_medio": 0.608,
-            "alfa_medio_graus": 2.91,
-            "arrasto_medio_N": 1766,
+            "delta_medio_graus": 93.1,
+            "CL_medio": 0.604,
+            "alfa_medio_graus": 2.86,
+            "arrasto_medio_N": 1764,
             "distancia_medida_km": 4,
             "alcance_cruzeiro_puro_previsto_km": {
-              "ate_soc_minimo": 64.7,
-              "ate_soc_0": 71.9
+              "ate_soc_minimo": 64.8,
+              "ate_soc_0": 72
             },
             "ok": true,
             "max_desvio_alt_m": 0.01
@@ -229,7 +229,7 @@
             "P_media_kW": 162.2,
             "V_ar_media_m_s": 60,
             "V_solo_media_m_s": 60,
-            "delta_medio_graus": 91.8,
+            "delta_medio_graus": 91.9,
             "CL_medio": 0.513,
             "alfa_medio_graus": 1.68,
             "arrasto_medio_N": 1947,
@@ -281,7 +281,7 @@
         "resultados/corrigido/a17_ar_potencia_V.svg",
         "resultados/corrigido/a17_alcance_V.svg"
       ],
-      "observacoes": "Mínimo Wh/km em 42.5 m/s (153 km/h): 590.3 Wh/km; mínima potência em 40 m/s: 85.1 kW. Abaixo de ~40 m/s os rotores voltam a inclinar para cima (δ médio 18.7° a 35 m/s) e passam a sustentar parte do peso — o consumo sobe rápido. A 200 km/h: 684.5 Wh/km a 55 m/s vs referência 400 Wh/km (80 kW).",
+      "observacoes": "Mínimo Wh/km em 42.5 m/s (153 km/h): 590.3 Wh/km; mínima potência em 40 m/s: 85.1 kW. Abaixo de ~40 m/s os rotores voltam a inclinar para cima (δ médio 18.7° a 35 m/s) e passam a sustentar parte do peso — o consumo sobe rápido. A 200 km/h: 683.9 Wh/km a 55 m/s vs referência 400 Wh/km (80 kW).",
       "semente": 20261211
     },
     {
@@ -361,7 +361,7 @@
           },
           {
             "vento": "lateral 10 m/s + turbulência moderada",
-            "Wh_km_terminal": 571.6,
+            "Wh_km_terminal": 571.5,
             "Wh_km_quimico": 576.5,
             "P_media_kW": 87.1,
             "V_solo_media_m_s": 42.34,
@@ -372,7 +372,7 @@
             "diag": {
               "nan": false,
               "dano": false,
-              "max_phi_graus": 3.3,
+              "max_phi_graus": 3.23,
               "max_desvio_alt_m": 0.48,
               "limitado_s": 0
             }
@@ -381,13 +381,13 @@
         "V_55.56_m_s": [
           {
             "vento": "calmo",
-            "Wh_km_terminal": 691.3,
-            "Wh_km_quimico": 698.9,
-            "P_media_kW": 138.3,
+            "Wh_km_terminal": 690.7,
+            "Wh_km_quimico": 698.3,
+            "P_media_kW": 138.1,
             "V_solo_media_m_s": 55.56,
             "alcance_cruzeiro_puro_previsto_km": {
               "ate_soc_minimo": 64.1,
-              "ate_soc_0": 71.2
+              "ate_soc_0": 71.3
             },
             "diag": {
               "nan": false,
@@ -417,8 +417,8 @@
           },
           {
             "vento": "lateral 10 m/s + turbulência moderada",
-            "Wh_km_terminal": 676.6,
-            "Wh_km_quimico": 685,
+            "Wh_km_terminal": 676.5,
+            "Wh_km_quimico": 684.9,
             "P_media_kW": 136,
             "V_solo_media_m_s": 55.83,
             "alcance_cruzeiro_puro_previsto_km": {
@@ -428,7 +428,7 @@
             "diag": {
               "nan": false,
               "dano": false,
-              "max_phi_graus": 3.15,
+              "max_phi_graus": 3.02,
               "max_desvio_alt_m": 0.66,
               "limitado_s": 0
             }
@@ -458,15 +458,15 @@
         {
           "V_m_s": 42.5,
           "V_kmh": 153,
-          "ate_soc_minimo_km": 75.19,
-          "P_disponivel_em_soc_minimo_kW": 390.3,
-          "ate_parar_km": 83.36,
-          "t_s": 1961.5,
-          "soc_final": 0.0008,
-          "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro",
-          "P_disponivel_final_kW": 76.3,
-          "V_terminal_final_V": 556.8,
-          "T_bateria_final_C": 21,
+          "ate_soc_minimo_km": null,
+          "P_disponivel_em_soc_minimo_kW": null,
+          "ate_parar_km": 74.85,
+          "t_s": 1760.8,
+          "soc_final": 0.1062,
+          "motivo": "perdeu > 30 m de altitude",
+          "P_disponivel_final_kW": 392.2,
+          "V_terminal_final_V": 646.4,
+          "T_bateria_final_C": 20.4,
           "Wh_km_terminal": 590.3,
           "previsto_pela_energia_km": {
             "ate_soc_minimo": 75.3,
@@ -476,33 +476,33 @@
             "nan": false,
             "dano": false,
             "max_phi_graus": 0,
-            "max_desvio_alt_m": 0.1,
-            "limitado_s": 5
+            "max_desvio_alt_m": 30.01,
+            "limitado_s": 0
           }
         },
         {
           "V_m_s": 55.56,
           "V_kmh": 200,
-          "ate_soc_minimo_km": 63.95,
-          "P_disponivel_em_soc_minimo_kW": 392.6,
-          "ate_parar_km": 70.6,
-          "t_s": 1270.9,
-          "soc_final": 0.005,
-          "motivo": "potência limitada pela bateria por > 5 s (V_corte/corrente): não sustenta o cruzeiro",
-          "P_disponivel_final_kW": 111.9,
-          "V_terminal_final_V": 556.8,
-          "T_bateria_final_C": 25.1,
-          "Wh_km_terminal": 691.3,
+          "ate_soc_minimo_km": null,
+          "P_disponivel_em_soc_minimo_kW": null,
+          "ate_parar_km": 63.88,
+          "t_s": 1150.7,
+          "soc_final": 0.108,
+          "motivo": "perdeu > 30 m de altitude",
+          "P_disponivel_final_kW": 394.9,
+          "V_terminal_final_V": 650,
+          "T_bateria_final_C": 24,
+          "Wh_km_terminal": 690.7,
           "previsto_pela_energia_km": {
             "ate_soc_minimo": 64.1,
-            "ate_soc_0": 71.2
+            "ate_soc_0": 71.3
           },
           "diag": {
             "nan": false,
             "dano": false,
-            "max_phi_graus": 0,
-            "max_desvio_alt_m": 0.02,
-            "limitado_s": 5.03
+            "max_phi_graus": 0.01,
+            "max_desvio_alt_m": 30.01,
+            "limitado_s": 0
           }
         }
       ],
@@ -566,19 +566,19 @@
           "vento": "calmo",
           "concluida": true,
           "fase_final": "concluido",
-          "alcance_km": 4.53,
+          "alcance_km": 4.52,
           "distancia_cruzeiro_km": 3,
-          "energia_subida_kWh": 6.343,
-          "energia_descida_kWh": 9.351,
+          "energia_subida_kWh": 6.342,
+          "energia_descida_kWh": 4.682,
           "distancia_subida_km": 0.595,
-          "distancia_descida_km": 0.93,
-          "energia_cruzeiro_kWh": 1.796,
-          "tempo_total_s": 263.4,
-          "soc_final": 0.6026,
+          "distancia_descida_km": 0.928,
+          "energia_cruzeiro_kWh": 1.501,
+          "tempo_total_s": 217,
+          "soc_final": 0.6895,
           "energia_util_inicial_kWh": 44.794,
-          "energia_restante_util_kWh": 27.301,
-          "energia_restante_ate_soc0_kWh": 32.265,
-          "reserva_restante_fracao_da_util": 0.609,
+          "energia_restante_util_kWh": 32.268,
+          "energia_restante_ate_soc0_kWh": 37.232,
+          "reserva_restante_fracao_da_util": 0.72,
           "v_toque_m_s": 0.29,
           "dano": false,
           "eventos_criticos": [],
@@ -596,18 +596,18 @@
             "decolar": {
               "tempo_s": 8.7,
               "energia_quimica_kWh": 0.864,
-              "energia_terminal_kWh": 0.84,
+              "energia_terminal_kWh": 0.839,
               "distancia_km": 0,
-              "P_pico_kW": 471,
-              "limitado_s": 0.4
+              "P_pico_kW": 469,
+              "limitado_s": 0
             },
             "subir": {
               "tempo_s": 24,
-              "energia_quimica_kWh": 2.584,
+              "energia_quimica_kWh": 2.583,
               "energia_terminal_kWh": 2.506,
               "distancia_km": 0,
-              "P_pico_kW": 469,
-              "limitado_s": 2.3
+              "P_pico_kW": 466,
+              "limitado_s": 0
             },
             "transicao_cruzeiro": {
               "tempo_s": 36.4,
@@ -619,24 +619,24 @@
             },
             "cruzeiro": {
               "tempo_s": 70.2,
-              "energia_quimica_kWh": 1.796,
-              "energia_terminal_kWh": 1.783,
+              "energia_quimica_kWh": 1.501,
+              "energia_terminal_kWh": 1.491,
               "distancia_km": 3,
               "P_pico_kW": 192,
               "limitado_s": 0
             },
             "transicao_pairar": {
-              "tempo_s": 39.7,
-              "energia_quimica_kWh": 1.711,
-              "energia_terminal_kWh": 1.678,
-              "distancia_km": 0.93,
-              "P_pico_kW": 363,
+              "tempo_s": 39.1,
+              "energia_quimica_kWh": 1.639,
+              "energia_terminal_kWh": 1.607,
+              "distancia_km": 0.928,
+              "P_pico_kW": 354,
               "limitado_s": 0
             },
             "pousar": {
-              "tempo_s": 78.4,
-              "energia_quimica_kWh": 7.64,
-              "energia_terminal_kWh": 7.416,
+              "tempo_s": 32.7,
+              "energia_quimica_kWh": 3.043,
+              "energia_terminal_kWh": 2.956,
               "distancia_km": 0,
               "P_pico_kW": 375,
               "limitado_s": 0
@@ -655,7 +655,7 @@
             "dano": false,
             "max_phi_graus": 0,
             "max_desvio_alt_m": 0,
-            "limitado_s": 2.7
+            "limitado_s": 0
           }
         }
       },
@@ -666,24 +666,24 @@
         "vento": "calmo",
         "concluida": true,
         "fase_final": "concluido",
-        "alcance_km": 35.08,
-        "distancia_cruzeiro_km": 33.552,
-        "energia_subida_kWh": 6.343,
-        "energia_descida_kWh": 9.399,
+        "alcance_km": 43.85,
+        "distancia_cruzeiro_km": 41.323,
+        "energia_subida_kWh": 6.342,
+        "energia_descida_kWh": 5.055,
         "distancia_subida_km": 0.595,
-        "distancia_descida_km": 0.93,
-        "energia_cruzeiro_kWh": 20.14,
-        "tempo_total_s": 982.2,
-        "soc_final": 0.2676,
+        "distancia_descida_km": 1.93,
+        "energia_cruzeiro_kWh": 24.81,
+        "tempo_total_s": 1142.3,
+        "soc_final": 0.2616,
         "energia_util_inicial_kWh": 44.794,
-        "energia_restante_util_kWh": 8.91,
-        "energia_restante_ate_soc0_kWh": 13.874,
-        "reserva_restante_fracao_da_util": 0.199,
+        "energia_restante_util_kWh": 8.585,
+        "energia_restante_ate_soc0_kWh": 13.55,
+        "reserva_restante_fracao_da_util": 0.192,
         "v_toque_m_s": 0.29,
         "dano": false,
         "eventos_criticos": [],
-        "E_alvo_fim_cruzeiro_kWh": 18.31,
-        "soc_fim_cruzeiro": 0.4403,
+        "E_alvo_fim_cruzeiro_kWh": 13.641,
+        "soc_fim_cruzeiro": 0.3548,
         "por_fase": {
           "desdobrar": {
             "tempo_s": 6,
@@ -696,18 +696,18 @@
           "decolar": {
             "tempo_s": 8.7,
             "energia_quimica_kWh": 0.864,
-            "energia_terminal_kWh": 0.84,
+            "energia_terminal_kWh": 0.839,
             "distancia_km": 0,
-            "P_pico_kW": 471,
-            "limitado_s": 0.4
+            "P_pico_kW": 469,
+            "limitado_s": 0
           },
           "subir": {
             "tempo_s": 24,
-            "energia_quimica_kWh": 2.584,
+            "energia_quimica_kWh": 2.583,
             "energia_terminal_kWh": 2.506,
             "distancia_km": 0,
-            "P_pico_kW": 469,
-            "limitado_s": 2.3
+            "P_pico_kW": 466,
+            "limitado_s": 0
           },
           "transicao_cruzeiro": {
             "tempo_s": 36.4,
@@ -718,27 +718,27 @@
             "limitado_s": 0
           },
           "cruzeiro": {
-            "tempo_s": 789.1,
-            "energia_quimica_kWh": 20.14,
-            "energia_terminal_kWh": 19.973,
-            "distancia_km": 33.552,
+            "tempo_s": 971.9,
+            "energia_quimica_kWh": 24.81,
+            "energia_terminal_kWh": 24.6,
+            "distancia_km": 41.323,
             "P_pico_kW": 192,
             "limitado_s": 0
           },
           "transicao_pairar": {
-            "tempo_s": 39.7,
-            "energia_quimica_kWh": 1.712,
-            "energia_terminal_kWh": 1.67,
-            "distancia_km": 0.93,
-            "P_pico_kW": 356,
+            "tempo_s": 62.3,
+            "energia_quimica_kWh": 1.96,
+            "energia_terminal_kWh": 1.917,
+            "distancia_km": 1.93,
+            "P_pico_kW": 354,
             "limitado_s": 0
           },
           "pousar": {
-            "tempo_s": 78.4,
-            "energia_quimica_kWh": 7.687,
-            "energia_terminal_kWh": 7.416,
+            "tempo_s": 32.9,
+            "energia_quimica_kWh": 3.095,
+            "energia_terminal_kWh": 2.981,
             "distancia_km": 0,
-            "P_pico_kW": 375,
+            "P_pico_kW": 408,
             "limitado_s": 0
           },
           "concluido": {
@@ -755,7 +755,7 @@
           "dano": false,
           "max_phi_graus": 0,
           "max_desvio_alt_m": 0,
-          "limitado_s": 2.7
+          "limitado_s": 0
         }
       },
       "esperado": {
@@ -786,19 +786,19 @@
           "vento": "calmo",
           "concluida": true,
           "fase_final": "concluido",
-          "alcance_km": 5.45,
+          "alcance_km": 5.44,
           "distancia_cruzeiro_km": 3,
-          "energia_subida_kWh": 6.842,
-          "energia_descida_kWh": 9.433,
+          "energia_subida_kWh": 6.841,
+          "energia_descida_kWh": 4.752,
           "distancia_subida_km": 0.966,
-          "distancia_descida_km": 1.48,
-          "energia_cruzeiro_kWh": 2.16,
-          "tempo_total_s": 265.3,
-          "soc_final": 0.5858,
+          "distancia_descida_km": 1.476,
+          "energia_cruzeiro_kWh": 1.844,
+          "tempo_total_s": 218.9,
+          "soc_final": 0.6737,
           "energia_util_inicial_kWh": 44.794,
-          "energia_restante_util_kWh": 26.356,
-          "energia_restante_ate_soc0_kWh": 31.32,
-          "reserva_restante_fracao_da_util": 0.588,
+          "energia_restante_util_kWh": 31.355,
+          "energia_restante_ate_soc0_kWh": 36.319,
+          "reserva_restante_fracao_da_util": 0.7,
           "v_toque_m_s": 0.29,
           "dano": false,
           "eventos_criticos": [],
@@ -816,18 +816,18 @@
             "decolar": {
               "tempo_s": 8.7,
               "energia_quimica_kWh": 0.864,
-              "energia_terminal_kWh": 0.84,
+              "energia_terminal_kWh": 0.839,
               "distancia_km": 0,
-              "P_pico_kW": 471,
-              "limitado_s": 0.4
+              "P_pico_kW": 469,
+              "limitado_s": 0
             },
             "subir": {
               "tempo_s": 24,
-              "energia_quimica_kWh": 2.584,
+              "energia_quimica_kWh": 2.583,
               "energia_terminal_kWh": 2.506,
               "distancia_km": 0,
-              "P_pico_kW": 469,
-              "limitado_s": 2.3
+              "P_pico_kW": 466,
+              "limitado_s": 0
             },
             "transicao_cruzeiro": {
               "tempo_s": 44,
@@ -839,24 +839,24 @@
             },
             "cruzeiro": {
               "tempo_s": 53.7,
-              "energia_quimica_kWh": 2.16,
-              "energia_terminal_kWh": 2.135,
+              "energia_quimica_kWh": 1.844,
+              "energia_terminal_kWh": 1.824,
               "distancia_km": 3,
               "P_pico_kW": 273,
               "limitado_s": 0
             },
             "transicao_pairar": {
-              "tempo_s": 50.5,
-              "energia_quimica_kWh": 1.792,
-              "energia_terminal_kWh": 1.757,
-              "distancia_km": 1.48,
-              "P_pico_kW": 365,
+              "tempo_s": 49.8,
+              "energia_quimica_kWh": 1.716,
+              "energia_terminal_kWh": 1.684,
+              "distancia_km": 1.476,
+              "P_pico_kW": 354,
               "limitado_s": 0
             },
             "pousar": {
-              "tempo_s": 78.4,
-              "energia_quimica_kWh": 7.641,
-              "energia_terminal_kWh": 7.417,
+              "tempo_s": 32.6,
+              "energia_quimica_kWh": 3.036,
+              "energia_terminal_kWh": 2.948,
               "distancia_km": 0,
               "P_pico_kW": 375,
               "limitado_s": 0
@@ -875,7 +875,7 @@
             "dano": false,
             "max_phi_graus": 0,
             "max_desvio_alt_m": 0,
-            "limitado_s": 2.7
+            "limitado_s": 0
           }
         }
       },
@@ -886,24 +886,24 @@
         "vento": "calmo",
         "concluida": true,
         "fase_final": "concluido",
-        "alcance_km": 30.06,
-        "distancia_cruzeiro_km": 27.612,
-        "energia_subida_kWh": 6.842,
-        "energia_descida_kWh": 9.46,
+        "alcance_km": 37.96,
+        "distancia_cruzeiro_km": 34.236,
+        "energia_subida_kWh": 6.841,
+        "energia_descida_kWh": 5.387,
         "distancia_subida_km": 0.966,
-        "distancia_descida_km": 1.48,
-        "energia_cruzeiro_kWh": 19.558,
-        "tempo_total_s": 708.3,
-        "soc_final": 0.268,
+        "distancia_descida_km": 2.759,
+        "energia_cruzeiro_kWh": 24.24,
+        "tempo_total_s": 804.4,
+        "soc_final": 0.2567,
         "energia_util_inicial_kWh": 44.794,
-        "energia_restante_util_kWh": 8.931,
-        "energia_restante_ate_soc0_kWh": 13.895,
-        "reserva_restante_fracao_da_util": 0.199,
+        "energia_restante_util_kWh": 8.323,
+        "energia_restante_ate_soc0_kWh": 13.287,
+        "reserva_restante_fracao_da_util": 0.186,
         "v_toque_m_s": 0.29,
         "dano": false,
         "eventos_criticos": [],
-        "E_alvo_fim_cruzeiro_kWh": 18.392,
-        "soc_fim_cruzeiro": 0.4418,
+        "E_alvo_fim_cruzeiro_kWh": 13.711,
+        "soc_fim_cruzeiro": 0.3561,
         "por_fase": {
           "desdobrar": {
             "tempo_s": 6,
@@ -916,18 +916,18 @@
           "decolar": {
             "tempo_s": 8.7,
             "energia_quimica_kWh": 0.864,
-            "energia_terminal_kWh": 0.84,
+            "energia_terminal_kWh": 0.839,
             "distancia_km": 0,
-            "P_pico_kW": 471,
-            "limitado_s": 0.4
+            "P_pico_kW": 469,
+            "limitado_s": 0
           },
           "subir": {
             "tempo_s": 24,
-            "energia_quimica_kWh": 2.584,
+            "energia_quimica_kWh": 2.583,
             "energia_terminal_kWh": 2.506,
             "distancia_km": 0,
-            "P_pico_kW": 469,
-            "limitado_s": 2.3
+            "P_pico_kW": 466,
+            "limitado_s": 0
           },
           "transicao_cruzeiro": {
             "tempo_s": 44,
@@ -938,27 +938,27 @@
             "limitado_s": 0
           },
           "cruzeiro": {
-            "tempo_s": 496.7,
-            "energia_quimica_kWh": 19.558,
-            "energia_terminal_kWh": 19.317,
-            "distancia_km": 27.612,
+            "tempo_s": 616,
+            "energia_quimica_kWh": 24.24,
+            "energia_terminal_kWh": 23.936,
+            "distancia_km": 34.236,
             "P_pico_kW": 273,
             "limitado_s": 0
           },
           "transicao_pairar": {
-            "tempo_s": 50.5,
-            "energia_quimica_kWh": 1.789,
-            "energia_terminal_kWh": 1.749,
-            "distancia_km": 1.48,
-            "P_pico_kW": 355,
+            "tempo_s": 72.9,
+            "energia_quimica_kWh": 2.309,
+            "energia_terminal_kWh": 2.266,
+            "distancia_km": 2.759,
+            "P_pico_kW": 354,
             "limitado_s": 0
           },
           "pousar": {
-            "tempo_s": 78.4,
-            "energia_quimica_kWh": 7.671,
-            "energia_terminal_kWh": 7.416,
+            "tempo_s": 32.8,
+            "energia_quimica_kWh": 3.078,
+            "energia_terminal_kWh": 2.973,
             "distancia_km": 0,
-            "P_pico_kW": 375,
+            "P_pico_kW": 408,
             "limitado_s": 0
           },
           "concluido": {
@@ -975,14 +975,14 @@
           "dano": false,
           "max_phi_graus": 0,
           "max_desvio_alt_m": 0,
-          "limitado_s": 2.7
+          "limitado_s": 0
         }
       },
       "esperado": {
         "alcance_km": 30,
         "reserva_fracao_min": 0.2
       },
-      "aprovado": true,
+      "aprovado": false,
       "criterio": "idem 17.4",
       "graficos": [],
       "observacoes": "",
@@ -1004,24 +1004,24 @@
           "vento": "calmo",
           "concluida": true,
           "fase_final": "concluido",
-          "alcance_km": 49.98,
-          "distancia_cruzeiro_km": 48.456,
-          "energia_subida_kWh": 6.343,
-          "energia_descida_kWh": 9.431,
+          "alcance_km": 58.75,
+          "distancia_cruzeiro_km": 56.223,
+          "energia_subida_kWh": 6.342,
+          "energia_descida_kWh": 5.126,
           "distancia_subida_km": 0.595,
-          "distancia_descida_km": 0.93,
-          "energia_cruzeiro_kWh": 29.099,
-          "tempo_total_s": 1332.9,
-          "soc_final": 0.0985,
+          "distancia_descida_km": 1.93,
+          "energia_cruzeiro_kWh": 33.769,
+          "tempo_total_s": 1493.2,
+          "soc_final": 0.0914,
           "energia_util_inicial_kWh": 44.794,
-          "energia_restante_util_kWh": -0.08,
-          "energia_restante_ate_soc0_kWh": 4.884,
-          "reserva_restante_fracao_da_util": -0.002,
+          "energia_restante_util_kWh": -0.444,
+          "energia_restante_ate_soc0_kWh": 4.52,
+          "reserva_restante_fracao_da_util": -0.01,
           "v_toque_m_s": 0.29,
           "dano": false,
           "eventos_criticos": [],
-          "E_alvo_fim_cruzeiro_kWh": 9.351,
-          "soc_fim_cruzeiro": 0.2758,
+          "E_alvo_fim_cruzeiro_kWh": 4.682,
+          "soc_fim_cruzeiro": 0.1889,
           "por_fase": {
             "desdobrar": {
               "tempo_s": 6,
@@ -1034,18 +1034,18 @@
             "decolar": {
               "tempo_s": 8.7,
               "energia_quimica_kWh": 0.864,
-              "energia_terminal_kWh": 0.84,
+              "energia_terminal_kWh": 0.839,
               "distancia_km": 0,
-              "P_pico_kW": 471,
-              "limitado_s": 0.4
+              "P_pico_kW": 469,
+              "limitado_s": 0
             },
             "subir": {
               "tempo_s": 24,
-              "energia_quimica_kWh": 2.584,
+              "energia_quimica_kWh": 2.583,
               "energia_terminal_kWh": 2.506,
               "distancia_km": 0,
-              "P_pico_kW": 469,
-              "limitado_s": 2.3
+              "P_pico_kW": 466,
+              "limitado_s": 0
             },
             "transicao_cruzeiro": {
               "tempo_s": 36.4,
@@ -1056,27 +1056,27 @@
               "limitado_s": 0
             },
             "cruzeiro": {
-              "tempo_s": 1139.8,
-              "energia_quimica_kWh": 29.099,
-              "energia_terminal_kWh": 28.847,
-              "distancia_km": 48.456,
+              "tempo_s": 1322.5,
+              "energia_quimica_kWh": 33.769,
+              "energia_terminal_kWh": 33.471,
+              "distancia_km": 56.223,
               "P_pico_kW": 192,
               "limitado_s": 0
             },
             "transicao_pairar": {
-              "tempo_s": 39.7,
-              "energia_quimica_kWh": 1.714,
-              "energia_terminal_kWh": 1.669,
-              "distancia_km": 0.93,
-              "P_pico_kW": 356,
+              "tempo_s": 62.3,
+              "energia_quimica_kWh": 1.963,
+              "energia_terminal_kWh": 1.917,
+              "distancia_km": 1.93,
+              "P_pico_kW": 354,
               "limitado_s": 0
             },
             "pousar": {
-              "tempo_s": 78.4,
-              "energia_quimica_kWh": 7.717,
-              "energia_terminal_kWh": 7.416,
+              "tempo_s": 33.3,
+              "energia_quimica_kWh": 3.163,
+              "energia_terminal_kWh": 3.023,
               "distancia_km": 0,
-              "P_pico_kW": 375,
+              "P_pico_kW": 397,
               "limitado_s": 0
             },
             "concluido": {
@@ -1093,7 +1093,7 @@
             "dano": false,
             "max_phi_graus": 0,
             "max_desvio_alt_m": 0,
-            "limitado_s": 2.7
+            "limitado_s": 0
           }
         },
         "esgotar_42.5": {
@@ -1103,24 +1103,24 @@
           "vento": "calmo",
           "concluida": true,
           "fase_final": "concluido",
-          "alcance_km": 58.24,
-          "distancia_cruzeiro_km": 56.711,
-          "energia_subida_kWh": 6.343,
-          "energia_descida_kWh": 8.243,
+          "alcance_km": 66.99,
+          "distancia_cruzeiro_km": 64.469,
+          "energia_subida_kWh": 6.342,
+          "energia_descida_kWh": 3.479,
           "distancia_subida_km": 0.595,
-          "distancia_descida_km": 0.93,
-          "energia_cruzeiro_kWh": 34.063,
-          "tempo_total_s": 1515.2,
-          "soc_final": 0.0235,
+          "distancia_descida_km": 1.929,
+          "energia_cruzeiro_kWh": 38.733,
+          "tempo_total_s": 1671.4,
+          "soc_final": 0.0254,
           "energia_util_inicial_kWh": 49.758,
-          "energia_restante_util_kWh": 1.108,
-          "energia_restante_ate_soc0_kWh": 1.108,
-          "reserva_restante_fracao_da_util": 0.022,
-          "v_toque_m_s": 7.25,
+          "energia_restante_util_kWh": 1.202,
+          "energia_restante_ate_soc0_kWh": 1.202,
+          "reserva_restante_fracao_da_util": 0.024,
+          "v_toque_m_s": 7.43,
           "dano": true,
           "eventos_criticos": [],
-          "E_alvo_fim_cruzeiro_kWh": 9.351,
-          "soc_fim_cruzeiro": 0.1833,
+          "E_alvo_fim_cruzeiro_kWh": 4.682,
+          "soc_fim_cruzeiro": 0.0946,
           "por_fase": {
             "desdobrar": {
               "tempo_s": 6,
@@ -1133,18 +1133,18 @@
             "decolar": {
               "tempo_s": 8.7,
               "energia_quimica_kWh": 0.864,
-              "energia_terminal_kWh": 0.84,
+              "energia_terminal_kWh": 0.839,
               "distancia_km": 0,
-              "P_pico_kW": 471,
-              "limitado_s": 0.4
+              "P_pico_kW": 469,
+              "limitado_s": 0
             },
             "subir": {
               "tempo_s": 24,
-              "energia_quimica_kWh": 2.584,
+              "energia_quimica_kWh": 2.583,
               "energia_terminal_kWh": 2.506,
               "distancia_km": 0,
-              "P_pico_kW": 469,
-              "limitado_s": 2.3
+              "P_pico_kW": 466,
+              "limitado_s": 0
             },
             "transicao_cruzeiro": {
               "tempo_s": 36.4,
@@ -1155,28 +1155,28 @@
               "limitado_s": 0
             },
             "cruzeiro": {
-              "tempo_s": 1334,
-              "energia_quimica_kWh": 34.063,
-              "energia_terminal_kWh": 33.762,
-              "distancia_km": 56.711,
+              "tempo_s": 1516.5,
+              "energia_quimica_kWh": 38.733,
+              "energia_terminal_kWh": 38.38,
+              "distancia_km": 64.469,
               "P_pico_kW": 192,
               "limitado_s": 0
             },
             "transicao_pairar": {
-              "tempo_s": 39.7,
-              "energia_quimica_kWh": 1.715,
-              "energia_terminal_kWh": 1.669,
-              "distancia_km": 0.93,
-              "P_pico_kW": 356,
+              "tempo_s": 62.3,
+              "energia_quimica_kWh": 2.001,
+              "energia_terminal_kWh": 1.916,
+              "distancia_km": 1.929,
+              "P_pico_kW": 354,
               "limitado_s": 0
             },
             "pousar": {
-              "tempo_s": 66.4,
-              "energia_quimica_kWh": 6.528,
-              "energia_terminal_kWh": 6.135,
+              "tempo_s": 17.5,
+              "energia_quimica_kWh": 1.478,
+              "energia_terminal_kWh": 1.344,
               "distancia_km": 0,
-              "P_pico_kW": 356,
-              "limitado_s": 7
+              "P_pico_kW": 363,
+              "limitado_s": 12.1
             },
             "concluido": {
               "tempo_s": 0,
@@ -1192,7 +1192,7 @@
             "dano": true,
             "max_phi_graus": 0,
             "max_desvio_alt_m": 0,
-            "limitado_s": 9.7
+            "limitado_s": 12.1
           }
         },
         "socmin_55.56": {
@@ -1202,24 +1202,24 @@
           "vento": "calmo",
           "concluida": true,
           "fase_final": "concluido",
-          "alcance_km": 42.72,
-          "distancia_cruzeiro_km": 40.271,
-          "energia_subida_kWh": 6.842,
-          "energia_descida_kWh": 9.483,
+          "alcance_km": 50.62,
+          "distancia_cruzeiro_km": 46.894,
+          "energia_subida_kWh": 6.841,
+          "energia_descida_kWh": 5.457,
           "distancia_subida_km": 0.966,
-          "distancia_descida_km": 1.48,
-          "energia_cruzeiro_kWh": 28.517,
-          "tempo_total_s": 936.2,
-          "soc_final": 0.099,
+          "distancia_descida_km": 2.759,
+          "energia_cruzeiro_kWh": 33.199,
+          "tempo_total_s": 1032.7,
+          "soc_final": 0.0863,
           "energia_util_inicial_kWh": 44.794,
-          "energia_restante_util_kWh": -0.051,
-          "energia_restante_ate_soc0_kWh": 4.913,
-          "reserva_restante_fracao_da_util": -0.001,
+          "energia_restante_util_kWh": -0.706,
+          "energia_restante_ate_soc0_kWh": 4.258,
+          "reserva_restante_fracao_da_util": -0.016,
           "v_toque_m_s": 0.29,
           "dano": false,
           "eventos_criticos": [],
-          "E_alvo_fim_cruzeiro_kWh": 9.433,
-          "soc_fim_cruzeiro": 0.2773,
+          "E_alvo_fim_cruzeiro_kWh": 4.752,
+          "soc_fim_cruzeiro": 0.1902,
           "por_fase": {
             "desdobrar": {
               "tempo_s": 6,
@@ -1232,18 +1232,18 @@
             "decolar": {
               "tempo_s": 8.7,
               "energia_quimica_kWh": 0.864,
-              "energia_terminal_kWh": 0.84,
+              "energia_terminal_kWh": 0.839,
               "distancia_km": 0,
-              "P_pico_kW": 471,
-              "limitado_s": 0.4
+              "P_pico_kW": 469,
+              "limitado_s": 0
             },
             "subir": {
               "tempo_s": 24,
-              "energia_quimica_kWh": 2.584,
+              "energia_quimica_kWh": 2.583,
               "energia_terminal_kWh": 2.506,
               "distancia_km": 0,
-              "P_pico_kW": 469,
-              "limitado_s": 2.3
+              "P_pico_kW": 466,
+              "limitado_s": 0
             },
             "transicao_cruzeiro": {
               "tempo_s": 44,
@@ -1254,27 +1254,27 @@
               "limitado_s": 0
             },
             "cruzeiro": {
-              "tempo_s": 724.6,
-              "energia_quimica_kWh": 28.517,
-              "energia_terminal_kWh": 28.154,
-              "distancia_km": 40.271,
+              "tempo_s": 843.8,
+              "energia_quimica_kWh": 33.199,
+              "energia_terminal_kWh": 32.771,
+              "distancia_km": 46.894,
               "P_pico_kW": 273,
               "limitado_s": 0
             },
             "transicao_pairar": {
-              "tempo_s": 50.5,
-              "energia_quimica_kWh": 1.789,
-              "energia_terminal_kWh": 1.748,
-              "distancia_km": 1.48,
-              "P_pico_kW": 355,
+              "tempo_s": 72.9,
+              "energia_quimica_kWh": 2.312,
+              "energia_terminal_kWh": 2.266,
+              "distancia_km": 2.759,
+              "P_pico_kW": 354,
               "limitado_s": 0
             },
             "pousar": {
-              "tempo_s": 78.4,
-              "energia_quimica_kWh": 7.694,
-              "energia_terminal_kWh": 7.416,
+              "tempo_s": 33.3,
+              "energia_quimica_kWh": 3.145,
+              "energia_terminal_kWh": 3.013,
               "distancia_km": 0,
-              "P_pico_kW": 375,
+              "P_pico_kW": 398,
               "limitado_s": 0
             },
             "concluido": {
@@ -1291,7 +1291,7 @@
             "dano": false,
             "max_phi_graus": 0,
             "max_desvio_alt_m": 0,
-            "limitado_s": 2.7
+            "limitado_s": 0
           }
         },
         "esgotar_55.56": {
@@ -1301,24 +1301,24 @@
           "vento": "calmo",
           "concluida": true,
           "fase_final": "concluido",
-          "alcance_km": 49.73,
-          "distancia_cruzeiro_km": 47.282,
-          "energia_subida_kWh": 6.842,
-          "energia_descida_kWh": 8.439,
+          "alcance_km": 57.62,
+          "distancia_cruzeiro_km": 53.898,
+          "energia_subida_kWh": 6.841,
+          "energia_descida_kWh": 3.698,
           "distancia_subida_km": 0.966,
-          "distancia_descida_km": 1.48,
-          "energia_cruzeiro_kWh": 33.481,
-          "tempo_total_s": 1051.8,
-          "soc_final": 0.0211,
+          "distancia_descida_km": 2.757,
+          "energia_cruzeiro_kWh": 38.163,
+          "tempo_total_s": 1141.7,
+          "soc_final": 0.0223,
           "energia_util_inicial_kWh": 49.758,
-          "energia_restante_util_kWh": 0.994,
-          "energia_restante_ate_soc0_kWh": 0.994,
-          "reserva_restante_fracao_da_util": 0.02,
-          "v_toque_m_s": 6.83,
+          "energia_restante_util_kWh": 1.054,
+          "energia_restante_ate_soc0_kWh": 1.054,
+          "reserva_restante_fracao_da_util": 0.021,
+          "v_toque_m_s": 7.33,
           "dano": true,
           "eventos_criticos": [],
-          "E_alvo_fim_cruzeiro_kWh": 9.433,
-          "soc_fim_cruzeiro": 0.1849,
+          "E_alvo_fim_cruzeiro_kWh": 4.752,
+          "soc_fim_cruzeiro": 0.0959,
           "por_fase": {
             "desdobrar": {
               "tempo_s": 6,
@@ -1331,18 +1331,18 @@
             "decolar": {
               "tempo_s": 8.7,
               "energia_quimica_kWh": 0.864,
-              "energia_terminal_kWh": 0.84,
+              "energia_terminal_kWh": 0.839,
               "distancia_km": 0,
-              "P_pico_kW": 471,
-              "limitado_s": 0.4
+              "P_pico_kW": 469,
+              "limitado_s": 0
             },
             "subir": {
               "tempo_s": 24,
-              "energia_quimica_kWh": 2.584,
+              "energia_quimica_kWh": 2.583,
               "energia_terminal_kWh": 2.506,
               "distancia_km": 0,
-              "P_pico_kW": 469,
-              "limitado_s": 2.3
+              "P_pico_kW": 466,
+              "limitado_s": 0
             },
             "transicao_cruzeiro": {
               "tempo_s": 44,
@@ -1353,28 +1353,28 @@
               "limitado_s": 0
             },
             "cruzeiro": {
-              "tempo_s": 850.8,
-              "energia_quimica_kWh": 33.481,
-              "energia_terminal_kWh": 33.049,
-              "distancia_km": 47.282,
+              "tempo_s": 969.9,
+              "energia_quimica_kWh": 38.163,
+              "energia_terminal_kWh": 37.659,
+              "distancia_km": 53.898,
               "P_pico_kW": 273,
               "limitado_s": 0
             },
             "transicao_pairar": {
-              "tempo_s": 50.5,
-              "energia_quimica_kWh": 1.79,
-              "energia_terminal_kWh": 1.747,
-              "distancia_km": 1.48,
-              "P_pico_kW": 355,
+              "tempo_s": 72.9,
+              "energia_quimica_kWh": 2.352,
+              "energia_terminal_kWh": 2.265,
+              "distancia_km": 2.757,
+              "P_pico_kW": 354,
               "limitado_s": 0
             },
             "pousar": {
-              "tempo_s": 67.8,
-              "energia_quimica_kWh": 6.649,
-              "energia_terminal_kWh": 6.274,
+              "tempo_s": 16.3,
+              "energia_quimica_kWh": 1.346,
+              "energia_terminal_kWh": 1.229,
               "distancia_km": 0,
-              "P_pico_kW": 356,
-              "limitado_s": 6.5
+              "P_pico_kW": 362,
+              "limitado_s": 11.2
             },
             "concluido": {
               "tempo_s": 0,
@@ -1390,7 +1390,7 @@
             "dano": true,
             "max_phi_graus": 0,
             "max_desvio_alt_m": 0,
-            "limitado_s": 9.3
+            "limitado_s": 11.2
           }
         }
       },

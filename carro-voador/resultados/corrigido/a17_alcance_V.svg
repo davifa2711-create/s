@@ -28,8 +28,8 @@
 <text x="606" y="290.68" text-anchor="end" fill="#191919">missão ref. 30 km</text>
 <line x1="64" x2="610" y1="126.33279999999999" y2="126.33279999999999" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="606" y="121.33279999999999" text-anchor="end" fill="#191919">estrada ref. 250 km</text>
-<path d="M272.8 290.8L320.9 278.8L345.0 276.7L369.1 271.0L393.2 271.0L417.3 271.7L465.5 273.8L513.6 276.8L561.8 280.0L610.0 283.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M272.8 301.7L320.9 296.2L345.0 295.4L369.1 292.7L393.2 292.7L417.3 293.0L465.5 294.0L513.6 295.4L561.8 296.8L610.0 298.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.8 290.8L320.9 278.8L345.0 276.7L369.1 271.0L393.2 271.0L417.3 271.7L465.5 273.8L513.6 276.7L561.8 280.0L610.0 283.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.8 299.4L320.9 292.8L345.0 291.7L369.1 288.5L393.2 288.4L417.3 288.8L465.5 290.0L513.6 291.7L561.8 293.4L610.0 295.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M64.0 124.3L90.8 114.5L117.5 117.8L144.3 130.8L170.8 145.5L197.6 162.9L224.6 177.1L251.4 191.8L278.1 204.8L304.9 216.3L331.6 226.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M90.8 72.7L251.4 153.5" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="618" x2="632" y1="153.4784" y2="153.4784" stroke="#f2a600" stroke-width="3" stroke-linecap="round"/>

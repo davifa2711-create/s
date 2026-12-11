@@ -38,8 +38,8 @@
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">Wh/km (bateria, com auxiliares)</text>
 <line x1="64" x2="610" y1="285.9851428571428" y2="285.9851428571428" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="606" y="280.9851428571428" text-anchor="end" fill="#191919">referência 80 kW a 200 km/h</text>
-<path d="M64.0 63.5L142.0 223.3L181.0 239.5L220.0 276.6L259.0 276.9L298.0 273.3L376.0 260.8L454.0 240.3L532.0 214.5L610.0 184.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M64.0 59.1L142.0 221.2L181.0 237.5L220.0 275.0L259.0 275.3L298.0 271.5L376.0 258.6L454.0 237.4L532.0 210.7L610.0 179.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 63.5L142.0 223.3L181.0 239.5L220.0 276.6L259.0 276.9L298.0 273.3L376.0 261.0L454.0 240.5L532.0 214.5L610.0 184.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 59.1L142.0 221.2L181.0 237.5L220.0 275.0L259.0 275.3L298.0 271.5L376.0 258.8L454.0 237.7L532.0 210.7L610.0 179.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="618" x2="632" y1="179.38057142857144" y2="179.38057142857144" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
 <text x="636" y="183.38057142857144" fill="#191919">químico (OCV)</text>
 <line x1="618" x2="632" y1="195.38057142857144" y2="195.38057142857144" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>

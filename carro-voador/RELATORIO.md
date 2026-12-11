@@ -80,7 +80,7 @@ não fecha com um carro de rua de 2,1 m² de área frontal. Detalhes na seção 
 | Teste 10: estrada (a19) | 5/6 | — | ver §1.10 |
 | Testes 11 e 12: cargas e altitude (a20) | 0/38 | 0/38 | **26/38** |
 | Bateria (a18) | 1/10 | — | — |
-| Alcance (a17) | ver §1.13 | | |
+| Alcance (a17) | 4/7 | 4/7 | **5/7** |
 
 A versão "diagnóstico" é o projeto original com `C_max` = 12C. Ela separa o que é falta de bateria do que é falta de
 rotor ou de aerodinâmica.
@@ -437,8 +437,7 @@ Detalhes:
 **Projeto corrigido na estrada** (medido pelo agente 23 com o mesmo modelo de rodas):
 - 0–100 em 8,20 s, com 1.250 N·m por roda para compensar a massa;
 - consumo de 131 Wh/km sem auxiliares (Cd 0,25);
-- autonomia de cerca de 44,8 kWh / 0,146 kWh/km ≈ 300 km com auxiliares (estimativa do agente 23, não rodada até o
-  fim).
+- autonomia de **291 km** a 100 km/h, com 152,9 Wh/km incluindo os auxiliares (agente 17, §1.13).
 
 Gráficos: `resultados/a19_t10a_aceleracao.svg`, `resultados/a19_t10b_frenagem.svg`, `resultados/a19_t10d_autonomia_soc.svg`,
 `resultados/a19_t10e_rampa.svg`, `resultados/a19_t10f_consumo_velocidade.svg`.
@@ -501,7 +500,50 @@ Gráficos: `resultados/corrigido/a20_t12_potencia_altitude.svg`, `resultados/cor
 
 ### 1.13 Alcance máximo no ar e na rua (agente 17)
 
-PENDENTE_A17
+**Pedido.** Até onde o carro vai, no ar e na rua, até a bateria acabar, na velocidade ótima e na de referência.
+Comparar com os 30 km e os 250 km previstos.
+
+**No ar, cruzeiro puro** (começa a 300 m já em cruzeiro, até perder 30 m de altitude por falta de potência):
+
+| | Original | Corrigido |
+|---|---:|---:|
+| Velocidade de menor Wh/km | 40 m/s (144 km/h), 592 Wh/km, 85 kW | 42,5 m/s (153 km/h), 590 Wh/km, 90 kW |
+| Distância na velocidade ótima | 60,6 km (SoC final 0,105) | 74,9 km (SoC 0,106) |
+| Distância a 200 km/h | 47,8 km (SoC 0,108) | 63,9 km (SoC 0,108) |
+| Referência (36,4 kWh a 80 kW e 200 km/h) | 91 km | — |
+
+Com vento lateral o consumo por km de solo cai 3 a 5 % na velocidade ótima. Um efeito pequeno do modelo de derrapagem
+do corpo: ver as limitações.
+
+**Missão completa** (decolagem vertical, subida a 300 m, cruzeiro, pouso vertical):
+
+| | Original | Diagnóstico (12C) | Corrigido |
+|---|---:|---:|---:|
+| Velocidade ótima, com 20 % de reserva | não decola (estimativa: 25,9 km) | 27,0 km (reserva 19 %) ❌ | **43,9 km**, reserva 19,2 %, toque 0,29 m/s ✅ |
+| 200 km/h, com 20 % de reserva | não decola (estimativa: 20,8 km) | 21,7 km (reserva 18 %) ❌ | **38,0 km**, reserva 18,6 % ❌ (limite) |
+| Velocidade ótima até SoC 0,1 | — | 39,2 km | 58,8 km |
+| Velocidade ótima até a bateria esgotar | — | — | 67,0 km: o pouso final é forçado, toque a 7,4 m/s |
+| 200 km/h até SoC 0,1 / até esgotar | — | — | 50,6 km / 57,6 km (toque a 7,3 m/s) |
+
+- **Original.** Nem na velocidade ótima ele chega aos 30 km com reserva: o máximo estimado é 25,9 km, e isso se
+  conseguisse decolar.
+- **Corrigido.** Faz 44 km na velocidade ótima e 38 km a 200 km/h, os dois com cerca de 19 % de reserva útil.
+- **Bateria até o fim.** Abaixo de SoC 0,03 a bateria não sustenta o pouso vertical, que passa a ser uma queda
+  controlada a mais de 7 m/s. É mais um argumento para a reserva mínima de 20 % e o SoC mínimo de 0,1 no piloto.
+
+**Na rua** (extrapolado de 20 km rodados; o agente 19 validou o método contra uma corrida real até SoC 0,1):
+
+| | Original | Corrigido |
+|---|---:|---:|
+| 40 km/h, ótimo | 100,2 Wh/km, **363 km** | 101,7 Wh/km, **440 km** |
+| 100 km/h | 164,3 Wh/km, **220 km** | 152,9 Wh/km, **291 km** |
+| Referência | 250 km a 100 km/h | |
+
+O critério era ±10 % de 250 km. Por isso reprova nos dois: o original fica abaixo (−12 %) e o corrigido fica acima
+(+17 %).
+
+Gráficos: `resultados/corrigido/a17_ar_whkm_V.svg`, `resultados/corrigido/a17_alcance_V.svg`,
+`resultados/corrigido/a17_missao_alcance_soc.svg`, `resultados/corrigido/a17_missao_alcance_potencia.svg`.
 
 ### 1.14 Bateria: descarga, calor, 8C e fim de carga (agente 18, projeto original)
 
@@ -725,7 +767,7 @@ O projeto fecha com as mudanças abaixo, a um custo de **+104 kg de MTOW (1.304 
 - **Problema.** Autonomia de 220 km a 100 km/h, contra 250 km.
 - **Causa.** Os auxiliares (1,5 kW, 15 Wh/km) ficaram fora da conta da seção 2, mais 4 % de arrasto da empenagem.
 - **Mudança.** Nenhuma mudança específica além do Cd 0,25 e da bateria maior do projeto corrigido. Basta corrigir a
-  especificação: 220 km a 100 km/h com auxiliares no original. A estimativa para o corrigido é de cerca de 300 km.
+  especificação: 220 km a 100 km/h com auxiliares no original. O corrigido mede 291 km (§1.13).
 - **Torque das rodas.** De 1.100 → **1.250 N·m** por roda, para manter o 0–100 em 8,2 s com 1.304 kg.
 
 ### 3.8 Controle: pairar com vento cruzado e transição com vento permanente
@@ -775,7 +817,8 @@ São mudanças de software, não de projeto. Elas não aparecem no `projeto.json
 | V_estol com flap | 31,1 m/s | 32,7 m/s | ref. 31,6 |
 | Altitude-densidade máx. para pairar | não paira | **5.993 m** | |
 | 0–100 km/h | 7,86 s | 8,20 s | |
-| Estrada a 100 km/h | 149 Wh/km (164 com aux.), 220 km | 131 Wh/km sem aux. | ref. 143 Wh/km, 250 km |
+| Estrada a 100 km/h | 149 Wh/km (164 com aux.), 220 km | 153 Wh/km com aux., **291 km** | ref. 143 Wh/km, 250 km |
+| Alcance da missão no ar, 20 % de reserva | não decola (estimativa: 25,9 km) | **43,9 km** a 153 km/h; 38,0 km a 200 km/h | ref. 30 km |
 
 ---
 
