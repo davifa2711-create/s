@@ -48,7 +48,12 @@ export class Simulacao {
       W20_m_s: v.W20_m_s ?? projeto.atmosfera.turbulencia_W20_m_s,
       semente: this.semente,
     });
-    this.rotores = [0, 1, 2, 3].map((i) => new Rotor(projeto, i, cg));
+    const ei = op.estadoInicial ?? 'chao';
+    const noAr = ei && ei.pairando !== undefined;
+    const bracosAbertos = op.bracosAbertos ?? noAr;
+    this.rotores = [0, 1, 2, 3].map((i) => new Rotor(projeto, i, cg, {
+      abertura_inicial: bracosAbertos ? 1 : 0, delta_inicial_rad: noAr ? (ei.delta_rad ?? 0) : 0,
+    }));
     this.aero = new Aerodinamica(projeto, cg);
     this.rodas = new Rodas(projeto, cg);
     this.casco = new ContatoCasco(projeto, cg);
@@ -88,7 +93,6 @@ export class Simulacao {
     if (e.pairando !== undefined) {
       // Começa já no ar, braços abertos (e asa se pedida), com velocidade horizontal V em +X.
       const V = e.V_m_s ?? 0;
-      for (const r of this.rotores) r.forcarEstado?.({ abertura_braco: 1, delta_rad: e.delta_rad ?? 0 });
       if (e.asa) this.abertura_asa = 1;
       const h0 = this.terreno.altura(0, 0);
       return criarEstado({ pos: [0, h0 + 1.0 + cg[1] + e.pairando, 0], vel: [V, 0, 0], q: qFromEuler(0, e.theta_rad ?? 0, 0) });
