@@ -1,0 +1,2499 @@
+{
+  "agente": 14,
+  "semente": 20261211,
+  "versao_projeto": "diag_bateria_folgada",
+  "data": "2026-12-11T19:00:33.788Z",
+  "observacoes_gerais": [
+    "Ventos deste teste: só a rajada discreta (+Z do mundo, 10 m/s) e a turbulência de Dryden de fundo (W20); vento médio nulo.",
+    "Rajada em pairar começa em t = 8 s; na transição, no primeiro instante com V_ar > 25 m/s. Observação: duração da rajada + 25 s (degrau: 30 s).",
+    "desvio_max_posicao_m é absoluto em relação ao ponto de espera (pairar) ou à trajetória ideal (transição) e inclui a turbulência; desvio_max_devido_a_rajada_m compara com a execução sem rajada de mesma semente.",
+    "Transição/cruzeiro com rumo_rad: 0 explícito: sem ele o piloto (piloto.js, fase cruzeiro: rumo = F.psi0 = proa no início da fase) adota a proa CARANGUEJADA como rumo quando a fase muda com vento lateral, e o carro passa a voar uma linha ~11° desviada (deriva de ~10 m/s, >100 m em 30 s, rolagem de 27° na troca de fase) — achado reportado ao agente 7/principal.",
+    "DIAGNÓSTICO: cópia do original com bateria.C_max = 12, só para separar o limite de bateria de outros problemas."
+  ],
+  "testes": [
+    {
+      "id": "7.pairar10.c1.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — pairar a 10 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.08,
+        "desvio_lateral_max_m": 0.08,
+        "desvio_max_devido_a_rajada_m": 0.08,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 1.67,
+        "arfagem_max_graus": 0.01,
+        "guinada_max_graus": 0.3,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 441.92,
+        "potencia_pico_linha_base_kW": 440.98,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c3.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — pairar a 10 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.19,
+        "desvio_lateral_max_m": 0.18,
+        "desvio_max_devido_a_rajada_m": 0.18,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 2.97,
+        "arfagem_max_graus": 0.03,
+        "guinada_max_graus": 0.55,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 443.46,
+        "potencia_pico_linha_base_kW": 440.98,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c6.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — pairar a 10 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.23,
+        "desvio_lateral_max_m": 0.22,
+        "desvio_max_devido_a_rajada_m": 0.22,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 3.11,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.57,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 443.11,
+        "potencia_pico_linha_base_kW": 440.98,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.deg.W0",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — pairar a 10 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.26,
+        "desvio_lateral_max_m": 0.25,
+        "desvio_max_devido_a_rajada_m": 0.25,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 3.46,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.64,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 440.83,
+        "potencia_pico_linha_base_kW": 440.98,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c1.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — pairar a 10 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.76,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.07,
+        "desvio_lateral_max_m": 0.06,
+        "desvio_max_devido_a_rajada_m": 0.06,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 1.23,
+        "arfagem_max_graus": 0.06,
+        "guinada_max_graus": 0.31,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 456,
+        "potencia_pico_linha_base_kW": 456.14,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c3.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — pairar a 10 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.76,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.12,
+        "desvio_lateral_max_m": 0.11,
+        "desvio_max_devido_a_rajada_m": 0.12,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 1.83,
+        "arfagem_max_graus": 0.06,
+        "guinada_max_graus": 0.49,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 456.12,
+        "potencia_pico_linha_base_kW": 456.14,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c6.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — pairar a 10 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.76,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.18,
+        "desvio_lateral_max_m": 0.17,
+        "desvio_max_devido_a_rajada_m": 0.17,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 2.38,
+        "arfagem_max_graus": 0.06,
+        "guinada_max_graus": 0.6,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 458.81,
+        "potencia_pico_linha_base_kW": 456.14,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.deg.W7.7",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — pairar a 10 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.76,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.19,
+        "desvio_lateral_max_m": 0.18,
+        "desvio_max_devido_a_rajada_m": 0.18,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 2.92,
+        "arfagem_max_graus": 0.08,
+        "guinada_max_graus": 0.64,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 448.82,
+        "potencia_pico_linha_base_kW": 456.14,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c1.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — pairar a 10 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 3.47,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.09,
+        "desvio_lateral_max_m": 0.05,
+        "desvio_max_devido_a_rajada_m": 0.05,
+        "desvio_max_linha_base_sem_rajada_m": 0.09,
+        "rolagem_max_graus": 1.02,
+        "arfagem_max_graus": 0.18,
+        "guinada_max_graus": 0.48,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 468.95,
+        "potencia_pico_linha_base_kW": 469.15,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.02,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.02 s na janela.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c3.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — pairar a 10 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 3.47,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.1,
+        "desvio_lateral_max_m": 0.08,
+        "desvio_max_devido_a_rajada_m": 0.1,
+        "desvio_max_linha_base_sem_rajada_m": 0.09,
+        "rolagem_max_graus": 1.2,
+        "arfagem_max_graus": 0.17,
+        "guinada_max_graus": 0.56,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 469.05,
+        "potencia_pico_linha_base_kW": 469.15,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.04,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.04 s na janela.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.c6.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — pairar a 10 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 3.47,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.15,
+        "desvio_lateral_max_m": 0.13,
+        "desvio_max_devido_a_rajada_m": 0.15,
+        "desvio_max_linha_base_sem_rajada_m": 0.09,
+        "rolagem_max_graus": 1.88,
+        "arfagem_max_graus": 0.17,
+        "guinada_max_graus": 0.62,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 475.25,
+        "potencia_pico_linha_base_kW": 469.15,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.04,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.04 s na janela.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar10.deg.W15.4",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — pairar a 10 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar10",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 10.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 3.47,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.15,
+        "desvio_lateral_max_m": 0.14,
+        "desvio_max_devido_a_rajada_m": 0.15,
+        "desvio_max_linha_base_sem_rajada_m": 0.09,
+        "rolagem_max_graus": 3.07,
+        "arfagem_max_graus": 0.21,
+        "guinada_max_graus": 0.63,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 464.89,
+        "potencia_pico_linha_base_kW": 469.15,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar10_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c1.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — pairar a 50 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.08,
+        "desvio_lateral_max_m": 0.08,
+        "desvio_max_devido_a_rajada_m": 0.08,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 1.66,
+        "arfagem_max_graus": 0.01,
+        "guinada_max_graus": 0.3,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 443.19,
+        "potencia_pico_linha_base_kW": 442.24,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c3.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — pairar a 50 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.19,
+        "desvio_lateral_max_m": 0.18,
+        "desvio_max_devido_a_rajada_m": 0.18,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 2.96,
+        "arfagem_max_graus": 0.03,
+        "guinada_max_graus": 0.55,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 444.71,
+        "potencia_pico_linha_base_kW": 442.24,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c6.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — pairar a 50 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.23,
+        "desvio_lateral_max_m": 0.22,
+        "desvio_max_devido_a_rajada_m": 0.22,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 3.1,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.56,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 444.37,
+        "potencia_pico_linha_base_kW": 442.24,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.deg.W0",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — pairar a 50 m — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 0.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.26,
+        "desvio_lateral_max_m": 0.25,
+        "desvio_max_devido_a_rajada_m": 0.25,
+        "desvio_max_linha_base_sem_rajada_m": 0.05,
+        "rolagem_max_graus": 3.45,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.63,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 442.09,
+        "potencia_pico_linha_base_kW": 442.24,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c1.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — pairar a 50 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.53,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.06,
+        "desvio_lateral_max_m": 0.06,
+        "desvio_max_devido_a_rajada_m": 0.06,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 1.21,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.32,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 455.88,
+        "potencia_pico_linha_base_kW": 456.27,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c3.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — pairar a 50 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.53,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.13,
+        "desvio_lateral_max_m": 0.12,
+        "desvio_max_devido_a_rajada_m": 0.13,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 2.01,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.53,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 455.33,
+        "potencia_pico_linha_base_kW": 456.27,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c6.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — pairar a 50 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.53,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.18,
+        "desvio_lateral_max_m": 0.17,
+        "desvio_max_devido_a_rajada_m": 0.17,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 2.35,
+        "arfagem_max_graus": 0.04,
+        "guinada_max_graus": 0.6,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 457.52,
+        "potencia_pico_linha_base_kW": 456.27,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.deg.W7.7",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — pairar a 50 m — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 1.53,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.19,
+        "desvio_lateral_max_m": 0.18,
+        "desvio_max_devido_a_rajada_m": 0.19,
+        "desvio_max_linha_base_sem_rajada_m": 0.06,
+        "rolagem_max_graus": 2.59,
+        "arfagem_max_graus": 0.06,
+        "guinada_max_graus": 0.65,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 444.93,
+        "potencia_pico_linha_base_kW": 456.27,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c1.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — pairar a 50 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 2.92,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.07,
+        "desvio_lateral_max_m": 0.05,
+        "desvio_max_devido_a_rajada_m": 0.05,
+        "desvio_max_linha_base_sem_rajada_m": 0.07,
+        "rolagem_max_graus": 0.9,
+        "arfagem_max_graus": 0.14,
+        "guinada_max_graus": 0.37,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 474.03,
+        "potencia_pico_linha_base_kW": 474.28,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.06,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.06 s na janela.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c3.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — pairar a 50 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 2.92,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.1,
+        "desvio_lateral_max_m": 0.09,
+        "desvio_max_devido_a_rajada_m": 0.1,
+        "desvio_max_linha_base_sem_rajada_m": 0.07,
+        "rolagem_max_graus": 1.38,
+        "arfagem_max_graus": 0.13,
+        "guinada_max_graus": 0.54,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 474.1,
+        "potencia_pico_linha_base_kW": 474.28,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.c6.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — pairar a 50 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 2.92,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.15,
+        "desvio_lateral_max_m": 0.13,
+        "desvio_max_devido_a_rajada_m": 0.14,
+        "desvio_max_linha_base_sem_rajada_m": 0.07,
+        "rolagem_max_graus": 1.75,
+        "arfagem_max_graus": 0.13,
+        "guinada_max_graus": 0.64,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 474.99,
+        "potencia_pico_linha_base_kW": 474.28,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.pairar50.deg.W15.4",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — pairar a 50 m — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "pairar50",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 8,
+        "V_ar_no_inicio_m_s": 2.92,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.15,
+        "desvio_lateral_max_m": 0.15,
+        "desvio_max_devido_a_rajada_m": 0.15,
+        "desvio_max_linha_base_sem_rajada_m": 0.07,
+        "rolagem_max_graus": 2,
+        "arfagem_max_graus": 0.16,
+        "guinada_max_graus": 0.71,
+        "perda_altitude_max_m": 0,
+        "potencia_pico_kW": 469.87,
+        "potencia_pico_linha_base_kW": 474.28,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_pairar50_lateral_turbulencia.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c1.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.54,
+        "V_ar_no_inicio_m_s": 25.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.36,
+        "desvio_lateral_max_m": 0.31,
+        "desvio_max_devido_a_rajada_m": 0.31,
+        "desvio_max_linha_base_sem_rajada_m": 0.26,
+        "rolagem_max_graus": 1.69,
+        "arfagem_max_graus": 6.41,
+        "guinada_max_graus": 3.55,
+        "perda_altitude_max_m": 0.14,
+        "potencia_pico_kW": 277.51,
+        "potencia_pico_linha_base_kW": 277.52,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 0,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c3.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.54,
+        "V_ar_no_inicio_m_s": 25.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.87,
+        "desvio_lateral_max_m": 0.85,
+        "desvio_max_devido_a_rajada_m": 0.85,
+        "desvio_max_linha_base_sem_rajada_m": 0.26,
+        "rolagem_max_graus": 3.08,
+        "arfagem_max_graus": 6.45,
+        "guinada_max_graus": 8.8,
+        "perda_altitude_max_m": 0.14,
+        "potencia_pico_kW": 277.41,
+        "potencia_pico_linha_base_kW": 277.52,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 12.96,
+        "tempo_volta_0_5m_rel_linha_base_s": 12.96
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c6.W0",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.54,
+        "V_ar_no_inicio_m_s": 25.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 1.82,
+        "desvio_lateral_max_m": 1.82,
+        "desvio_max_devido_a_rajada_m": 1.82,
+        "desvio_max_linha_base_sem_rajada_m": 0.26,
+        "rolagem_max_graus": 3.73,
+        "arfagem_max_graus": 6.86,
+        "guinada_max_graus": 12.78,
+        "perda_altitude_max_m": 0.14,
+        "potencia_pico_kW": 277.18,
+        "potencia_pico_linha_base_kW": 277.52,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": 18.06,
+        "tempo_volta_0_5m_rel_linha_base_s": 18.06
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.deg.W0",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — meio da transição (V_ar > 25 m/s) — Dryden W20 = 0 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.54,
+        "V_ar_no_inicio_m_s": 26.94,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 3.12,
+        "desvio_lateral_max_m": 3.11,
+        "desvio_max_devido_a_rajada_m": 3.11,
+        "desvio_max_linha_base_sem_rajada_m": 0.26,
+        "rolagem_max_graus": 3.27,
+        "arfagem_max_graus": 6.49,
+        "guinada_max_graus": 16.91,
+        "perda_altitude_max_m": 0.14,
+        "potencia_pico_kW": 278.03,
+        "potencia_pico_linha_base_kW": 277.52,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": null
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": false,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c1.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.39,
+        "V_ar_no_inicio_m_s": 25.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 0.97,
+        "desvio_lateral_max_m": 0.87,
+        "desvio_max_devido_a_rajada_m": 0.29,
+        "desvio_max_linha_base_sem_rajada_m": 1.13,
+        "rolagem_max_graus": 2.48,
+        "arfagem_max_graus": 8.42,
+        "guinada_max_graus": 5.09,
+        "perda_altitude_max_m": 0.26,
+        "potencia_pico_kW": 292.29,
+        "potencia_pico_linha_base_kW": 292.3,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c3.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.39,
+        "V_ar_no_inicio_m_s": 25.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 1.36,
+        "desvio_lateral_max_m": 1.34,
+        "desvio_max_devido_a_rajada_m": 0.83,
+        "desvio_max_linha_base_sem_rajada_m": 1.13,
+        "rolagem_max_graus": 2.95,
+        "arfagem_max_graus": 8.49,
+        "guinada_max_graus": 10.88,
+        "perda_altitude_max_m": 0.24,
+        "potencia_pico_kW": 291.83,
+        "potencia_pico_linha_base_kW": 292.3,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": 12.61
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c6.W7.7",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.39,
+        "V_ar_no_inicio_m_s": 25.01,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 2.26,
+        "desvio_lateral_max_m": 2.22,
+        "desvio_max_devido_a_rajada_m": 1.65,
+        "desvio_max_linha_base_sem_rajada_m": 1.13,
+        "rolagem_max_graus": 3.77,
+        "arfagem_max_graus": 9.27,
+        "guinada_max_graus": 15.37,
+        "perda_altitude_max_m": 0.27,
+        "potencia_pico_kW": 292.23,
+        "potencia_pico_linha_base_kW": 292.3,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": 18.71
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.deg.W7.7",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — meio da transição (V_ar > 25 m/s) — Dryden W20 = 7.7 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 27.39,
+        "V_ar_no_inicio_m_s": 26.67,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 4.06,
+        "desvio_lateral_max_m": 4.05,
+        "desvio_max_devido_a_rajada_m": 3.38,
+        "desvio_max_linha_base_sem_rajada_m": 1.13,
+        "rolagem_max_graus": 3.49,
+        "arfagem_max_graus": 8.87,
+        "guinada_max_graus": 19.55,
+        "perda_altitude_max_m": 0.29,
+        "potencia_pico_kW": 291.04,
+        "potencia_pico_linha_base_kW": 292.3,
+        "motor_saturou": false,
+        "tempo_motor_saturado_s": 0,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": null
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": false,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c1.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 1 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 1,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 30.57,
+        "V_ar_no_inicio_m_s": 25.07,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 1.27,
+        "desvio_lateral_max_m": 1.22,
+        "desvio_max_devido_a_rajada_m": 0.48,
+        "desvio_max_linha_base_sem_rajada_m": 1.22,
+        "rolagem_max_graus": 3.77,
+        "arfagem_max_graus": 13.8,
+        "guinada_max_graus": 10.07,
+        "perda_altitude_max_m": 1.07,
+        "potencia_pico_kW": 342.48,
+        "potencia_pico_linha_base_kW": 341.32,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.33,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": 0
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.33 s na janela. Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c3.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 3 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 3,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 30.57,
+        "V_ar_no_inicio_m_s": 25.07,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 1.47,
+        "desvio_lateral_max_m": 1.42,
+        "desvio_max_devido_a_rajada_m": 0.82,
+        "desvio_max_linha_base_sem_rajada_m": 1.22,
+        "rolagem_max_graus": 3.78,
+        "arfagem_max_graus": 13.6,
+        "guinada_max_graus": 12.6,
+        "perda_altitude_max_m": 1.16,
+        "potencia_pico_kW": 340.12,
+        "potencia_pico_linha_base_kW": 341.32,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.32,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": 11.93
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.32 s na janela. Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.c6.W15.4",
+      "nome": "Rajada lateral 10 m/s 1-cos 6 s — meio da transição (V_ar > 25 m/s) — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "1-cos",
+          "duracao_s": 6,
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 30.57,
+        "V_ar_no_inicio_m_s": 25.07,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 1.9,
+        "desvio_lateral_max_m": 1.73,
+        "desvio_max_devido_a_rajada_m": 1.47,
+        "desvio_max_linha_base_sem_rajada_m": 1.22,
+        "rolagem_max_graus": 3.79,
+        "arfagem_max_graus": 14.17,
+        "guinada_max_graus": 15.72,
+        "perda_altitude_max_m": 0.96,
+        "potencia_pico_kW": 341.07,
+        "potencia_pico_linha_base_kW": 341.32,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.4,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": 19.23
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": true,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.4 s na janela. Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    },
+    {
+      "id": "7.transicao.deg.W15.4",
+      "nome": "Rajada lateral 10 m/s degrau (permanente) — meio da transição (V_ar > 25 m/s) — Dryden W20 = 15.4 m/s",
+      "pedido": "Teste 7: rajadas laterais de 10 m/s (1-cos 1/3/6 s e degrau) em pairar a 10 m, a 50 m e no meio da transição, com turbulência Dryden de fundo.",
+      "condicoes": {
+        "cenario": "transicao",
+        "rajada": {
+          "forma": "degrau",
+          "duracao_s": "permanente",
+          "amplitude_m_s": [
+            0,
+            0,
+            10
+          ],
+          "direcao": "+Z do mundo (lateral)"
+        },
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_alvo_m": 50.85,
+        "inicio_simulacao": "pairando a 50 m, transição completa a partir do pairar",
+        "carga": "padrão (2 ocupantes)",
+        "versao_projeto": "diag_bateria_folgada"
+      },
+      "medido": {
+        "t_inicio_rajada_s": 30.57,
+        "V_ar_no_inicio_m_s": 26.42,
+        "voando_no_inicio_da_rajada": true,
+        "desvio_max_posicao_m": 3.4,
+        "desvio_lateral_max_m": 3.38,
+        "desvio_max_devido_a_rajada_m": 3.34,
+        "desvio_max_linha_base_sem_rajada_m": 1.22,
+        "rolagem_max_graus": 4.53,
+        "arfagem_max_graus": 13.89,
+        "guinada_max_graus": 20.35,
+        "perda_altitude_max_m": 1.02,
+        "potencia_pico_kW": 346.64,
+        "potencia_pico_linha_base_kW": 341.32,
+        "motor_saturou": true,
+        "tempo_motor_saturado_s": 0.27,
+        "tempo_bateria_limitando_s": 0,
+        "toque_no_chao": false,
+        "toque_antes_da_rajada": false,
+        "dano": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_volta_0_5m_s": null,
+        "tempo_volta_0_5m_rel_linha_base_s": null
+      },
+      "esperado": {
+        "desvio_max_posicao_m": "< 3",
+        "rolagem_max_graus": "< 20",
+        "dano": false,
+        "toque_no_chao": false
+      },
+      "aprovado": false,
+      "criterio": "voando no início da rajada, desvio máximo de posição (absoluto, inclui turbulência) < 3 m, |rolagem| < 20°, sem toque no chão nem dano",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a14_transicao_lateral.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_rolagem.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_potencia.svg",
+        "resultados/diag_bateria_folgada/a14_transicao_lateral_turbulencia.svg"
+      ],
+      "observacoes": "Rotor saturado 0.27 s na janela. Não voltou a ±0,5 m do ponto de referência até o fim da observação (com turbulência, pode ser efeito da própria turbulência; ver tempo relativo à linha de base). Início do cenário: pairando a 50 m, transição completa a partir do pairar. Desvio medido em relação à trajetória ideal (linha z = z0 na altitude alvo); ao longo da trajetória não conta.",
+      "semente": 20261211
+    }
+  ]
+}

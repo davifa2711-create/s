@@ -1,0 +1,2778 @@
+{
+  "agente": 15,
+  "semente": 20261215,
+  "versao_projeto": "corrigido",
+  "data": "2026-12-11T19:01:37.096Z",
+  "limite_trem_pouso_m_s": 3,
+  "observacoes": "Teste 8 (falha de motor). Original não paira (bateria 8C ≈ 382 kW < ~435 kW): começa no ar e já desce antes da falha (ver medido.na_falha). ",
+  "testes": [
+    {
+      "id": "8.T",
+      "nome": "Teoria do momento: empuxo máximo com 3 rotores em equilíbrio de momento",
+      "pedido": "Empuxo máximo possível com 3 rotores mantendo equilíbrio de rolagem e arfagem, comparado ao peso; potência por motor ou arranjo que tornaria a falha em pairar sobrevivível.",
+      "condicoes": {
+        "rho_kg_m3": 1.225,
+        "nivel_do_mar": true
+      },
+      "medido": {
+        "massa_kg": 1281.8,
+        "peso_N": 12574,
+        "fator_empuxo_pairar_k": 1.12,
+        "rotor": {
+          "diametro_m": 2.4,
+          "area_m2": 4.524,
+          "Pmax_eixo_kW": 110,
+          "FM": 0.7
+        },
+        "Tmax_por_rotor_modelo_sim_N": 4035,
+        "Tmax_por_rotor_teoria_momento_N": 4035,
+        "P_bateria_disponivel_kW": 462.39,
+        "posicoes_rotores_rel_CG_xz_m": [
+          [
+            1.7,
+            -1.8
+          ],
+          [
+            1.7,
+            1.8
+          ],
+          [
+            -1.7,
+            -1.8
+          ],
+          [
+            -1.7,
+            1.8
+          ]
+        ],
+        "deslocamento_CG_do_centroide_dos_rotores_m": [
+          0,
+          0
+        ],
+        "soma_estrita_com_CG_real_por_rotor_falho_N": [
+          0,
+          0,
+          8071,
+          8071
+        ],
+        "nota_CG": "Σ estrito com o CG real (sem usar inclinação dos eixos para o resíduo de momento); a análise usa o centroide dos rotores",
+        "quadrirrotor_real_por_rotor_falho": [
+          {
+            "rotor_falho": 1,
+            "soma_N": 8071,
+            "T_N": [
+              0,
+              4035,
+              4035,
+              0
+            ]
+          },
+          {
+            "rotor_falho": 2,
+            "soma_N": 8071,
+            "T_N": [
+              4035,
+              0,
+              0,
+              4035
+            ]
+          },
+          {
+            "rotor_falho": 3,
+            "soma_N": 8071,
+            "T_N": [
+              4035,
+              0,
+              0,
+              4035
+            ]
+          },
+          {
+            "rotor_falho": 4,
+            "soma_N": 8071,
+            "T_N": [
+              0,
+              4035,
+              4035,
+              0
+            ]
+          }
+        ],
+        "pior_caso": {
+          "rotor_falho": 1,
+          "soma_N": 8071,
+          "T_N": [
+            0,
+            4035,
+            4035,
+            0
+          ]
+        },
+        "empuxo_max_3_rotores_N": 8071,
+        "razao_empuxo_max_peso": 0.642,
+        "razao_empuxo_max_peso_com_download": 0.573,
+        "pairar_com_falha_viavel": false,
+        "potencia_por_motor_para_pairar_com_falha": {
+          "k1_00": {
+            "Tmax_por_rotor_N": 6287,
+            "P_eixo_por_motor_kW": 213.91
+          },
+          "k1_12": {
+            "Tmax_por_rotor_N": 7042,
+            "P_eixo_por_motor_kW": 253.55
+          }
+        },
+        "arranjos": [
+          {
+            "arranjo": "quadrirrotor X (atual, CG centrado)",
+            "motores": 4,
+            "area_disco_por_rotor_m2": 4.524,
+            "fracao_empuxo_pior_falha": 0.5,
+            "rotores_equivalentes_pior_falha": 2,
+            "P_pairar_por_motor_sem_falha_kW": 89.65,
+            "necessario_para_pairar_com_falha_k1_00": {
+              "Tmax_por_rotor_N": 6287,
+              "P_eixo_por_motor_kW": 213.92
+            },
+            "necessario_para_pairar_com_falha_k1_12": {
+              "Tmax_por_rotor_N": 7042,
+              "P_eixo_por_motor_kW": 253.56
+            },
+            "empuxo_max_pos_falha_com_mesma_potencia_instalada_N": 8071,
+            "razao_empuxo_peso_pos_falha_mesma_potencia": 0.642
+          },
+          {
+            "arranjo": "hexarrotor plano",
+            "motores": 6,
+            "area_disco_por_rotor_m2": 3.016,
+            "fracao_empuxo_pior_falha": 0.667,
+            "rotores_equivalentes_pior_falha": 4,
+            "P_pairar_por_motor_sem_falha_kW": 59.76,
+            "necessario_para_pairar_com_falha_k1_00": {
+              "Tmax_por_rotor_N": 3144,
+              "P_eixo_por_motor_kW": 92.63
+            },
+            "necessario_para_pairar_com_falha_k1_12": {
+              "Tmax_por_rotor_N": 3521,
+              "P_eixo_por_motor_kW": 109.79
+            },
+            "empuxo_max_pos_falha_com_mesma_potencia_instalada_N": 10761,
+            "razao_empuxo_peso_pos_falha_mesma_potencia": 0.856
+          },
+          {
+            "arranjo": "octorrotor plano",
+            "motores": 8,
+            "area_disco_por_rotor_m2": 2.262,
+            "fracao_empuxo_pior_falha": 0.75,
+            "rotores_equivalentes_pior_falha": 6,
+            "P_pairar_por_motor_sem_falha_kW": 44.82,
+            "necessario_para_pairar_com_falha_k1_00": {
+              "Tmax_por_rotor_N": 2096,
+              "P_eixo_por_motor_kW": 58.22
+            },
+            "necessario_para_pairar_com_falha_k1_12": {
+              "Tmax_por_rotor_N": 2347,
+              "P_eixo_por_motor_kW": 69.01
+            },
+            "empuxo_max_pos_falha_com_mesma_potencia_instalada_N": 12106,
+            "razao_empuxo_peso_pos_falha_mesma_potencia": 0.963
+          },
+          {
+            "arranjo": "X8 coaxial (4 braços × 2 rotores, sem perda de interferência)",
+            "motores": 8,
+            "area_disco_por_rotor_m2": 4.524,
+            "fracao_empuxo_pior_falha": 0.815,
+            "rotores_equivalentes_pior_falha": 5.175,
+            "P_pairar_por_motor_sem_falha_kW": 44.82,
+            "necessario_para_pairar_com_falha_k1_00": {
+              "Tmax_por_rotor_N": 2430,
+              "P_eixo_por_motor_kW": 51.4
+            },
+            "necessario_para_pairar_com_falha_k1_12": {
+              "Tmax_por_rotor_N": 2722,
+              "P_eixo_por_motor_kW": 60.92
+            },
+            "empuxo_max_pos_falha_com_mesma_potencia_instalada_N": 13155,
+            "razao_empuxo_peso_pos_falha_mesma_potencia": 1.046,
+            "nota": "P por motor; empuxo em unidades de 1 rotor isolado no disco do braço; interferência coaxial (~+10–20 % de potência) não incluída"
+          }
+        ],
+        "nota": "Equilíbrio de rolagem e arfagem obriga o rotor diagonalmente oposto ao falho a ~0 (T4 = T1 = 0, T2 = T3): sobram 2·Tmax. Guinada (rotores 2 e 3 giram no mesmo sentido) é compensada por inclinação diferencial do eixo, não entra no balanço de empuxo."
+      },
+      "esperado": {
+        "empuxo_max_3_rotores_N_min": 14083
+      },
+      "aprovado": false,
+      "criterio": "Σ T (3 rotores, momentos de rolagem/arfagem nulos) ≥ 1,12·peso (pairar com download da esteira)",
+      "graficos": [],
+      "observacoes": "Equilíbrio de rolagem e arfagem obriga o rotor diagonalmente oposto ao falho a ~0 (T4 = T1 = 0, T2 = T3): sobram 2·Tmax. Guinada (rotores 2 e 3 giram no mesmo sentido) é compensada por inclinação diferencial do eixo, não entra no balanço de empuxo.",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar10.r1.v0",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — pairar a 10 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": {
+          "pairando": 10
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 10.03,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 0.01,
+          "P_total_kW": 336.75,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7944,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 2.37,
+        "v_toque_vertical_m_s": 8.16,
+        "V_solo_no_toque_m_s": 0.01,
+        "v_impacto_max_m_s": 8.7,
+        "v_toque_piloto_m_s": 8.13,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 0.97,
+        "arfagem_max_graus": 4.39,
+        "rolagem_final_graus": 0.86,
+        "vz_min_m_s": -8.16,
+        "perda_altura_max_m": 10.31,
+        "parou": true,
+        "t_ate_parar_s": 2.89,
+        "distancia_ate_parar_m": 0.13,
+        "energia_pos_falha_kWh": 0.162,
+        "P_bateria_max_pos_falha_kW": 252.91,
+        "soc_final": 0.892,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.282,
+            "tempo_s": 3,
+            "P_pico_kW": 392.93
+          },
+          "pousar": {
+            "energia_kWh": 0.162,
+            "tempo_s": 3.89,
+            "P_pico_kW": 244.87
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "5.37 s: Toque no solo: v = 8.13 m/s"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 1",
+          "5.41 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar10_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar10_vz.svg",
+        "resultados/corrigido/a15_t8_pairar10_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar10.r1.v1",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — pairar a 10 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": {
+          "pairando": 10
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 10.01,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 5.52,
+          "P_total_kW": 339.8,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7977,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 2.37,
+        "v_toque_vertical_m_s": 8.25,
+        "V_solo_no_toque_m_s": 0.02,
+        "v_impacto_max_m_s": 8.28,
+        "v_toque_piloto_m_s": 8.25,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 32.27,
+        "arfagem_max_graus": 1.81,
+        "rolagem_final_graus": -0.85,
+        "vz_min_m_s": -8.25,
+        "perda_altura_max_m": 10.3,
+        "parou": true,
+        "t_ate_parar_s": 4.14,
+        "distancia_ate_parar_m": 0.23,
+        "energia_pos_falha_kWh": 0.151,
+        "P_bateria_max_pos_falha_kW": 263.48,
+        "soc_final": 0.893,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.281,
+            "tempo_s": 3,
+            "P_pico_kW": 373.71
+          },
+          "pousar": {
+            "energia_kWh": 0.151,
+            "tempo_s": 4.58,
+            "P_pico_kW": 232.35
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.22
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "5.38 s: Toque no solo: v = 8.25 m/s",
+          "7.58 s: Fim da fase pousar (4.6 s)",
+          "7.58 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 1",
+          "5.42 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar10_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar10_vz.svg",
+        "resultados/corrigido/a15_t8_pairar10_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar10.r1.v2",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — pairar a 10 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": {
+          "pairando": 10
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 9.95,
+          "vz_m_s": 0.03,
+          "V_ar_m_s": 9.78,
+          "P_total_kW": 342.93,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 8008,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 2.37,
+        "v_toque_vertical_m_s": 8.23,
+        "V_solo_no_toque_m_s": 0.43,
+        "v_impacto_max_m_s": 8.24,
+        "v_toque_piloto_m_s": 8.24,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 35.19,
+        "arfagem_max_graus": 1.32,
+        "rolagem_final_graus": 3.98,
+        "vz_min_m_s": -8.24,
+        "perda_altura_max_m": 10.23,
+        "parou": true,
+        "t_ate_parar_s": 4.68,
+        "distancia_ate_parar_m": 0.97,
+        "energia_pos_falha_kWh": 0.139,
+        "P_bateria_max_pos_falha_kW": 283.82,
+        "soc_final": 0.893,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.288,
+            "tempo_s": 3,
+            "P_pico_kW": 370.66
+          },
+          "pousar": {
+            "energia_kWh": 0.139,
+            "tempo_s": 4.57,
+            "P_pico_kW": 222.65
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0.1,
+            "P_pico_kW": 5.7
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "5.37 s: Toque no solo: v = 8.24 m/s",
+          "7.58 s: Fim da fase pousar (4.6 s)",
+          "7.58 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 1",
+          "5.41 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar10_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar10_vz.svg",
+        "resultados/corrigido/a15_t8_pairar10_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar10.r3.v0",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — pairar a 10 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": {
+          "pairando": 10
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 10.03,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 0.01,
+          "P_total_kW": 336.75,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7837,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 2.35,
+        "v_toque_vertical_m_s": 8.22,
+        "V_solo_no_toque_m_s": 0.1,
+        "v_impacto_max_m_s": 8.99,
+        "v_toque_piloto_m_s": 8.09,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 0.77,
+        "arfagem_max_graus": 5.69,
+        "rolagem_final_graus": 0.64,
+        "vz_min_m_s": -8.22,
+        "perda_altura_max_m": 10.3,
+        "parou": true,
+        "t_ate_parar_s": 2.85,
+        "distancia_ate_parar_m": 0.24,
+        "energia_pos_falha_kWh": 0.157,
+        "P_bateria_max_pos_falha_kW": 252.98,
+        "soc_final": 0.893,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.282,
+            "tempo_s": 3,
+            "P_pico_kW": 392.93
+          },
+          "pousar": {
+            "energia_kWh": 0.157,
+            "tempo_s": 3.85,
+            "P_pico_kW": 243.66
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "5.35 s: Toque no solo: v = 8.09 m/s"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 3",
+          "5.38 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar10_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar10_vz.svg",
+        "resultados/corrigido/a15_t8_pairar10_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar10.r3.v1",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — pairar a 10 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": {
+          "pairando": 10
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 10.01,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 5.52,
+          "P_total_kW": 339.8,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7968,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 2.36,
+        "v_toque_vertical_m_s": 8.28,
+        "V_solo_no_toque_m_s": 0.04,
+        "v_impacto_max_m_s": 8.32,
+        "v_toque_piloto_m_s": 8.31,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 32.69,
+        "arfagem_max_graus": 2.88,
+        "rolagem_final_graus": 0.03,
+        "vz_min_m_s": -8.3,
+        "perda_altura_max_m": 10.29,
+        "parou": true,
+        "t_ate_parar_s": 4.15,
+        "distancia_ate_parar_m": 0.25,
+        "energia_pos_falha_kWh": 0.147,
+        "P_bateria_max_pos_falha_kW": 247.46,
+        "soc_final": 0.893,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.281,
+            "tempo_s": 3,
+            "P_pico_kW": 373.71
+          },
+          "pousar": {
+            "energia_kWh": 0.147,
+            "tempo_s": 4.56,
+            "P_pico_kW": 232.74
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.21
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "5.36 s: Toque no solo: v = 8.31 m/s",
+          "7.57 s: Fim da fase pousar (4.6 s)",
+          "7.57 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 3",
+          "5.40 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar10_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar10_vz.svg",
+        "resultados/corrigido/a15_t8_pairar10_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar10.r3.v2",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — pairar a 10 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": {
+          "pairando": 10
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 9.95,
+          "vz_m_s": 0.03,
+          "V_ar_m_s": 9.78,
+          "P_total_kW": 342.93,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 8006,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 2.34,
+        "v_toque_vertical_m_s": 8.28,
+        "V_solo_no_toque_m_s": 0.45,
+        "v_impacto_max_m_s": 8.45,
+        "v_toque_piloto_m_s": 8.27,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 35.49,
+        "arfagem_max_graus": 4.25,
+        "rolagem_final_graus": -0.01,
+        "vz_min_m_s": -8.29,
+        "perda_altura_max_m": 10.24,
+        "parou": true,
+        "t_ate_parar_s": 4.22,
+        "distancia_ate_parar_m": 0.99,
+        "energia_pos_falha_kWh": 0.134,
+        "P_bateria_max_pos_falha_kW": 232.1,
+        "soc_final": 0.893,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.288,
+            "tempo_s": 3,
+            "P_pico_kW": 370.66
+          },
+          "pousar": {
+            "energia_kWh": 0.134,
+            "tempo_s": 4.54,
+            "P_pico_kW": 219.56
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.6
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "5.34 s: Toque no solo: v = 8.27 m/s",
+          "7.55 s: Fim da fase pousar (4.5 s)",
+          "7.55 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 3",
+          "5.38 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar10_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar10_vz.svg",
+        "resultados/corrigido/a15_t8_pairar10_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar30.r1.v0",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — pairar a 30 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": {
+          "pairando": 30
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 30.03,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 0.01,
+          "P_total_kW": 337.37,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7934,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 4.2,
+        "v_toque_vertical_m_s": 13.49,
+        "V_solo_no_toque_m_s": 0.1,
+        "v_impacto_max_m_s": 18.17,
+        "v_toque_piloto_m_s": 13.56,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 0.62,
+        "arfagem_max_graus": 16.82,
+        "rolagem_final_graus": -0.1,
+        "vz_min_m_s": -13.49,
+        "perda_altura_max_m": 30.37,
+        "parou": true,
+        "t_ate_parar_s": 4.25,
+        "distancia_ate_parar_m": 0.03,
+        "energia_pos_falha_kWh": 0.279,
+        "P_bateria_max_pos_falha_kW": 253.38,
+        "soc_final": 0.89,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.282,
+            "tempo_s": 3,
+            "P_pico_kW": 393.66
+          },
+          "pousar": {
+            "energia_kWh": 0.278,
+            "tempo_s": 5.25,
+            "P_pico_kW": 244.97
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "7.20 s: Toque no solo: v = 13.56 m/s"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 1",
+          "7.22 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar30_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar30_vz.svg",
+        "resultados/corrigido/a15_t8_pairar30_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar30.r1.v1",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — pairar a 30 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": {
+          "pairando": 30
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 30.01,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 5.88,
+          "P_total_kW": 339.31,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7978,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 4.17,
+        "v_toque_vertical_m_s": 13.59,
+        "V_solo_no_toque_m_s": 0.18,
+        "v_impacto_max_m_s": 18.61,
+        "v_toque_piloto_m_s": 13.69,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 18.04,
+        "arfagem_max_graus": 14.52,
+        "rolagem_final_graus": -14.01,
+        "vz_min_m_s": -13.59,
+        "perda_altura_max_m": 30.35,
+        "parou": true,
+        "t_ate_parar_s": 6.04,
+        "distancia_ate_parar_m": 0.29,
+        "energia_pos_falha_kWh": 0.251,
+        "P_bateria_max_pos_falha_kW": 263.98,
+        "soc_final": 0.891,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.278,
+            "tempo_s": 3,
+            "P_pico_kW": 373.68
+          },
+          "pousar": {
+            "energia_kWh": 0.251,
+            "tempo_s": 6.37,
+            "P_pico_kW": 233.64
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.2
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "7.17 s: Toque no solo: v = 13.69 m/s",
+          "9.38 s: Fim da fase pousar (6.4 s)",
+          "9.38 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 1",
+          "7.19 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar30_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar30_vz.svg",
+        "resultados/corrigido/a15_t8_pairar30_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar30.r1.v2",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — pairar a 30 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": {
+          "pairando": 30
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 29.93,
+          "vz_m_s": 0,
+          "V_ar_m_s": 11.18,
+          "P_total_kW": 357.2,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7965,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 4.13,
+        "v_toque_vertical_m_s": 13.63,
+        "V_solo_no_toque_m_s": 0.96,
+        "v_impacto_max_m_s": 16.28,
+        "v_toque_piloto_m_s": 13.65,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 42.46,
+        "arfagem_max_graus": 2.64,
+        "rolagem_final_graus": 3.96,
+        "vz_min_m_s": -13.64,
+        "perda_altura_max_m": 30.27,
+        "parou": true,
+        "t_ate_parar_s": 6.71,
+        "distancia_ate_parar_m": 2.49,
+        "energia_pos_falha_kWh": 0.222,
+        "P_bateria_max_pos_falha_kW": 294.32,
+        "soc_final": 0.891,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.285,
+            "tempo_s": 3,
+            "P_pico_kW": 368.64
+          },
+          "pousar": {
+            "energia_kWh": 0.221,
+            "tempo_s": 6.33,
+            "P_pico_kW": 227.52
+          },
+          "concluido": {
+            "energia_kWh": 0.001,
+            "tempo_s": 0.37,
+            "P_pico_kW": 5.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "7.13 s: Toque no solo: v = 13.65 m/s",
+          "9.34 s: Fim da fase pousar (6.3 s)",
+          "9.34 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 1",
+          "7.15 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar30_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar30_vz.svg",
+        "resultados/corrigido/a15_t8_pairar30_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar30.r3.v0",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — pairar a 30 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": {
+          "pairando": 30
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 30.03,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 0.01,
+          "P_total_kW": 337.37,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7830,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 4.17,
+        "v_toque_vertical_m_s": 13.52,
+        "V_solo_no_toque_m_s": 0.06,
+        "v_impacto_max_m_s": 18.36,
+        "v_toque_piloto_m_s": 13.47,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 1.14,
+        "arfagem_max_graus": 6.56,
+        "rolagem_final_graus": -1.14,
+        "vz_min_m_s": -13.52,
+        "perda_altura_max_m": 30.34,
+        "parou": true,
+        "t_ate_parar_s": 4.75,
+        "distancia_ate_parar_m": 0.1,
+        "energia_pos_falha_kWh": 0.27,
+        "P_bateria_max_pos_falha_kW": 253.44,
+        "soc_final": 0.891,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.282,
+            "tempo_s": 3,
+            "P_pico_kW": 393.66
+          },
+          "pousar": {
+            "energia_kWh": 0.27,
+            "tempo_s": 5.75,
+            "P_pico_kW": 243.82
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "7.17 s: Toque no solo: v = 13.47 m/s"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 3",
+          "7.20 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar30_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar30_vz.svg",
+        "resultados/corrigido/a15_t8_pairar30_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar30.r3.v1",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — pairar a 30 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": {
+          "pairando": 30
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 30.01,
+          "vz_m_s": -0.01,
+          "V_ar_m_s": 5.88,
+          "P_total_kW": 339.31,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7960,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 4.17,
+        "v_toque_vertical_m_s": 13.55,
+        "V_solo_no_toque_m_s": 0.02,
+        "v_impacto_max_m_s": 13.56,
+        "v_toque_piloto_m_s": 13.56,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 32.47,
+        "arfagem_max_graus": 2.48,
+        "rolagem_final_graus": -27.51,
+        "vz_min_m_s": -13.55,
+        "perda_altura_max_m": 30.36,
+        "parou": true,
+        "t_ate_parar_s": 6.17,
+        "distancia_ate_parar_m": 0.32,
+        "energia_pos_falha_kWh": 0.246,
+        "P_bateria_max_pos_falha_kW": 246.52,
+        "soc_final": 0.891,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.278,
+            "tempo_s": 3,
+            "P_pico_kW": 373.68
+          },
+          "pousar": {
+            "energia_kWh": 0.246,
+            "tempo_s": 6.37,
+            "P_pico_kW": 234.07
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.18
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "7.17 s: Toque no solo: v = 13.56 m/s",
+          "9.38 s: Fim da fase pousar (6.4 s)",
+          "9.38 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 3",
+          "7.20 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar30_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar30_vz.svg",
+        "resultados/corrigido/a15_t8_pairar30_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.pairar30.r3.v2",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — pairar a 30 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": {
+          "pairando": 30
+        },
+        "fases": [
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 3,
+          "h_rodas_m": 29.93,
+          "vz_m_s": 0,
+          "V_ar_m_s": 11.18,
+          "P_total_kW": 357.2,
+          "bateria_limitada": false,
+          "fase": "pairar"
+        },
+        "empuxo_3_rotores_media_N": 7946,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 4.1,
+        "v_toque_vertical_m_s": 13.68,
+        "V_solo_no_toque_m_s": 0.77,
+        "v_impacto_max_m_s": 13.7,
+        "v_toque_piloto_m_s": 13.69,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 45.87,
+        "arfagem_max_graus": 2.3,
+        "rolagem_final_graus": -9.74,
+        "vz_min_m_s": -13.68,
+        "perda_altura_max_m": 30.28,
+        "parou": true,
+        "t_ate_parar_s": 6.32,
+        "distancia_ate_parar_m": 2.39,
+        "energia_pos_falha_kWh": 0.214,
+        "P_bateria_max_pos_falha_kW": 243.49,
+        "soc_final": 0.892,
+        "energia_por_fase": {
+          "pairar": {
+            "energia_kWh": 0.284,
+            "tempo_s": 3,
+            "P_pico_kW": 368.64
+          },
+          "pousar": {
+            "energia_kWh": 0.213,
+            "tempo_s": 6.3,
+            "P_pico_kW": 223.39
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0.02,
+            "P_pico_kW": 41.88
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/2: pairar",
+          "3.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "3.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "3.00 s: Fim da fase pairar (3.0 s)",
+          "3.00 s: Início da fase 2/2: pousar",
+          "7.10 s: Toque no solo: v = 13.69 m/s",
+          "9.30 s: Fim da fase pousar (6.3 s)",
+          "9.30 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "3.00 s: falha do motor 3",
+          "7.12 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_pairar30_altitude.svg",
+        "resultados/corrigido/a15_t8_pairar30_vz.svg",
+        "resultados/corrigido/a15_t8_pairar30_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.subida50.r1.v0",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — subida vertical a 4 m/s, falha ao passar por 50 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": "rodas a 30 m subindo a 4 m/s",
+        "fases": [
+          {
+            "tipo": "subir",
+            "altitude_m": 120,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 4.996,
+          "h_rodas_m": 50,
+          "vz_m_s": 4,
+          "V_ar_m_s": 4,
+          "P_total_kW": 369.12,
+          "bateria_limitada": false,
+          "fase": "subir"
+        },
+        "empuxo_3_rotores_media_N": 7575,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 6.62,
+        "v_toque_vertical_m_s": 17.01,
+        "V_solo_no_toque_m_s": 0.57,
+        "v_impacto_max_m_s": 24.88,
+        "v_toque_piloto_m_s": 17.05,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 27.58,
+        "arfagem_max_graus": 13.28,
+        "rolagem_final_graus": -27.15,
+        "vz_min_m_s": -17.01,
+        "perda_altura_max_m": 50.35,
+        "parou": true,
+        "t_ate_parar_s": 8.65,
+        "distancia_ate_parar_m": 0.78,
+        "energia_pos_falha_kWh": 0.431,
+        "P_bateria_max_pos_falha_kW": 277.64,
+        "soc_final": 0.884,
+        "energia_por_fase": {
+          "subir": {
+            "energia_kWh": 0.512,
+            "tempo_s": 5,
+            "P_pico_kW": 423.33
+          },
+          "pousar": {
+            "energia_kWh": 0.43,
+            "tempo_s": 8.82,
+            "P_pico_kW": 245.73
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.1
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/3: subir",
+          "5.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "5.00 s: Fim da fase subir (5.0 s)",
+          "5.00 s: Início da fase 2/2: pousar",
+          "11.61 s: Toque no solo: v = 17.05 m/s",
+          "13.82 s: Fim da fase pousar (8.8 s)",
+          "13.82 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 1",
+          "11.62 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_subida50_altitude.svg",
+        "resultados/corrigido/a15_t8_subida50_vz.svg",
+        "resultados/corrigido/a15_t8_subida50_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.subida50.r1.v1",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — subida vertical a 4 m/s, falha ao passar por 50 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": "rodas a 30 m subindo a 4 m/s",
+        "fases": [
+          {
+            "tipo": "subir",
+            "altitude_m": 120,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5.004,
+          "h_rodas_m": 50,
+          "vz_m_s": 3.99,
+          "V_ar_m_s": 8.7,
+          "P_total_kW": 380.47,
+          "bateria_limitada": false,
+          "fase": "subir"
+        },
+        "empuxo_3_rotores_media_N": 7561,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 6.58,
+        "v_toque_vertical_m_s": 17.1,
+        "V_solo_no_toque_m_s": 0.5,
+        "v_impacto_max_m_s": 24.82,
+        "v_toque_piloto_m_s": 17.2,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 24.2,
+        "arfagem_max_graus": 15.59,
+        "rolagem_final_graus": -4.05,
+        "vz_min_m_s": -17.1,
+        "perda_altura_max_m": 50.36,
+        "parou": true,
+        "t_ate_parar_s": 8.61,
+        "distancia_ate_parar_m": 0.81,
+        "energia_pos_falha_kWh": 0.384,
+        "P_bateria_max_pos_falha_kW": 300.26,
+        "soc_final": 0.885,
+        "energia_por_fase": {
+          "subir": {
+            "energia_kWh": 0.517,
+            "tempo_s": 5.01,
+            "P_pico_kW": 406.66
+          },
+          "pousar": {
+            "energia_kWh": 0.384,
+            "tempo_s": 8.78,
+            "P_pico_kW": 237.29
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.13
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/3: subir",
+          "5.01 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.01 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "5.01 s: Fim da fase subir (5.0 s)",
+          "5.01 s: Início da fase 2/2: pousar",
+          "11.59 s: Toque no solo: v = 17.20 m/s",
+          "13.79 s: Fim da fase pousar (8.8 s)",
+          "13.79 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 1",
+          "11.60 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_subida50_altitude.svg",
+        "resultados/corrigido/a15_t8_subida50_vz.svg",
+        "resultados/corrigido/a15_t8_subida50_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.subida50.r1.v2",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — subida vertical a 4 m/s, falha ao passar por 50 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": "rodas a 30 m subindo a 4 m/s",
+        "fases": [
+          {
+            "tipo": "subir",
+            "altitude_m": 120,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5.025,
+          "h_rodas_m": 50,
+          "vz_m_s": 3.98,
+          "V_ar_m_s": 15.22,
+          "P_total_kW": 404.21,
+          "bateria_limitada": false,
+          "fase": "subir"
+        },
+        "empuxo_3_rotores_media_N": 7420,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 6.51,
+        "v_toque_vertical_m_s": 17.17,
+        "V_solo_no_toque_m_s": 1.94,
+        "v_impacto_max_m_s": 21.72,
+        "v_toque_piloto_m_s": 17.24,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 45.86,
+        "arfagem_max_graus": 4.13,
+        "rolagem_final_graus": -28.43,
+        "vz_min_m_s": -17.17,
+        "perda_altura_max_m": 50.35,
+        "parou": true,
+        "t_ate_parar_s": 8.71,
+        "distancia_ate_parar_m": 5.54,
+        "energia_pos_falha_kWh": 0.323,
+        "P_bateria_max_pos_falha_kW": 321.21,
+        "soc_final": 0.885,
+        "energia_por_fase": {
+          "subir": {
+            "energia_kWh": 0.545,
+            "tempo_s": 5.03,
+            "P_pico_kW": 420.72
+          },
+          "pousar": {
+            "energia_kWh": 0.323,
+            "tempo_s": 8.71,
+            "P_pico_kW": 239.2
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 5.18
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/3: subir",
+          "5.03 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.03 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "5.03 s: Fim da fase subir (5.0 s)",
+          "5.03 s: Início da fase 2/2: pousar",
+          "11.53 s: Toque no solo: v = 17.24 m/s",
+          "13.74 s: Fim da fase pousar (8.7 s)",
+          "13.74 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.03 s: falha do motor 1",
+          "11.55 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_subida50_altitude.svg",
+        "resultados/corrigido/a15_t8_subida50_vz.svg",
+        "resultados/corrigido/a15_t8_subida50_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.subida50.r3.v0",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — subida vertical a 4 m/s, falha ao passar por 50 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": "rodas a 30 m subindo a 4 m/s",
+        "fases": [
+          {
+            "tipo": "subir",
+            "altitude_m": 120,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 4.996,
+          "h_rodas_m": 50,
+          "vz_m_s": 4,
+          "V_ar_m_s": 4,
+          "P_total_kW": 369.12,
+          "bateria_limitada": false,
+          "fase": "subir"
+        },
+        "empuxo_3_rotores_media_N": 7577,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 6.65,
+        "v_toque_vertical_m_s": 16.75,
+        "V_solo_no_toque_m_s": 0,
+        "v_impacto_max_m_s": 16.75,
+        "v_toque_piloto_m_s": 16.75,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 0.62,
+        "arfagem_max_graus": 2.04,
+        "rolagem_final_graus": 0.03,
+        "vz_min_m_s": -16.75,
+        "perda_altura_max_m": 50.35,
+        "parou": true,
+        "t_ate_parar_s": 6.69,
+        "distancia_ate_parar_m": 0.08,
+        "energia_pos_falha_kWh": 0.426,
+        "P_bateria_max_pos_falha_kW": 276.8,
+        "soc_final": 0.884,
+        "energia_por_fase": {
+          "subir": {
+            "energia_kWh": 0.512,
+            "tempo_s": 5,
+            "P_pico_kW": 423.33
+          },
+          "pousar": {
+            "energia_kWh": 0.426,
+            "tempo_s": 7.69,
+            "P_pico_kW": 245.71
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/3: subir",
+          "5.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "5.00 s: Fim da fase subir (5.0 s)",
+          "5.00 s: Início da fase 2/2: pousar",
+          "11.65 s: Toque no solo: v = 16.75 m/s"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 3",
+          "11.67 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_subida50_altitude.svg",
+        "resultados/corrigido/a15_t8_subida50_vz.svg",
+        "resultados/corrigido/a15_t8_subida50_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.subida50.r3.v1",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — subida vertical a 4 m/s, falha ao passar por 50 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": "rodas a 30 m subindo a 4 m/s",
+        "fases": [
+          {
+            "tipo": "subir",
+            "altitude_m": 120,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5.004,
+          "h_rodas_m": 50,
+          "vz_m_s": 3.99,
+          "V_ar_m_s": 8.7,
+          "P_total_kW": 380.47,
+          "bateria_limitada": false,
+          "fase": "subir"
+        },
+        "empuxo_3_rotores_media_N": 7581,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 6.61,
+        "v_toque_vertical_m_s": 16.84,
+        "V_solo_no_toque_m_s": 0.04,
+        "v_impacto_max_m_s": 19.99,
+        "v_toque_piloto_m_s": 16.84,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 17.7,
+        "arfagem_max_graus": 7.6,
+        "rolagem_final_graus": -15.52,
+        "vz_min_m_s": -16.84,
+        "perda_altura_max_m": 50.36,
+        "parou": true,
+        "t_ate_parar_s": 7.25,
+        "distancia_ate_parar_m": 0.21,
+        "energia_pos_falha_kWh": 0.381,
+        "P_bateria_max_pos_falha_kW": 272.55,
+        "soc_final": 0.885,
+        "energia_por_fase": {
+          "subir": {
+            "energia_kWh": 0.517,
+            "tempo_s": 5.01,
+            "P_pico_kW": 406.66
+          },
+          "pousar": {
+            "energia_kWh": 0.381,
+            "tempo_s": 8.25,
+            "P_pico_kW": 237.45
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/3: subir",
+          "5.01 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.01 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "5.01 s: Fim da fase subir (5.0 s)",
+          "5.01 s: Início da fase 2/2: pousar",
+          "11.62 s: Toque no solo: v = 16.84 m/s"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 3",
+          "11.63 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_subida50_altitude.svg",
+        "resultados/corrigido/a15_t8_subida50_vz.svg",
+        "resultados/corrigido/a15_t8_subida50_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.subida50.r3.v2",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — subida vertical a 4 m/s, falha ao passar por 50 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": "rodas a 30 m subindo a 4 m/s",
+        "fases": [
+          {
+            "tipo": "subir",
+            "altitude_m": 120,
+            "vz_m_s": 4
+          },
+          {
+            "tipo": "pairar",
+            "duracao_s": 120
+          },
+          {
+            "tipo": "pousar",
+            "vz_m_s": 1
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5.025,
+          "h_rodas_m": 50,
+          "vz_m_s": 3.98,
+          "V_ar_m_s": 15.22,
+          "P_total_kW": 404.21,
+          "bateria_limitada": false,
+          "fase": "subir"
+        },
+        "empuxo_3_rotores_media_N": 7441,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 6.48,
+        "v_toque_vertical_m_s": 17.07,
+        "V_solo_no_toque_m_s": 1.14,
+        "v_impacto_max_m_s": 19.25,
+        "v_toque_piloto_m_s": 17.05,
+        "dano_casco": true,
+        "capotou": false,
+        "rolagem_max_graus": 48.34,
+        "arfagem_max_graus": 3.43,
+        "rolagem_final_graus": 10.13,
+        "vz_min_m_s": -17.07,
+        "perda_altura_max_m": 50.37,
+        "parou": true,
+        "t_ate_parar_s": 9.9,
+        "distancia_ate_parar_m": 6,
+        "energia_pos_falha_kWh": 0.317,
+        "P_bateria_max_pos_falha_kW": 289.29,
+        "soc_final": 0.885,
+        "energia_por_fase": {
+          "subir": {
+            "energia_kWh": 0.545,
+            "tempo_s": 5.03,
+            "P_pico_kW": 420.72
+          },
+          "pousar": {
+            "energia_kWh": 0.315,
+            "tempo_s": 8.68,
+            "P_pico_kW": 223.53
+          },
+          "concluido": {
+            "energia_kWh": 0.002,
+            "tempo_s": 1.21,
+            "P_pico_kW": 5.21
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/3: subir",
+          "5.03 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.03 s: Plano de falha: descida imediata (sustentação dos rotores restantes < peso)",
+          "5.03 s: Fim da fase subir (5.0 s)",
+          "5.03 s: Início da fase 2/2: pousar",
+          "11.51 s: Toque no solo: v = 17.05 m/s",
+          "13.71 s: Fim da fase pousar (8.7 s)",
+          "13.71 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.03 s: falha do motor 3",
+          "11.52 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_subida50_altitude.svg",
+        "resultados/corrigido/a15_t8_subida50_vz.svg",
+        "resultados/corrigido/a15_t8_subida50_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.cruzeiro300.r1.v0",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — cruzeiro a 55,6 m/s e 300 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "fases": [
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "distancia_m": 1000000
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5,
+          "h_rodas_m": 300.05,
+          "vz_m_s": -0.17,
+          "V_ar_m_s": 55.6,
+          "P_total_kW": 135.12,
+          "bateria_limitada": false,
+          "fase": "cruzeiro"
+        },
+        "empuxo_3_rotores_media_N": 914,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 121.97,
+        "v_toque_vertical_m_s": 0.67,
+        "V_solo_no_toque_m_s": 39.07,
+        "v_impacto_max_m_s": 1.71,
+        "v_toque_piloto_m_s": 0.67,
+        "dano_casco": false,
+        "capotou": false,
+        "rolagem_max_graus": 0.5,
+        "arfagem_max_graus": 5.97,
+        "rolagem_final_graus": 0,
+        "vz_min_m_s": -3.67,
+        "perda_altura_max_m": 300.14,
+        "parou": true,
+        "t_ate_parar_s": 132.66,
+        "distancia_ate_parar_m": 5585.23,
+        "energia_pos_falha_kWh": 1.44,
+        "P_bateria_max_pos_falha_kW": 104.74,
+        "soc_final": 0.873,
+        "energia_por_fase": {
+          "cruzeiro": {
+            "energia_kWh": 0.191,
+            "tempo_s": 5,
+            "P_pico_kW": 153.23
+          },
+          "pouso_emergencia": {
+            "energia_kWh": 1.44,
+            "tempo_s": 132.66,
+            "P_pico_kW": 104.74
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 1.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/1: cruzeiro",
+          "5.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)",
+          "5.00 s: Fim da fase cruzeiro (5.0 s)",
+          "5.00 s: Início da fase 2/2: pouso_emergencia",
+          "126.97 s: Toque (pouso corrido): v vertical = 0.67 m/s, V solo = 39.1 m/s",
+          "137.66 s: Fim da fase pouso_emergencia (132.7 s)",
+          "137.66 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 1"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": true,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_cruzeiro300_altitude.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_vz.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.cruzeiro300.r1.v1",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — cruzeiro a 55,6 m/s e 300 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "fases": [
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "distancia_m": 1000000
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5,
+          "h_rodas_m": 299.9,
+          "vz_m_s": 0.01,
+          "V_ar_m_s": 56.28,
+          "P_total_kW": 136.05,
+          "bateria_limitada": false,
+          "fase": "cruzeiro"
+        },
+        "empuxo_3_rotores_media_N": 1032,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 123.73,
+        "v_toque_vertical_m_s": 0.44,
+        "V_solo_no_toque_m_s": 38.52,
+        "v_impacto_max_m_s": 1.96,
+        "v_toque_piloto_m_s": 0.45,
+        "dano_casco": false,
+        "capotou": false,
+        "rolagem_max_graus": 2.25,
+        "arfagem_max_graus": 7.35,
+        "rolagem_final_graus": 0.11,
+        "vz_min_m_s": -3.63,
+        "perda_altura_max_m": 300.01,
+        "parou": true,
+        "t_ate_parar_s": 134.3,
+        "distancia_ate_parar_m": 5633.04,
+        "energia_pos_falha_kWh": 1.447,
+        "P_bateria_max_pos_falha_kW": 180.29,
+        "soc_final": 0.872,
+        "energia_por_fase": {
+          "cruzeiro": {
+            "energia_kWh": 0.223,
+            "tempo_s": 5,
+            "P_pico_kW": 189.8
+          },
+          "pouso_emergencia": {
+            "energia_kWh": 1.446,
+            "tempo_s": 134.3,
+            "P_pico_kW": 180.29
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 1.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/1: cruzeiro",
+          "5.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)",
+          "5.00 s: Fim da fase cruzeiro (5.0 s)",
+          "5.00 s: Início da fase 2/2: pouso_emergencia",
+          "128.73 s: Toque (pouso corrido): v vertical = 0.45 m/s, V solo = 38.5 m/s",
+          "139.30 s: Fim da fase pouso_emergencia (134.3 s)",
+          "139.30 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 1"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": true,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_cruzeiro300_altitude.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_vz.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.cruzeiro300.r1.v2",
+      "nome": "Falha do rotor 1 (dianteiro esquerdo) — cruzeiro a 55,6 m/s e 300 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "fases": [
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "distancia_m": 1000000
+          }
+        ],
+        "motor_falho_indice": 0,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5,
+          "h_rodas_m": 300.11,
+          "vz_m_s": -0.02,
+          "V_ar_m_s": 57.06,
+          "P_total_kW": 125.73,
+          "bateria_limitada": false,
+          "fase": "cruzeiro"
+        },
+        "empuxo_3_rotores_media_N": 1030,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 123.08,
+        "v_toque_vertical_m_s": 0.84,
+        "V_solo_no_toque_m_s": 39.99,
+        "v_impacto_max_m_s": 6.24,
+        "v_toque_piloto_m_s": 1.1,
+        "dano_casco": true,
+        "capotou": true,
+        "rolagem_max_graus": 99.66,
+        "arfagem_max_graus": 9.36,
+        "rolagem_final_graus": 87.5,
+        "vz_min_m_s": -3.71,
+        "perda_altura_max_m": 300.36,
+        "parou": true,
+        "t_ate_parar_s": 132.91,
+        "distancia_ate_parar_m": 5537.77,
+        "energia_pos_falha_kWh": 1.509,
+        "P_bateria_max_pos_falha_kW": 222.65,
+        "soc_final": 0.871,
+        "energia_por_fase": {
+          "cruzeiro": {
+            "energia_kWh": 0.242,
+            "tempo_s": 5,
+            "P_pico_kW": 240.05
+          },
+          "pouso_emergencia": {
+            "energia_kWh": 1.509,
+            "tempo_s": 132.91,
+            "P_pico_kW": 222.65
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 1.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/1: cruzeiro",
+          "5.00 s: Falha do rotor 1 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)",
+          "5.00 s: Fim da fase cruzeiro (5.0 s)",
+          "5.00 s: Início da fase 2/2: pouso_emergencia",
+          "124.28 s: Aviso: asa estolada (α = 14.9°)",
+          "128.08 s: Toque (pouso corrido): v vertical = 1.10 m/s, V solo = 40.0 m/s",
+          "137.91 s: Fim da fase pouso_emergencia (132.9 s)",
+          "137.91 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 1",
+          "129.78 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_cruzeiro300_altitude.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_vz.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.cruzeiro300.r3.v0",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — cruzeiro a 55,6 m/s e 300 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "estado_inicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "fases": [
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "distancia_m": 1000000
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5,
+          "h_rodas_m": 300.05,
+          "vz_m_s": -0.17,
+          "V_ar_m_s": 55.6,
+          "P_total_kW": 135.12,
+          "bateria_limitada": false,
+          "fase": "cruzeiro"
+        },
+        "empuxo_3_rotores_media_N": 916,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 122.15,
+        "v_toque_vertical_m_s": 0.59,
+        "V_solo_no_toque_m_s": 38.9,
+        "v_impacto_max_m_s": 1.68,
+        "v_toque_piloto_m_s": 0.59,
+        "dano_casco": false,
+        "capotou": false,
+        "rolagem_max_graus": 0.4,
+        "arfagem_max_graus": 5.86,
+        "rolagem_final_graus": 0,
+        "vz_min_m_s": -3.66,
+        "perda_altura_max_m": 300.14,
+        "parou": true,
+        "t_ate_parar_s": 132.79,
+        "distancia_ate_parar_m": 5590.28,
+        "energia_pos_falha_kWh": 1.443,
+        "P_bateria_max_pos_falha_kW": 104.64,
+        "soc_final": 0.873,
+        "energia_por_fase": {
+          "cruzeiro": {
+            "energia_kWh": 0.191,
+            "tempo_s": 5,
+            "P_pico_kW": 153.23
+          },
+          "pouso_emergencia": {
+            "energia_kWh": 1.443,
+            "tempo_s": 132.79,
+            "P_pico_kW": 104.64
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 1.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/1: cruzeiro",
+          "5.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)",
+          "5.00 s: Fim da fase cruzeiro (5.0 s)",
+          "5.00 s: Início da fase 2/2: pouso_emergencia",
+          "127.15 s: Toque (pouso corrido): v vertical = 0.59 m/s, V solo = 38.9 m/s",
+          "137.79 s: Fim da fase pouso_emergencia (132.8 s)",
+          "137.79 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 3"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": true,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_cruzeiro300_altitude.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_vz.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.cruzeiro300.r3.v1",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — cruzeiro a 55,6 m/s e 300 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "estado_inicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "fases": [
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "distancia_m": 1000000
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5,
+          "h_rodas_m": 299.9,
+          "vz_m_s": 0.01,
+          "V_ar_m_s": 56.28,
+          "P_total_kW": 136.05,
+          "bateria_limitada": false,
+          "fase": "cruzeiro"
+        },
+        "empuxo_3_rotores_media_N": 1032,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 123.47,
+        "v_toque_vertical_m_s": 0.42,
+        "V_solo_no_toque_m_s": 38.76,
+        "v_impacto_max_m_s": 1.89,
+        "v_toque_piloto_m_s": 0.37,
+        "dano_casco": false,
+        "capotou": false,
+        "rolagem_max_graus": 2.33,
+        "arfagem_max_graus": 6.78,
+        "rolagem_final_graus": 0.14,
+        "vz_min_m_s": -3.62,
+        "perda_altura_max_m": 300.02,
+        "parou": true,
+        "t_ate_parar_s": 134.15,
+        "distancia_ate_parar_m": 5626.45,
+        "energia_pos_falha_kWh": 1.432,
+        "P_bateria_max_pos_falha_kW": 168.96,
+        "soc_final": 0.872,
+        "energia_por_fase": {
+          "cruzeiro": {
+            "energia_kWh": 0.223,
+            "tempo_s": 5,
+            "P_pico_kW": 189.8
+          },
+          "pouso_emergencia": {
+            "energia_kWh": 1.432,
+            "tempo_s": 134.14,
+            "P_pico_kW": 168.96
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 1.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/1: cruzeiro",
+          "5.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)",
+          "5.00 s: Fim da fase cruzeiro (5.0 s)",
+          "5.00 s: Início da fase 2/2: pouso_emergencia",
+          "128.47 s: Toque (pouso corrido): v vertical = 0.37 m/s, V solo = 38.8 m/s",
+          "139.15 s: Fim da fase pouso_emergencia (134.1 s)",
+          "139.15 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 3"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": true,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_cruzeiro300_altitude.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_vz.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    },
+    {
+      "id": "8.cruzeiro300.r3.v2",
+      "nome": "Falha do rotor 3 (traseiro esquerdo) — cruzeiro a 55,6 m/s e 300 m",
+      "pedido": "Falha de 1 motor: o carro consegue pousar? Toque ≤ limite do trem sem dano = sobreviveu.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "estado_inicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        },
+        "fases": [
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "distancia_m": 1000000
+          }
+        ],
+        "motor_falho_indice": 2,
+        "semente": 20261215
+      },
+      "medido": {
+        "na_falha": {
+          "t_s": 5,
+          "h_rodas_m": 300.11,
+          "vz_m_s": -0.02,
+          "V_ar_m_s": 57.06,
+          "P_total_kW": 125.73,
+          "bateria_limitada": false,
+          "fase": "cruzeiro"
+        },
+        "empuxo_3_rotores_media_N": 1029,
+        "peso_N": 12574,
+        "tocou": true,
+        "t_ate_toque_s": 123.23,
+        "v_toque_vertical_m_s": 0.89,
+        "V_solo_no_toque_m_s": 40.13,
+        "v_impacto_max_m_s": 6.66,
+        "v_toque_piloto_m_s": 1.14,
+        "dano_casco": true,
+        "capotou": true,
+        "rolagem_max_graus": 128.82,
+        "arfagem_max_graus": 11.99,
+        "rolagem_final_graus": 128.82,
+        "vz_min_m_s": -3.7,
+        "perda_altura_max_m": 300.37,
+        "parou": true,
+        "t_ate_parar_s": 131.99,
+        "distancia_ate_parar_m": 5509.95,
+        "energia_pos_falha_kWh": 1.502,
+        "P_bateria_max_pos_falha_kW": 298.42,
+        "soc_final": 0.871,
+        "energia_por_fase": {
+          "cruzeiro": {
+            "energia_kWh": 0.242,
+            "tempo_s": 5,
+            "P_pico_kW": 240.05
+          },
+          "pouso_emergencia": {
+            "energia_kWh": 1.502,
+            "tempo_s": 131.99,
+            "P_pico_kW": 298.42
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_pico_kW": 1.5
+          }
+        },
+        "eventos_piloto": [
+          "0.00 s: Início da fase 1/1: cruzeiro",
+          "5.00 s: Falha do rotor 3 detectada: realocação (prioridade empuxo vertical, rolagem e arfagem)",
+          "5.00 s: Plano de falha: pouso de emergência corrido com a asa (pairar inviável com 3 rotores)",
+          "5.00 s: Fim da fase cruzeiro (5.0 s)",
+          "5.00 s: Início da fase 2/2: pouso_emergencia",
+          "128.23 s: Toque (pouso corrido): v vertical = 1.14 m/s, V solo = 40.1 m/s",
+          "131.75 s: Aviso: asa estolada (α = -22.8°)",
+          "136.99 s: Fim da fase pouso_emergencia (132.0 s)",
+          "136.99 s: Missão concluída"
+        ],
+        "eventos_sim": [
+          "5.00 s: falha do motor 3",
+          "130.19 s: casco bateu no chão (dano)"
+        ]
+      },
+      "esperado": {
+        "v_toque_vertical_m_s_max": 3,
+        "v_impacto_max_m_s_max": 3,
+        "dano_casco": false,
+        "capotou": false,
+        "limite_trem_pouso_adotado_m_s": 3
+      },
+      "aprovado": false,
+      "criterio": "sobreviveu = tocou e parou, v_toque vertical ≤ 3 m/s, v_impacto_max ≤ 3 m/s, sem dano do casco, sem capotar (|φ|,|θ| final < 45°)",
+      "graficos": [
+        "resultados/corrigido/a15_t8_cruzeiro300_altitude.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_vz.svg",
+        "resultados/corrigido/a15_t8_cruzeiro300_rolagem.svg"
+      ],
+      "observacoes": "",
+      "semente": 20261215
+    }
+  ]
+}

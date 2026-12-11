@@ -1,0 +1,927 @@
+{
+  "agente": 11,
+  "semente": 20261211,
+  "versao_projeto": "corrigido",
+  "rotulo_versao": "projeto_corrigido.json (agente 23)",
+  "data": "2026-12-11T19:01:33.004Z",
+  "ventos": [
+    "calmo",
+    "lateral 5 m/s + turbulência leve",
+    "lateral 10 m/s + turbulência moderada"
+  ],
+  "testes": [
+    {
+      "id": "1.1",
+      "nome": "Pairar a 10 m por 60 s — calmo",
+      "pedido": "Desdobrar, decolar a 10 m (CG) a 2 m/s, pairar 60 s, pousar a 1 m/s. Medir potência elétrica média só nos 60 s de pairar (rotores e total com auxiliares) × 365 kW, erro de posição, C e temperatura da bateria.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "pairou_60s": true,
+        "fase_final": "concluido",
+        "altitude_max_m": 10.24,
+        "tempo_decolar_s": 6.2,
+        "P_total_media_decolar_kW": 335.7,
+        "tempo_limitada_decolar_s": 0.3,
+        "P_rotores_media_kW": 336.2,
+        "P_total_carro_media_kW": 337.7,
+        "P_bateria_fornecida_media_kW": 337.7,
+        "P_total_pico_kW": 352.1,
+        "P_por_motor_max_kW": 87.7,
+        "desvio_P_rotores_vs_ref_pct": 0,
+        "potencia_conforme_ref_10pct": true,
+        "erro_horizontal_max_m": 0,
+        "erro_horizontal_rms_m": 0,
+        "erro_altitude_max_m": 0.14,
+        "erro_altitude_rms_m": 0.02,
+        "C_media": 5.87,
+        "C_max_obs": 6.05,
+        "T_bateria_inicio_C": 25.12,
+        "T_bateria_fim_C": 26.66,
+        "T_bateria_max_C": 26.66,
+        "tempo_bateria_limitada_s": 0,
+        "tempo_rotor_saturado_s": 0,
+        "energia_pairar_kWh": 5.628,
+        "v_toque_m_s": 0.312,
+        "dano": false,
+        "energia_fases": {
+          "desdobrar": {
+            "energia_kWh": 0.002,
+            "tempo_s": 6,
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
+          },
+          "decolar": {
+            "energia_kWh": 0.574,
+            "tempo_s": 6.2,
+            "P_media_kW": 335.7,
+            "P_pico_kW": 462.3
+          },
+          "pairar": {
+            "energia_kWh": 5.628,
+            "tempo_s": 60,
+            "P_media_kW": 337.7,
+            "P_pico_kW": 352.1
+          },
+          "pousar": {
+            "energia_kWh": 1.012,
+            "tempo_s": 12.7,
+            "P_media_kW": 285.8,
+            "P_pico_kW": 358.7
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.3,
+            "P_pico_kW": 6.3
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/4: desdobrar",
+          "6.0 s: Fim da fase desdobrar (6.0 s)",
+          "6.0 s: Início da fase 2/4: decolar",
+          "12.2 s: Fim da fase decolar (6.2 s)",
+          "12.2 s: Início da fase 3/4: pairar",
+          "72.2 s: Fim da fase pairar (60.0 s)",
+          "72.2 s: Início da fase 4/4: pousar",
+          "82.7 s: Toque no solo: v = 0.31 m/s",
+          "84.9 s: Fim da fase pousar (12.7 s)",
+          "84.9 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "P_eletrica_pairar_kW": 336.1,
+        "fonte": "projeto.referencia.P_eletrica_pairar_W (teoria do momento, FM 0,70, η 0,90; sem auxiliares nem carga da esteira)",
+        "erro_horizontal_max_m": "≤ 2",
+        "erro_altitude_max_m": "≤ 1,0",
+        "C_max": "≤ 8",
+        "T_bateria_max_C": "≤ 60"
+      },
+      "aprovado": true,
+      "criterio": "Pairar os 60 s sem dano, |erro de altitude| ≤ 1 m, erro horizontal ≤ 2 m (calmo) / 5 m (com vento), C ≤ C_max, T ≤ T_max e bateria nunca limitada. A conformidade da potência com a referência (±10 %) é informada em medido.potencia_conforme_ref_10pct, não entra no aprovado.",
+      "graficos": [
+        "resultados/corrigido/a11_t1_altitude.svg",
+        "resultados/corrigido/a11_t1_potencia_motor.svg",
+        "resultados/corrigido/a11_t1_potencia_total.svg"
+      ],
+      "observacoes": "Potência dos rotores 336.2 kW = 0 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
+    },
+    {
+      "id": "1.2",
+      "nome": "Pairar a 10 m por 60 s — lateral 5 m/s + turbulência leve",
+      "pedido": "Desdobrar, decolar a 10 m (CG) a 2 m/s, pairar 60 s, pousar a 1 m/s. Medir potência elétrica média só nos 60 s de pairar (rotores e total com auxiliares) × 365 kW, erro de posição, C e temperatura da bateria.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "pairou_60s": true,
+        "fase_final": "concluido",
+        "altitude_max_m": 10.26,
+        "tempo_decolar_s": 6.2,
+        "P_total_media_decolar_kW": 332.2,
+        "tempo_limitada_decolar_s": 0.2,
+        "P_rotores_media_kW": 330.2,
+        "P_total_carro_media_kW": 331.7,
+        "P_bateria_fornecida_media_kW": 331.7,
+        "P_total_pico_kW": 357.7,
+        "P_por_motor_max_kW": 97.5,
+        "desvio_P_rotores_vs_ref_pct": -1.8,
+        "potencia_conforme_ref_10pct": true,
+        "erro_horizontal_max_m": 0.04,
+        "erro_horizontal_rms_m": 0.02,
+        "erro_altitude_max_m": 0.16,
+        "erro_altitude_rms_m": 0.02,
+        "C_media": 5.76,
+        "C_max_obs": 6.15,
+        "T_bateria_inicio_C": 25.11,
+        "T_bateria_fim_C": 26.58,
+        "T_bateria_max_C": 26.58,
+        "tempo_bateria_limitada_s": 0,
+        "tempo_rotor_saturado_s": 0,
+        "energia_pairar_kWh": 5.529,
+        "v_toque_m_s": 0.309,
+        "dano": false,
+        "energia_fases": {
+          "desdobrar": {
+            "energia_kWh": 0.002,
+            "tempo_s": 6,
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
+          },
+          "decolar": {
+            "energia_kWh": 0.567,
+            "tempo_s": 6.1,
+            "P_media_kW": 332.2,
+            "P_pico_kW": 462.3
+          },
+          "pairar": {
+            "energia_kWh": 5.529,
+            "tempo_s": 60,
+            "P_media_kW": 331.7,
+            "P_pico_kW": 357.7
+          },
+          "pousar": {
+            "energia_kWh": 0.971,
+            "tempo_s": 12.8,
+            "P_media_kW": 273.7,
+            "P_pico_kW": 349.4
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/4: desdobrar",
+          "6.0 s: Fim da fase desdobrar (6.0 s)",
+          "6.0 s: Início da fase 2/4: decolar",
+          "12.1 s: Fim da fase decolar (6.1 s)",
+          "12.1 s: Início da fase 3/4: pairar",
+          "72.1 s: Fim da fase pairar (60.0 s)",
+          "72.1 s: Início da fase 4/4: pousar",
+          "82.7 s: Toque no solo: v = 0.31 m/s",
+          "84.9 s: Fim da fase pousar (12.8 s)",
+          "84.9 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "P_eletrica_pairar_kW": 336.1,
+        "fonte": "projeto.referencia.P_eletrica_pairar_W (teoria do momento, FM 0,70, η 0,90; sem auxiliares nem carga da esteira)",
+        "erro_horizontal_max_m": "≤ 5",
+        "erro_altitude_max_m": "≤ 1,0",
+        "C_max": "≤ 8",
+        "T_bateria_max_C": "≤ 60"
+      },
+      "aprovado": true,
+      "criterio": "Pairar os 60 s sem dano, |erro de altitude| ≤ 1 m, erro horizontal ≤ 2 m (calmo) / 5 m (com vento), C ≤ C_max, T ≤ T_max e bateria nunca limitada. A conformidade da potência com a referência (±10 %) é informada em medido.potencia_conforme_ref_10pct, não entra no aprovado.",
+      "graficos": [
+        "resultados/corrigido/a11_t1_altitude.svg",
+        "resultados/corrigido/a11_t1_potencia_motor.svg",
+        "resultados/corrigido/a11_t1_potencia_total.svg"
+      ],
+      "observacoes": "Potência dos rotores 330.2 kW = -1.8 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
+    },
+    {
+      "id": "1.3",
+      "nome": "Pairar a 10 m por 60 s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Desdobrar, decolar a 10 m (CG) a 2 m/s, pairar 60 s, pousar a 1 m/s. Medir potência elétrica média só nos 60 s de pairar (rotores e total com auxiliares) × 365 kW, erro de posição, C e temperatura da bateria.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "pairou_60s": true,
+        "fase_final": "concluido",
+        "altitude_max_m": 10.26,
+        "tempo_decolar_s": 6.1,
+        "P_total_media_decolar_kW": 330.2,
+        "tempo_limitada_decolar_s": 0,
+        "P_rotores_media_kW": 327.4,
+        "P_total_carro_media_kW": 328.9,
+        "P_bateria_fornecida_media_kW": 328.9,
+        "P_total_pico_kW": 378.3,
+        "P_por_motor_max_kW": 118.4,
+        "desvio_P_rotores_vs_ref_pct": -2.6,
+        "potencia_conforme_ref_10pct": true,
+        "erro_horizontal_max_m": 0.21,
+        "erro_horizontal_rms_m": 0.09,
+        "erro_altitude_max_m": 0.16,
+        "erro_altitude_rms_m": 0.02,
+        "C_media": 5.71,
+        "C_max_obs": 6.52,
+        "T_bateria_inicio_C": 25.11,
+        "T_bateria_fim_C": 26.55,
+        "T_bateria_max_C": 26.55,
+        "tempo_bateria_limitada_s": 0,
+        "tempo_rotor_saturado_s": 0,
+        "energia_pairar_kWh": 5.482,
+        "v_toque_m_s": 0.27,
+        "dano": false,
+        "energia_fases": {
+          "desdobrar": {
+            "energia_kWh": 0.002,
+            "tempo_s": 6,
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
+          },
+          "decolar": {
+            "energia_kWh": 0.563,
+            "tempo_s": 6.1,
+            "P_media_kW": 330.2,
+            "P_pico_kW": 461.4
+          },
+          "pairar": {
+            "energia_kWh": 5.482,
+            "tempo_s": 60,
+            "P_media_kW": 328.9,
+            "P_pico_kW": 378.3
+          },
+          "pousar": {
+            "energia_kWh": 0.974,
+            "tempo_s": 13,
+            "P_media_kW": 270,
+            "P_pico_kW": 359.5
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.5,
+            "P_pico_kW": 6.5
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/4: desdobrar",
+          "6.0 s: Fim da fase desdobrar (6.0 s)",
+          "6.0 s: Início da fase 2/4: decolar",
+          "12.1 s: Fim da fase decolar (6.1 s)",
+          "12.1 s: Início da fase 3/4: pairar",
+          "72.1 s: Fim da fase pairar (60.0 s)",
+          "72.1 s: Início da fase 4/4: pousar",
+          "82.9 s: Toque no solo: v = 0.27 m/s",
+          "85.1 s: Fim da fase pousar (13.0 s)",
+          "85.1 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "P_eletrica_pairar_kW": 336.1,
+        "fonte": "projeto.referencia.P_eletrica_pairar_W (teoria do momento, FM 0,70, η 0,90; sem auxiliares nem carga da esteira)",
+        "erro_horizontal_max_m": "≤ 5",
+        "erro_altitude_max_m": "≤ 1,0",
+        "C_max": "≤ 8",
+        "T_bateria_max_C": "≤ 60"
+      },
+      "aprovado": true,
+      "criterio": "Pairar os 60 s sem dano, |erro de altitude| ≤ 1 m, erro horizontal ≤ 2 m (calmo) / 5 m (com vento), C ≤ C_max, T ≤ T_max e bateria nunca limitada. A conformidade da potência com a referência (±10 %) é informada em medido.potencia_conforme_ref_10pct, não entra no aprovado.",
+      "graficos": [
+        "resultados/corrigido/a11_t1_altitude.svg",
+        "resultados/corrigido/a11_t1_potencia_motor.svg",
+        "resultados/corrigido/a11_t1_potencia_total.svg"
+      ],
+      "observacoes": "Potência dos rotores 327.4 kW = -2.6 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
+    },
+    {
+      "id": "2.1",
+      "nome": "Subida vertical a 100 m e pouso suave — calmo",
+      "pedido": "Desdobrar, decolar até 100 m (CG) a 3 m/s, pairar 5 s, pousar a 1,5 m/s. Medir tempos, potência de pico, velocidade de toque e energia.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "atingiu_100m": true,
+        "altitude_max_m": 100.15,
+        "sobressinal_m": 0.15,
+        "tempo_subida_ate_99m_s": 33.1,
+        "tempo_fase_decolar_s": 35.2,
+        "tempo_fase_pousar_s": 70.7,
+        "tempo_total_s": 116.9,
+        "vz_subida_max_m_s": 3.7,
+        "vz_descida_max_m_s": 1.63,
+        "P_pico_demanda_kW": 462.3,
+        "P_pico_bateria_kW": 462.3,
+        "C_max_obs": 8,
+        "T_bateria_max_C": 27.9,
+        "tempo_bateria_limitada_s": 0.88,
+        "v_toque_m_s": 0.287,
+        "v_impacto_max_sim_m_s": 0.292,
+        "dano": false,
+        "pousou": true,
+        "atitude_max_abaixo_3m_graus": 0.1,
+        "energia_subida_kWh": 3.489,
+        "energia_descida_kWh": 6.502,
+        "energia_total_kWh": 10.469,
+        "fase_final": "concluido",
+        "energia_fases": {
+          "desdobrar": {
+            "energia_kWh": 0.002,
+            "tempo_s": 6,
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
+          },
+          "decolar": {
+            "energia_kWh": 3.489,
+            "tempo_s": 35.2,
+            "P_media_kW": 356.8,
+            "P_pico_kW": 462.3
+          },
+          "pairar": {
+            "energia_kWh": 0.475,
+            "tempo_s": 5,
+            "P_media_kW": 342.3,
+            "P_pico_kW": 353.4
+          },
+          "pousar": {
+            "energia_kWh": 6.502,
+            "tempo_s": 70.7,
+            "P_media_kW": 331.2,
+            "P_pico_kW": 365.5
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.3,
+            "P_pico_kW": 6.3
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/4: desdobrar",
+          "6.0 s: Fim da fase desdobrar (6.0 s)",
+          "6.0 s: Início da fase 2/4: decolar",
+          "41.2 s: Fim da fase decolar (35.2 s)",
+          "41.2 s: Início da fase 3/4: pairar",
+          "46.2 s: Fim da fase pairar (5.0 s)",
+          "46.2 s: Início da fase 4/4: pousar",
+          "114.7 s: Toque no solo: v = 0.29 m/s",
+          "116.9 s: Fim da fase pousar (70.7 s)",
+          "116.9 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "altitude_m": "≥ 99 (alvo 100 m do CG)",
+        "v_toque_m_s": "≤ 1,5",
+        "dano": false,
+        "C_max": "≤ 8"
+      },
+      "aprovado": true,
+      "criterio": "Atingir ≥ 99 m, pousar com velocidade de toque ≤ 1,5 m/s (piloto e maior impacto registrado pela simulação) e sem dano.",
+      "graficos": [
+        "resultados/corrigido/a11_t2_altitude.svg",
+        "resultados/corrigido/a11_t2_vz.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "2.2",
+      "nome": "Subida vertical a 100 m e pouso suave — lateral 5 m/s + turbulência leve",
+      "pedido": "Desdobrar, decolar até 100 m (CG) a 3 m/s, pairar 5 s, pousar a 1,5 m/s. Medir tempos, potência de pico, velocidade de toque e energia.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "atingiu_100m": true,
+        "altitude_max_m": 100.17,
+        "sobressinal_m": 0.17,
+        "tempo_subida_ate_99m_s": 33.1,
+        "tempo_fase_decolar_s": 35.2,
+        "tempo_fase_pousar_s": 70.7,
+        "tempo_total_s": 116.9,
+        "vz_subida_max_m_s": 3.76,
+        "vz_descida_max_m_s": 1.62,
+        "P_pico_demanda_kW": 462.3,
+        "P_pico_bateria_kW": 462.3,
+        "C_max_obs": 8,
+        "T_bateria_max_C": 27.63,
+        "tempo_bateria_limitada_s": 0.76,
+        "v_toque_m_s": 0.287,
+        "v_impacto_max_sim_m_s": 0.293,
+        "dano": false,
+        "pousou": true,
+        "atitude_max_abaixo_3m_graus": 0.2,
+        "energia_subida_kWh": 3.503,
+        "energia_descida_kWh": 6.118,
+        "energia_total_kWh": 10.085,
+        "fase_final": "concluido",
+        "energia_fases": {
+          "desdobrar": {
+            "energia_kWh": 0.002,
+            "tempo_s": 6,
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
+          },
+          "decolar": {
+            "energia_kWh": 3.503,
+            "tempo_s": 35.2,
+            "P_media_kW": 358.3,
+            "P_pico_kW": 462.3
+          },
+          "pairar": {
+            "energia_kWh": 0.462,
+            "tempo_s": 5,
+            "P_media_kW": 332.8,
+            "P_pico_kW": 345
+          },
+          "pousar": {
+            "energia_kWh": 6.118,
+            "tempo_s": 70.7,
+            "P_media_kW": 311.5,
+            "P_pico_kW": 358.4
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.3,
+            "P_pico_kW": 6.3
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/4: desdobrar",
+          "6.0 s: Fim da fase desdobrar (6.0 s)",
+          "6.0 s: Início da fase 2/4: decolar",
+          "41.2 s: Fim da fase decolar (35.2 s)",
+          "41.2 s: Início da fase 3/4: pairar",
+          "46.2 s: Fim da fase pairar (5.0 s)",
+          "46.2 s: Início da fase 4/4: pousar",
+          "114.7 s: Toque no solo: v = 0.29 m/s",
+          "116.9 s: Fim da fase pousar (70.7 s)",
+          "116.9 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "altitude_m": "≥ 99 (alvo 100 m do CG)",
+        "v_toque_m_s": "≤ 1,5",
+        "dano": false,
+        "C_max": "≤ 8"
+      },
+      "aprovado": true,
+      "criterio": "Atingir ≥ 99 m, pousar com velocidade de toque ≤ 1,5 m/s (piloto e maior impacto registrado pela simulação) e sem dano.",
+      "graficos": [
+        "resultados/corrigido/a11_t2_altitude.svg",
+        "resultados/corrigido/a11_t2_vz.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "2.3",
+      "nome": "Subida vertical a 100 m e pouso suave — lateral 10 m/s + turbulência moderada",
+      "pedido": "Desdobrar, decolar até 100 m (CG) a 3 m/s, pairar 5 s, pousar a 1,5 m/s. Medir tempos, potência de pico, velocidade de toque e energia.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "atingiu_100m": true,
+        "altitude_max_m": 100.19,
+        "sobressinal_m": 0.19,
+        "tempo_subida_ate_99m_s": 33.1,
+        "tempo_fase_decolar_s": 35.2,
+        "tempo_fase_pousar_s": 70.8,
+        "tempo_total_s": 117,
+        "vz_subida_max_m_s": 3.85,
+        "vz_descida_max_m_s": 1.62,
+        "P_pico_demanda_kW": 462.2,
+        "P_pico_bateria_kW": 462.2,
+        "C_max_obs": 8,
+        "T_bateria_max_C": 27.58,
+        "tempo_bateria_limitada_s": 0.49,
+        "v_toque_m_s": 0.287,
+        "v_impacto_max_sim_m_s": 0.295,
+        "dano": false,
+        "pousou": true,
+        "atitude_max_abaixo_3m_graus": 0.8,
+        "energia_subida_kWh": 3.569,
+        "energia_descida_kWh": 5.986,
+        "energia_total_kWh": 10.006,
+        "fase_final": "concluido",
+        "energia_fases": {
+          "desdobrar": {
+            "energia_kWh": 0.002,
+            "tempo_s": 6,
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
+          },
+          "decolar": {
+            "energia_kWh": 3.569,
+            "tempo_s": 35.2,
+            "P_media_kW": 365.1,
+            "P_pico_kW": 462.2
+          },
+          "pairar": {
+            "energia_kWh": 0.448,
+            "tempo_s": 5,
+            "P_media_kW": 322.6,
+            "P_pico_kW": 336.2
+          },
+          "pousar": {
+            "energia_kWh": 5.986,
+            "tempo_s": 70.8,
+            "P_media_kW": 304.3,
+            "P_pico_kW": 364.9
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/4: desdobrar",
+          "6.0 s: Fim da fase desdobrar (6.0 s)",
+          "6.0 s: Início da fase 2/4: decolar",
+          "41.2 s: Fim da fase decolar (35.2 s)",
+          "41.2 s: Início da fase 3/4: pairar",
+          "46.2 s: Fim da fase pairar (5.0 s)",
+          "46.2 s: Início da fase 4/4: pousar",
+          "114.8 s: Toque no solo: v = 0.29 m/s",
+          "117.0 s: Fim da fase pousar (70.8 s)",
+          "117.0 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "altitude_m": "≥ 99 (alvo 100 m do CG)",
+        "v_toque_m_s": "≤ 1,5",
+        "dano": false,
+        "C_max": "≤ 8"
+      },
+      "aprovado": true,
+      "criterio": "Atingir ≥ 99 m, pousar com velocidade de toque ≤ 1,5 m/s (piloto e maior impacto registrado pela simulação) e sem dano.",
+      "graficos": [
+        "resultados/corrigido/a11_t2_altitude.svg",
+        "resultados/corrigido/a11_t2_vz.svg"
+      ],
+      "observacoes": ""
+    },
+    {
+      "id": "5.1",
+      "nome": "Transição cruzeiro → pairar e pouso vertical — calmo",
+      "pedido": "Começa a 150 m, 55,6 m/s, asa aberta, rotores a 1,5 rad. Cruzeiro 1000 m (rumo 0), transicao_pairar (altitude_m 150), pousar a 1,5 m/s.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "pouso": "vertical",
+        "tempo_desaceleracao_s": 50.6,
+        "distancia_desaceleracao_m": 1481,
+        "tempo_ate_lei_pairar_s": 31.9,
+        "perda_altitude_max_m": 1.59,
+        "ganho_altitude_max_m": 0.13,
+        "perda_altitude_metrica_piloto_m": 1.59,
+        "alfa_max_graus": 9.8,
+        "tempo_estolado_s": 0,
+        "theta_max_graus": 19.2,
+        "theta_min_graus": -9.7,
+        "tempo_bateria_limitada_na_transicao_s": 0,
+        "tempo_pouso_vertical_s": 111.7,
+        "tempo_pouso_corrido_s": null,
+        "distancia_pouso_corrido_m": null,
+        "v_toque_m_s": 0.287,
+        "v_impacto_max_sim_m_s": 0.292,
+        "dano": false,
+        "atitude_max_abaixo_3m_graus": 0.1,
+        "P_pico_demanda_kW": 365.5,
+        "C_max_obs": 6.65,
+        "T_bateria_max_C": 27.92,
+        "energia_total_kWh": 12.8,
+        "tempo_total_s": 180.3,
+        "fase_final": "concluido",
+        "energia_fases": {
+          "cruzeiro": {
+            "energia_kWh": 0.686,
+            "tempo_s": 18,
+            "P_media_kW": 137.3,
+            "P_pico_kW": 150.9
+          },
+          "transicao_pairar": {
+            "energia_kWh": 1.713,
+            "tempo_s": 50.6,
+            "P_media_kW": 121.9,
+            "P_pico_kW": 356.9
+          },
+          "pousar": {
+            "energia_kWh": 10.401,
+            "tempo_s": 111.7,
+            "P_media_kW": 335.2,
+            "P_pico_kW": 365.5
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.3,
+            "P_pico_kW": 6.3
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/3: cruzeiro",
+          "18.0 s: Fim da fase cruzeiro (18.0 s)",
+          "18.0 s: Início da fase 2/3: transicao_pairar",
+          "49.9 s: Transição: lei de pairar assume (V_ar = 23.1 m/s)",
+          "68.6 s: Fim da fase transicao_pairar (50.6 s)",
+          "68.6 s: Início da fase 3/3: pousar",
+          "178.1 s: Toque no solo: v = 0.29 m/s",
+          "180.3 s: Fim da fase pousar (111.7 s)",
+          "180.3 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "pouso": "vertical",
+        "perda_altitude_max_m": "≤ 10",
+        "estol": "nenhum (tempo estolado = 0 com V_ar > 15 m/s)",
+        "v_toque_m_s": "≤ 1,5",
+        "dano": false
+      },
+      "aprovado": true,
+      "criterio": "Pouso vertical (sem recorrer ao pouso corrido), perda de altitude ≤ 10 m na desaceleração, sem estol com V_ar > 15 m/s, toque ≤ 1,5 m/s, sem dano.",
+      "graficos": [
+        "resultados/corrigido/a11_t5_velocidade.svg",
+        "resultados/corrigido/a11_t5_altitude.svg",
+        "resultados/corrigido/a11_t5_inclinacao_rotores.svg"
+      ],
+      "observacoes": "Pouso vertical; α máx 9.8°."
+    },
+    {
+      "id": "5.2",
+      "nome": "Transição cruzeiro → pairar e pouso vertical — lateral 5 m/s + turbulência leve",
+      "pedido": "Começa a 150 m, 55,6 m/s, asa aberta, rotores a 1,5 rad. Cruzeiro 1000 m (rumo 0), transicao_pairar (altitude_m 150), pousar a 1,5 m/s.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "pouso": "vertical",
+        "tempo_desaceleracao_s": 48.6,
+        "distancia_desaceleracao_m": 1516,
+        "tempo_ate_lei_pairar_s": 34.5,
+        "perda_altitude_max_m": 1.03,
+        "ganho_altitude_max_m": 0.27,
+        "perda_altitude_metrica_piloto_m": 0.97,
+        "alfa_max_graus": 13.4,
+        "tempo_estolado_s": 0,
+        "theta_max_graus": 21.7,
+        "theta_min_graus": -0.7,
+        "tempo_bateria_limitada_na_transicao_s": 0,
+        "tempo_pouso_vertical_s": 111,
+        "tempo_pouso_corrido_s": null,
+        "distancia_pouso_corrido_m": null,
+        "v_toque_m_s": 0.408,
+        "v_impacto_max_sim_m_s": 2.306,
+        "dano": false,
+        "atitude_max_abaixo_3m_graus": 16.3,
+        "P_pico_demanda_kW": 444.2,
+        "C_max_obs": 7.75,
+        "T_bateria_max_C": 27.69,
+        "energia_total_kWh": 12.288,
+        "tempo_total_s": 177.6,
+        "fase_final": "concluido",
+        "energia_fases": {
+          "cruzeiro": {
+            "energia_kWh": 0.697,
+            "tempo_s": 17.9,
+            "P_media_kW": 140.2,
+            "P_pico_kW": 216.2
+          },
+          "transicao_pairar": {
+            "energia_kWh": 1.386,
+            "tempo_s": 48.6,
+            "P_media_kW": 102.6,
+            "P_pico_kW": 378.1
+          },
+          "pousar": {
+            "energia_kWh": 10.205,
+            "tempo_s": 111,
+            "P_media_kW": 330.8,
+            "P_pico_kW": 444.2
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.3,
+            "P_pico_kW": 6.3
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/3: cruzeiro",
+          "17.9 s: Fim da fase cruzeiro (17.9 s)",
+          "17.9 s: Início da fase 2/3: transicao_pairar",
+          "52.3 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "66.5 s: Fim da fase transicao_pairar (48.6 s)",
+          "66.5 s: Início da fase 3/3: pousar",
+          "175.4 s: Toque no solo: v = 0.41 m/s",
+          "177.6 s: Fim da fase pousar (111.0 s)",
+          "177.6 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "pouso": "vertical",
+        "perda_altitude_max_m": "≤ 10",
+        "estol": "nenhum (tempo estolado = 0 com V_ar > 15 m/s)",
+        "v_toque_m_s": "≤ 1,5",
+        "dano": false
+      },
+      "aprovado": false,
+      "criterio": "Pouso vertical (sem recorrer ao pouso corrido), perda de altitude ≤ 10 m na desaceleração, sem estol com V_ar > 15 m/s, toque ≤ 1,5 m/s, sem dano.",
+      "graficos": [
+        "resultados/corrigido/a11_t5_velocidade.svg",
+        "resultados/corrigido/a11_t5_altitude.svg",
+        "resultados/corrigido/a11_t5_inclinacao_rotores.svg"
+      ],
+      "observacoes": "Pouso vertical; α máx 13.4°."
+    },
+    {
+      "id": "5.3",
+      "nome": "Transição cruzeiro → pairar e pouso vertical — lateral 10 m/s + turbulência moderada",
+      "pedido": "Começa a 150 m, 55,6 m/s, asa aberta, rotores a 1,5 rad. Cruzeiro 1000 m (rumo 0), transicao_pairar (altitude_m 150), pousar a 1,5 m/s.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_base_m": 0,
+        "versao_projeto": "corrigido",
+        "forcado": false
+      },
+      "medido": {
+        "pouso": "vertical",
+        "tempo_desaceleracao_s": 55.7,
+        "distancia_desaceleracao_m": 1597,
+        "tempo_ate_lei_pairar_s": 38.2,
+        "perda_altitude_max_m": 0.65,
+        "ganho_altitude_max_m": 0.69,
+        "perda_altitude_metrica_piloto_m": 0.65,
+        "alfa_max_graus": 15.3,
+        "tempo_estolado_s": 0.12,
+        "theta_max_graus": 10.5,
+        "theta_min_graus": -3.8,
+        "tempo_bateria_limitada_na_transicao_s": 0,
+        "tempo_pouso_vertical_s": 111.9,
+        "tempo_pouso_corrido_s": null,
+        "distancia_pouso_corrido_m": null,
+        "v_toque_m_s": 0.282,
+        "v_impacto_max_sim_m_s": 0.3,
+        "dano": false,
+        "atitude_max_abaixo_3m_graus": 3.6,
+        "P_pico_demanda_kW": 351.3,
+        "C_max_obs": 6.36,
+        "T_bateria_max_C": 27.28,
+        "energia_total_kWh": 12.097,
+        "tempo_total_s": 185.6,
+        "fase_final": "concluido",
+        "energia_fases": {
+          "cruzeiro": {
+            "energia_kWh": 0.701,
+            "tempo_s": 17.9,
+            "P_media_kW": 140.5,
+            "P_pico_kW": 288.8
+          },
+          "transicao_pairar": {
+            "energia_kWh": 1.929,
+            "tempo_s": 55.7,
+            "P_media_kW": 124.7,
+            "P_pico_kW": 343.6
+          },
+          "pousar": {
+            "energia_kWh": 9.467,
+            "tempo_s": 111.9,
+            "P_media_kW": 304.5,
+            "P_pico_kW": 351.3
+          },
+          "concluido": {
+            "energia_kWh": 0,
+            "tempo_s": 0,
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
+          }
+        },
+        "eventos": [
+          "0.0 s: Início da fase 1/3: cruzeiro",
+          "17.9 s: Fim da fase cruzeiro (17.9 s)",
+          "17.9 s: Início da fase 2/3: transicao_pairar",
+          "56.2 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
+          "56.9 s: Aviso: asa estolada (α = 14.9°)",
+          "73.6 s: Fim da fase transicao_pairar (55.7 s)",
+          "73.6 s: Início da fase 3/3: pousar",
+          "183.4 s: Toque no solo: v = 0.28 m/s",
+          "185.6 s: Fim da fase pousar (111.9 s)",
+          "185.6 s: Missão concluída"
+        ]
+      },
+      "esperado": {
+        "pouso": "vertical",
+        "perda_altitude_max_m": "≤ 10",
+        "estol": "nenhum (tempo estolado = 0 com V_ar > 15 m/s)",
+        "v_toque_m_s": "≤ 1,5",
+        "dano": false
+      },
+      "aprovado": false,
+      "criterio": "Pouso vertical (sem recorrer ao pouso corrido), perda de altitude ≤ 10 m na desaceleração, sem estol com V_ar > 15 m/s, toque ≤ 1,5 m/s, sem dano.",
+      "graficos": [
+        "resultados/corrigido/a11_t5_velocidade.svg",
+        "resultados/corrigido/a11_t5_altitude.svg",
+        "resultados/corrigido/a11_t5_inclinacao_rotores.svg"
+      ],
+      "observacoes": "Pouso vertical; α máx 15.3°."
+    }
+  ]
+}
