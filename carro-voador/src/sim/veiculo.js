@@ -57,7 +57,7 @@ export class Simulacao {
       abertura_inicial: bracosAbertos ? 1 : 0, delta_inicial_rad: noAr ? (ei.delta_rad ?? 0) : 0,
     }));
     this.aero = new Aerodinamica(projeto, cg);
-    this.rodas = new Rodas(projeto, cg);
+    this.rodas = new Rodas(projeto, cg, { massa_kg: this.mi.massa_kg });
     // Dois cascos: o de voo (com pontas dos braços e da asa) e o de estrada (só a carroceria, 10 primeiros pontos).
     this.casco = new ContatoCasco(projeto, cg, this.mi);
     const pEstrada = { ...projeto, geometria: { ...projeto.geometria, casco_pontos_m: projeto.geometria.casco_pontos_m.slice(0, 10) } };

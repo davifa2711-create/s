@@ -876,7 +876,9 @@ export class ControladorVoo {
     // (filtrada: em turbulência a direção instantânea do ar oscila e o nariz não deve persegui-la)
     const psiArInst = Math.hypot(vAr[0], vAr[2]) > 1 ? Math.atan2(-vAr[2], vAr[0]) : psiT;
     if (this.psiArFilt === null) this.psiArFilt = psiArInst;
-    this.psiArFilt += envolver(psiArInst - this.psiArFilt) * Math.min(1, dt / c.tau_rumo_ar_s);
+    // previsão: em curva coordenada a direção do ar gira a ψ̇ = −g·tanφ/V (φ medido); o filtro só corrige o resto
+    const psiPontoPrev = -g * Math.tan(clamp(ctx.euler.phi, -1, 1)) / Math.max(V_ar, 10);
+    this.psiArFilt += psiPontoPrev * dt + envolver(psiArInst - this.psiArFilt) * Math.min(1, dt / c.tau_rumo_ar_s);
     const psiAr = this.psiArFilt;
     const wPsi = clamp((V_ar - c.V_coordenado_m_s[0]) / (c.V_coordenado_m_s[1] - c.V_coordenado_m_s[0]), 0, 1);
     const psiDes = psiT + wPsi * envolver(psiAr - psiT);
