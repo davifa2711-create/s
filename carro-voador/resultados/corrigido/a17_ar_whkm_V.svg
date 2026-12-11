@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="22" fill="#191919" font-size="14" font-weight="600">Consumo no cruzeiro nivelado × velocidade (calmo, 300 m) [corrigido]</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="316" text-anchor="end" fill="#666666">500</text>
+<line x1="64" x2="610" y1="273.14285714285717" y2="273.14285714285717" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="277.14285714285717" text-anchor="end" fill="#666666">600</text>
+<line x1="64" x2="610" y1="234.28571428571428" y2="234.28571428571428" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="238.28571428571428" text-anchor="end" fill="#666666">700</text>
+<line x1="64" x2="610" y1="195.42857142857144" y2="195.42857142857144" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="199.42857142857144" text-anchor="end" fill="#666666">800</text>
+<line x1="64" x2="610" y1="156.57142857142858" y2="156.57142857142858" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="160.57142857142858" text-anchor="end" fill="#666666">900</text>
+<line x1="64" x2="610" y1="117.71428571428572" y2="117.71428571428572" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="121.71428571428572" text-anchor="end" fill="#666666">1.000</text>
+<line x1="64" x2="610" y1="78.85714285714286" y2="78.85714285714286" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="82.85714285714286" text-anchor="end" fill="#666666">1.100</text>
+<line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58" y="44" text-anchor="end" fill="#666666">1.200</text>
+<line x1="64" x2="64" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="64" y="330" text-anchor="middle" fill="#666666">30</text>
+<line x1="142" x2="142" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="142" y="330" text-anchor="middle" fill="#666666">35</text>
+<line x1="220" x2="220" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="220" y="330" text-anchor="middle" fill="#666666">40</text>
+<line x1="298" x2="298" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="298" y="330" text-anchor="middle" fill="#666666">45</text>
+<line x1="376" x2="376" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="376" y="330" text-anchor="middle" fill="#666666">50</text>
+<line x1="454" x2="454" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="454" y="330" text-anchor="middle" fill="#666666">55</text>
+<line x1="532" x2="532" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="532" y="330" text-anchor="middle" fill="#666666">60</text>
+<line x1="610" x2="610" y1="312" y2="316" stroke="#9c9c9c"/>
+<text x="610" y="330" text-anchor="middle" fill="#666666">65</text>
+<line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
+<text x="337" y="352" text-anchor="middle" fill="#666666">V ar (m/s)</text>
+<text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">Wh/km (bateria, com auxiliares)</text>
+<line x1="64" x2="610" y1="285.9851428571428" y2="285.9851428571428" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="280.9851428571428" text-anchor="end" fill="#191919">referência 80 kW a 200 km/h</text>
+<path d="M64.0 63.5L142.0 223.3L181.0 239.5L220.0 276.6L259.0 276.9L298.0 273.3L376.0 260.8L454.0 240.3L532.0 214.5L610.0 184.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 59.1L142.0 221.2L181.0 237.5L220.0 275.0L259.0 275.3L298.0 271.5L376.0 258.6L454.0 237.4L532.0 210.7L610.0 179.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="618" x2="632" y1="179.38057142857144" y2="179.38057142857144" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="183.38057142857144" fill="#191919">químico (OCV)</text>
+<line x1="618" x2="632" y1="195.38057142857144" y2="195.38057142857144" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="199.38057142857144" fill="#191919">terminal</text>
+</svg>

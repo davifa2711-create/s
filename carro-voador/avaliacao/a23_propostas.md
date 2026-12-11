@@ -8,9 +8,64 @@ simulador. Todos os números "medido" abaixo vêm dos módulos reais. Nenhum foi
 | `node avaliacao/a23_gerar.mjs` | Gera `projeto_corrigido.json` com o laço de massa. Opções: `--dens 250`, `--D 2.2`, `--Cd 0.30`, `--sem-volume`, `--xbag -1.4` etc. |
 | `node avaliacao/a23_avaliar.mjs <projeto> [--json saída]` | Mede pairar (Simulacao integrada), T/W, cruzeiro equilibrado, margens, varredura de V, missão com a Bateria real e estrada. |
 | `[FATOR_ESTEIRA=1.03] node avaliacao/a23_missao_piloto.mjs <dist_m> [projeto…]` | Roda a missão com o `PilotoAutomatico`. |
+| `node avaliacao/a23_falha_parcial.mjs [projeto…]` | Falha de um motor do rotor 1 (análise e Simulacao com comandos fixos). |
 | `node src/referencia/calculos.js projeto_corrigido.json` | Recalcula a referência: as 28 grandezas conferem com erro abaixo de 0,3 %. |
 
 Saídas gravadas: `avaliacao/a23_medidas_original.json` e `avaliacao/a23_medidas_corrigido.json`.
+
+## Revisão 2: falha de um motor em pairar (2 motores por rotor)
+
+> **O `projeto_corrigido.json` atual é a revisão 2.** As seções seguintes descrevem a revisão 1 (MTOW 1281,8 kg), que
+> continua válida em tudo exceto nos números desta tabela.
+
+- **Problema** (agente 15, `resultados/corrigido/a15_falhas.json`): com um motor parado em pairar ou subida, o carro cai
+  em todas as versões.
+- **Causa:** com 1 motor por rotor, sobra só o par diagonal oposto. Medi na revisão 1 com comandos fixos:
+  ΣT = 2 × 4025 N, margem de empuxo de 0,652·W, a_y = −3,4 m/s².
+- **Mudança:** `rotores.motores_por_rotor = 2`. `Pmax_eixo_W` é a potência total do rotor: com um motor parado o teto do
+  rotor cai para Pmax/2.
+- **Critério de equilíbrio com falha:** T1 = T4 e T2 = T3, nível do mar, fora do solo. A margem é
+  (2·T(Pmax/2) + 2·T(Pmax))/W ≥ 1,05. A bateria (8C) tem de entregar essa potência no SoC do fim da missão (0,25).
+- **Massa dos motores:** 5 kW/kg do total instalado mais 2 kg por inversor extra.
+- **Laço de massa:** refeito (pairar ∝ m^1,5, energia, bateria) e convergiu em 5 iterações.
+
+| Parâmetro | Revisão 1 | **Revisão 2** |
+|---|---:|---:|
+| `rotores.motores_por_rotor` | 1 | **2** |
+| `rotores.Pmax_eixo_W` (total do rotor) | 110 000 | **115 000** (2 × 57,5 kW) |
+| `rotores.massa_motor_kg` (2 motores + inversor extra) | 22 | **25** (23 + 2) |
+| `bateria.capacidade_instalada_kWh` / massa | 55 / 275 kg | **56 / 280 kg** (R 0,0447 Ω, hA 222 W/K) |
+| Estrutura (fuselagem + asa + empenagem) | 338,1 | 341,1 kg |
+| **MTOW** | 1281,8 kg | **1304,0 kg** |
+
+| Medido | Revisão 1 | Revisão 2 |
+|---|---:|---:|
+| Falha de 1 motor: margem de empuxo (sim, comandos fixos T1 = T4 = T(Pmax/2), T2 = T3 = T(Pmax)) | 0,652 (cai a −3,4 m/s²) | **1,052** (a_y = +0,51 m/s²). Análise do rotor: 1,059 |
+| Falha: empuxos [T1, T2, T3, T4] | [0, 4025, 4025, 0] N | [2597, 4126, 4126, 2619] N |
+| Falha: P elétrica no máximo / no equilíbrio | — | 386 / 351 kW |
+| Falha: P máxima da bateria em SoC 0,25 / 0,9 | — | 412 / 471 kW (não limitou) |
+| Falha: desequilíbrio de guinada (2·(Q2 − Q1)) | — | 355 N·m |
+| Pairar normal (sim) | 336,4 kW (5,8C) | 345,2 kW (5,8C) |
+| T/W normal | 1,284 | 1,300 |
+| Cruzeiro a 50 m/s | 111,6 kW, L/D 7,76 | 112,8 kW, L/D 7,81 |
+| Missão de referência (Bateria real) | 35,7 kWh de 44,0, reserva 21,1 % | 36,4 kWh de 44,8, **reserva 21,1 %** (SoC final 0,244) |
+| Missão de 30 km com piloto (`FATOR_ESTEIRA=1.03`) | 34,0 kWh, SoC 0,278 | 34,7 kWh, SoC 0,278 |
+| Margem estática / My(β = 0,05) | 9,4 % / −125 N·m | 9,6 % / −125 N·m |
+| 0–100 km/h / consumo na estrada | 8,07 s / 130 Wh/km | 8,20 s / 131 Wh/km |
+
+Medição: `node avaliacao/a23_falha_parcial.mjs [projeto…]`, que usa `falhaParcial` e `medirFalhaParcialSim` de
+`a23_util.mjs`. O script chama `falharMotor(0)` no início, aplica comandos fixos, zera a velocidade em t = 1 s e mede
+a_y entre 1,5 e 3 s. No equilíbrio faz bisseção em T2 = T3.
+
+Observações:
+- **Guinada.** A guinada fica livre nesse teste: ω_y = −0,23 rad/s em 3 s, porque o torque de reação está desequilibrado
+  em 355 N·m. O controle precisa compensar com inclinação diferencial dos rotores (agente 7).
+- **Repartição do teto da bateria.** Comandar T2 acima do possível corta artificialmente os rotores 1 e 4 (de 2,6 para
+  2,2 kN). O culpado é a repartição do teto da bateria pela demanda do passo anterior (`veiculo.js`, achado 1 do
+  agente 22), não falta de potência: a bateria tinha 470 kW para 386 pedidos. Por isso o teste do máximo comanda
+  exatamente T(Pmax).
+- **O critério que manda é o da falha.** Com 115 kW, o T/W normal (1,30) fica acima do mínimo de 1,25; com 110 kW a
+  margem com falha seria de 1,046.
 
 ## Como medi
 
