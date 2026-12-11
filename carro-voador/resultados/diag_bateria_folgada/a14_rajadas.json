@@ -2,7 +2,7 @@
   "agente": 14,
   "semente": 20261211,
   "versao_projeto": "diag_bateria_folgada",
-  "data": "2026-12-11T19:00:33.788Z",
+  "data": "2026-12-11T19:03:39.694Z",
   "observacoes_gerais": [
     "Ventos deste teste: só a rajada discreta (+Z do mundo, 10 m/s) e a turbulência de Dryden de fundo (W20); vento médio nulo.",
     "Rajada em pairar começa em t = 8 s; na transição, no primeiro instante com V_ar > 25 m/s. Observação: duração da rajada + 25 s (degrau: 30 s).",

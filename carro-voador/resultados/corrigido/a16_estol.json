@@ -1,0 +1,3789 @@
+{
+  "agente": 16,
+  "semente": 20261216,
+  "versao_projeto": "corrigido",
+  "data": "2026-12-11T19:03:42.423Z",
+  "teste": "9 — estol e limites de voo",
+  "hipoteses": [
+    "Caso (a): o \"piloto de teste\" é uma lei simples escrita no próprio teste (profundor segura altitude via θ, aileron asas niveladas, leme β → 0, empuxo dos rotores em δ = 1,5 rad mantém V_ar). Não é o piloto automático do agente 7.",
+    "Vento lateral: o carro começa com V_ar = V0 ao longo do nariz e velocidade de solo = V0 + vento médio (sem derrapagem inicial).",
+    "Critérios do agente 16 (o enunciado não fixa números): estol dócil |φ| ≤ 30°; recuperação com perda ≤ 30 m, n em [0,2.5], cruzeiro volta a ±1 m em ≤ 20 s; V_estol medida a ±10 % de 31,6 m/s (flaps).",
+    "V_estol medida = V_ar (média de 0,5 s) no instante do CL_asa máximo (média móvel de 0,5 s) durante a desaceleração com altitude mantida."
+  ],
+  "resumo": {
+    "vs_medida": {
+      "0_0": 35.36430111764903,
+      "0_0.52": 32.44127802051794,
+      "1_0": 35.44199796379658,
+      "1_0.52": 33.24524566421853,
+      "2_0": 35.229406231601025,
+      "2_0.52": 34.11250608272046
+    },
+    "a": {
+      "0_0_31.6": {
+        "estolou": true,
+        "perda": 90.30451755858303,
+        "perdaRec": 90.30448055736144,
+        "alfa": 17.933600452096858,
+        "phi": 2.20090752093619e-15,
+        "chao": false
+      },
+      "0_0_28": {
+        "estolou": true,
+        "perda": 114.85187259227399,
+        "perdaRec": 114.8518661264979,
+        "alfa": 17.428754831263237,
+        "phi": 2.1830396638318474e-15,
+        "chao": false
+      },
+      "0_0_25": {
+        "estolou": true,
+        "perda": 140.43106148475093,
+        "perdaRec": 140.43099711247925,
+        "alfa": 16.74598476083677,
+        "phi": 2.172942486407241e-15,
+        "chao": false
+      },
+      "0_0_20": {
+        "estolou": true,
+        "perda": 168.13812927650295,
+        "perdaRec": 168.13808683193585,
+        "alfa": 21.154223511523856,
+        "phi": 2.107165425637785e-15,
+        "chao": false
+      },
+      "0_0.52_31.6": {
+        "estolou": true,
+        "perda": 55.2881087111237,
+        "perdaRec": 55.28802130058946,
+        "alfa": 16.6135469601953,
+        "phi": 2.160727038836305e-15,
+        "chao": false
+      },
+      "0_0.52_28": {
+        "estolou": true,
+        "perda": 89.62098178726836,
+        "perdaRec": 89.62097255135956,
+        "alfa": 16.418046978998287,
+        "phi": 2.2159856707412764e-15,
+        "chao": false
+      },
+      "0_0.52_25": {
+        "estolou": true,
+        "perda": 104.57089874287789,
+        "perdaRec": 104.57078827267668,
+        "alfa": 15.972939016025785,
+        "phi": 2.2231375790391013e-15,
+        "chao": false
+      },
+      "0_0.52_20": {
+        "estolou": true,
+        "perda": 134.37883361273603,
+        "perdaRec": 134.37880713444338,
+        "alfa": 19.14793498537773,
+        "phi": 2.0709018146986333e-15,
+        "chao": false
+      },
+      "1_0_31.6": {
+        "estolou": true,
+        "perda": 77.71341412849483,
+        "perdaRec": 77.71339999333156,
+        "alfa": 19.060050164706567,
+        "phi": 1.5632556695056152,
+        "chao": false
+      },
+      "1_0_28": {
+        "estolou": true,
+        "perda": 112.12180893409351,
+        "perdaRec": 112.12169662213878,
+        "alfa": 18.971547442955043,
+        "phi": 0.7120637026655269,
+        "chao": false
+      },
+      "1_0_25": {
+        "estolou": true,
+        "perda": 132.45422620888831,
+        "perdaRec": 132.45417254278948,
+        "alfa": 20.827688388416973,
+        "phi": 1.364690144002709,
+        "chao": false
+      },
+      "1_0_20": {
+        "estolou": true,
+        "perda": 164.31518196179343,
+        "perdaRec": 164.31507542910637,
+        "alfa": 29.782464516940884,
+        "phi": 1.362098941585007,
+        "chao": false
+      },
+      "1_0.52_31.6": {
+        "estolou": true,
+        "perda": 47.19715644832968,
+        "perdaRec": 47.19707928033063,
+        "alfa": 17.895699573712314,
+        "phi": 0.4197370603640415,
+        "chao": false
+      },
+      "1_0.52_28": {
+        "estolou": true,
+        "perda": 75.17459922245013,
+        "perdaRec": 75.17455280259696,
+        "alfa": 18.77995555260787,
+        "phi": 0.3182778321426716,
+        "chao": false
+      },
+      "1_0.52_25": {
+        "estolou": true,
+        "perda": 97.94172248724237,
+        "perdaRec": 97.9416692290599,
+        "alfa": 20.20678024313711,
+        "phi": 0.6117998515939571,
+        "chao": false
+      },
+      "1_0.52_20": {
+        "estolou": true,
+        "perda": 142.3191787496208,
+        "perdaRec": 142.31903124143741,
+        "alfa": 32.33061265663015,
+        "phi": 1.4588599295180313,
+        "chao": false
+      },
+      "2_0_31.6": {
+        "estolou": true,
+        "perda": 74.8349364324283,
+        "perdaRec": 74.83487231003284,
+        "alfa": 22.101668889276766,
+        "phi": 1.6868494400750256,
+        "chao": false
+      },
+      "2_0_28": {
+        "estolou": true,
+        "perda": 105.17220685181223,
+        "perdaRec": 105.17212429027515,
+        "alfa": 24.410070548007965,
+        "phi": 5.159173641778557,
+        "chao": false
+      },
+      "2_0_25": {
+        "estolou": true,
+        "perda": 132.33743130232978,
+        "perdaRec": 132.33738948421836,
+        "alfa": 27.925294017314855,
+        "phi": 17.632228097935453,
+        "chao": false
+      },
+      "2_0_20": {
+        "estolou": true,
+        "perda": 153.6969220572192,
+        "perdaRec": 153.6968366181319,
+        "alfa": 34.27723277264345,
+        "phi": 1.5103091021327169,
+        "chao": false
+      },
+      "2_0.52_31.6": {
+        "estolou": true,
+        "perda": 42.1595615344404,
+        "perdaRec": 42.15947444762122,
+        "alfa": 21.98966694426318,
+        "phi": 1.0162710659178071,
+        "chao": false
+      },
+      "2_0.52_28": {
+        "estolou": true,
+        "perda": 70.35776429448288,
+        "perdaRec": 70.35770588331053,
+        "alfa": 24.133912365801763,
+        "phi": 3.693467170700827,
+        "chao": false
+      },
+      "2_0.52_25": {
+        "estolou": true,
+        "perda": 124.59739417953645,
+        "perdaRec": 124.5973048650203,
+        "alfa": 28.201770407605675,
+        "phi": 40.16629444024482,
+        "chao": false
+      },
+      "2_0.52_20": {
+        "estolou": true,
+        "perda": 133.12879523763567,
+        "perdaRec": 133.1287515983627,
+        "alfa": 34.81147169177817,
+        "phi": 1.4421137632886598,
+        "chao": false
+      }
+    },
+    "b": {
+      "0_cruzeiro_31.6": {
+        "perda": 4.995877993406623,
+        "ok": true,
+        "alfa": 14.46169958996441,
+        "tEmerg": null
+      },
+      "0_cruzeiro_28": {
+        "perda": 5.13967336855643,
+        "ok": true,
+        "alfa": 14.8960026782706,
+        "tEmerg": null
+      },
+      "0_cruzeiro_25": {
+        "perda": 7.38062738591168,
+        "ok": true,
+        "alfa": 15.262984574937066,
+        "tEmerg": null
+      },
+      "0_cruzeiro_20": {
+        "perda": 14.295570369977725,
+        "ok": true,
+        "alfa": 16.329609877444433,
+        "tEmerg": null
+      },
+      "0_transicao_pairar_31.6": {
+        "perda": 5.030327785347879,
+        "ok": true,
+        "alfa": 14.46184295931279,
+        "tEmerg": null
+      },
+      "0_transicao_pairar_28": {
+        "perda": 5.206132419911853,
+        "ok": true,
+        "alfa": 14.896938098627828,
+        "tEmerg": null
+      },
+      "0_transicao_pairar_25": {
+        "perda": 7.387114998151162,
+        "ok": true,
+        "alfa": 15.26409484074636,
+        "tEmerg": null
+      },
+      "0_transicao_pairar_20": {
+        "perda": 14.295529410888832,
+        "ok": true,
+        "alfa": 16.329609755048782,
+        "tEmerg": null
+      },
+      "1_cruzeiro_31.6": {
+        "perda": 6.949039639257364,
+        "ok": true,
+        "alfa": 18.03495249372159,
+        "tEmerg": null
+      },
+      "1_cruzeiro_28": {
+        "perda": 8.508221884546685,
+        "ok": true,
+        "alfa": 18.89298153373048,
+        "tEmerg": null
+      },
+      "1_cruzeiro_25": {
+        "perda": 11.498379521526829,
+        "ok": true,
+        "alfa": 19.70678991692786,
+        "tEmerg": null
+      },
+      "1_cruzeiro_20": {
+        "perda": 22.729388662404574,
+        "ok": true,
+        "alfa": 21.734813833560747,
+        "tEmerg": null
+      },
+      "1_transicao_pairar_31.6": {
+        "perda": 7.079789599305968,
+        "ok": true,
+        "alfa": 18.035617750292865,
+        "tEmerg": null
+      },
+      "1_transicao_pairar_28": {
+        "perda": 8.346115813274537,
+        "ok": true,
+        "alfa": 18.89334068190579,
+        "tEmerg": null
+      },
+      "1_transicao_pairar_25": {
+        "perda": 11.516736104037307,
+        "ok": true,
+        "alfa": 19.706791303195825,
+        "tEmerg": null
+      },
+      "1_transicao_pairar_20": {
+        "perda": 22.72958521373579,
+        "ok": true,
+        "alfa": 21.734822423980678,
+        "tEmerg": null
+      },
+      "2_cruzeiro_31.6": {
+        "perda": 8.599095966102311,
+        "ok": true,
+        "alfa": 22.044555260918944,
+        "tEmerg": null
+      },
+      "2_cruzeiro_28": {
+        "perda": 15.205896203016948,
+        "ok": true,
+        "alfa": 23.39192875338547,
+        "tEmerg": null
+      },
+      "2_cruzeiro_25": {
+        "perda": 16.57017923937599,
+        "ok": true,
+        "alfa": 24.734776840765594,
+        "tEmerg": null
+      },
+      "2_cruzeiro_20": {
+        "perda": 49.68876547624561,
+        "ok": false,
+        "alfa": 27.783073560926283,
+        "tEmerg": null
+      },
+      "2_transicao_pairar_31.6": {
+        "perda": 8.743353518857077,
+        "ok": true,
+        "alfa": 22.04491564170922,
+        "tEmerg": null
+      },
+      "2_transicao_pairar_28": {
+        "perda": 14.614476532613878,
+        "ok": true,
+        "alfa": 23.392476795035545,
+        "tEmerg": null
+      },
+      "2_transicao_pairar_25": {
+        "perda": 16.586951998843404,
+        "ok": true,
+        "alfa": 24.734777004347887,
+        "tEmerg": null
+      },
+      "2_transicao_pairar_20": {
+        "perda": 50.410254298345706,
+        "ok": false,
+        "alfa": 27.783072791586182,
+        "tEmerg": null
+      }
+    }
+  },
+  "testes": [
+    {
+      "id": "16.c.0.f0",
+      "nome": "V_estol real do avião completo — flap 0 — calmo",
+      "pedido": "Desacelerar a 0,5 m/s² com altitude mantida pelo profundor e rotores só para frente (δ = 1,5 rad); anotar V onde CL_asa atinge o máximo / margem de estol chega a 0; comparar com 31,6 m/s.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "rho_kg_m3": 1.193,
+        "massa_kg": 1281.8,
+        "desaceleracao_m_s2": 0.5,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "V_estol_CLmax_m_s": 35.36,
+        "V_estol_CLmax_km_h": 127.3,
+        "CL_asa_max": 1.35,
+        "alfa_no_CLmax_graus": 14.5,
+        "V_margem_estol_zero_m_s": 35.82,
+        "V_perde_5m_altitude_m_s": 34.74,
+        "alfa_max_graus": 17.7,
+        "perda_altitude_max_m": 30,
+        "phi_max_graus": 0
+      },
+      "esperado": {
+        "V_estol_referencia_enunciado_m_s": 31.6,
+        "V_estol_formula_desta_versao_m_s": 36.07,
+        "CLmax_projeto": 1.35,
+        "tolerancia": "±10 %"
+      },
+      "aprovado": true,
+      "criterio": "flap 0: |V_estol medida / √(2mg/(ρ S CLmax_limpo)) − 1| ≤ 10 % (31,6 m/s vale só com flaps)",
+      "graficos": [
+        "resultados/corrigido/a16_c_CL_alfa.svg",
+        "resultados/corrigido/a16_c_desaceleracao_V_CL.svg",
+        "resultados/corrigido/a16_c_desaceleracao_altitude.svg"
+      ],
+      "observacoes": "V em que a margem de estol chega a 0: 35.82 m/s; V em que a altitude caiu 5 m: 34.74 m/s. A V medida inclui a componente vertical do empuxo dos rotores (δ = 1,5 rad e α do corpo: os rotores apontam ~-10.4° do horizontal, i.e. ajudam um pouco) e a esteira sobre a asa."
+    },
+    {
+      "id": "16.c.0.fmax",
+      "nome": "V_estol real do avião completo — flap máximo — calmo",
+      "pedido": "Desacelerar a 0,5 m/s² com altitude mantida pelo profundor e rotores só para frente (δ = 1,5 rad); anotar V onde CL_asa atinge o máximo / margem de estol chega a 0; comparar com 31,6 m/s.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "rho_kg_m3": 1.193,
+        "massa_kg": 1281.8,
+        "desaceleracao_m_s2": 0.5,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "V_estol_CLmax_m_s": 32.44,
+        "V_estol_CLmax_km_h": 116.8,
+        "CL_asa_max": 1.6,
+        "alfa_no_CLmax_graus": 15,
+        "V_margem_estol_zero_m_s": 33.01,
+        "V_perde_5m_altitude_m_s": 32.23,
+        "alfa_max_graus": 16.5,
+        "perda_altitude_max_m": 30,
+        "phi_max_graus": 0
+      },
+      "esperado": {
+        "V_estol_referencia_enunciado_m_s": 31.6,
+        "V_estol_formula_desta_versao_m_s": 33.13,
+        "CLmax_projeto": 1.6,
+        "tolerancia": "±10 %"
+      },
+      "aprovado": true,
+      "criterio": "|V_estol medida (CL_asa máximo, média de 0,5 s) / 31,6 − 1| ≤ 10 %",
+      "graficos": [
+        "resultados/corrigido/a16_c_CL_alfa.svg",
+        "resultados/corrigido/a16_c_desaceleracao_V_CL.svg",
+        "resultados/corrigido/a16_c_desaceleracao_altitude.svg"
+      ],
+      "observacoes": "V em que a margem de estol chega a 0: 33.01 m/s; V em que a altitude caiu 5 m: 32.23 m/s. A V medida inclui a componente vertical do empuxo dos rotores (δ = 1,5 rad e α do corpo: os rotores apontam ~-11° do horizontal, i.e. ajudam um pouco) e a esteira sobre a asa."
+    },
+    {
+      "id": "16.c.1.f0",
+      "nome": "V_estol real do avião completo — flap 0 — lateral 5 m/s + turbulência leve",
+      "pedido": "Desacelerar a 0,5 m/s² com altitude mantida pelo profundor e rotores só para frente (δ = 1,5 rad); anotar V onde CL_asa atinge o máximo / margem de estol chega a 0; comparar com 31,6 m/s.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "rho_kg_m3": 1.193,
+        "massa_kg": 1281.8,
+        "desaceleracao_m_s2": 0.5,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "V_estol_CLmax_m_s": 35.44,
+        "V_estol_CLmax_km_h": 127.6,
+        "CL_asa_max": 1.352,
+        "alfa_no_CLmax_graus": 14.5,
+        "V_margem_estol_zero_m_s": 36.16,
+        "V_perde_5m_altitude_m_s": 35.32,
+        "alfa_max_graus": 18.6,
+        "perda_altitude_max_m": 30,
+        "phi_max_graus": 4.7
+      },
+      "esperado": {
+        "V_estol_referencia_enunciado_m_s": 31.6,
+        "V_estol_formula_desta_versao_m_s": 36.07,
+        "CLmax_projeto": 1.35,
+        "tolerancia": "±10 %"
+      },
+      "aprovado": true,
+      "criterio": "flap 0: |V_estol medida / √(2mg/(ρ S CLmax_limpo)) − 1| ≤ 10 % (31,6 m/s vale só com flaps)",
+      "graficos": [
+        "resultados/corrigido/a16_c_CL_alfa.svg",
+        "resultados/corrigido/a16_c_desaceleracao_V_CL.svg",
+        "resultados/corrigido/a16_c_desaceleracao_altitude.svg"
+      ],
+      "observacoes": "V em que a margem de estol chega a 0: 36.16 m/s; V em que a altitude caiu 5 m: 35.32 m/s. A V medida inclui a componente vertical do empuxo dos rotores (δ = 1,5 rad e α do corpo: os rotores apontam ~-10.4° do horizontal, i.e. ajudam um pouco) e a esteira sobre a asa."
+    },
+    {
+      "id": "16.c.1.fmax",
+      "nome": "V_estol real do avião completo — flap máximo — lateral 5 m/s + turbulência leve",
+      "pedido": "Desacelerar a 0,5 m/s² com altitude mantida pelo profundor e rotores só para frente (δ = 1,5 rad); anotar V onde CL_asa atinge o máximo / margem de estol chega a 0; comparar com 31,6 m/s.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "rho_kg_m3": 1.193,
+        "massa_kg": 1281.8,
+        "desaceleracao_m_s2": 0.5,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "V_estol_CLmax_m_s": 33.25,
+        "V_estol_CLmax_km_h": 119.7,
+        "CL_asa_max": 1.595,
+        "alfa_no_CLmax_graus": 14.4,
+        "V_margem_estol_zero_m_s": 33.1,
+        "V_perde_5m_altitude_m_s": 33.38,
+        "alfa_max_graus": 17.7,
+        "perda_altitude_max_m": 30,
+        "phi_max_graus": 0.7
+      },
+      "esperado": {
+        "V_estol_referencia_enunciado_m_s": 31.6,
+        "V_estol_formula_desta_versao_m_s": 33.13,
+        "CLmax_projeto": 1.6,
+        "tolerancia": "±10 %"
+      },
+      "aprovado": true,
+      "criterio": "|V_estol medida (CL_asa máximo, média de 0,5 s) / 31,6 − 1| ≤ 10 %",
+      "graficos": [
+        "resultados/corrigido/a16_c_CL_alfa.svg",
+        "resultados/corrigido/a16_c_desaceleracao_V_CL.svg",
+        "resultados/corrigido/a16_c_desaceleracao_altitude.svg"
+      ],
+      "observacoes": "V em que a margem de estol chega a 0: 33.1 m/s; V em que a altitude caiu 5 m: 33.38 m/s. A V medida inclui a componente vertical do empuxo dos rotores (δ = 1,5 rad e α do corpo: os rotores apontam ~-10.3° do horizontal, i.e. ajudam um pouco) e a esteira sobre a asa."
+    },
+    {
+      "id": "16.c.2.f0",
+      "nome": "V_estol real do avião completo — flap 0 — lateral 10 m/s + turbulência moderada",
+      "pedido": "Desacelerar a 0,5 m/s² com altitude mantida pelo profundor e rotores só para frente (δ = 1,5 rad); anotar V onde CL_asa atinge o máximo / margem de estol chega a 0; comparar com 31,6 m/s.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "rho_kg_m3": 1.193,
+        "massa_kg": 1281.8,
+        "desaceleracao_m_s2": 0.5,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "V_estol_CLmax_m_s": 35.23,
+        "V_estol_CLmax_km_h": 126.8,
+        "CL_asa_max": 1.346,
+        "alfa_no_CLmax_graus": 14.7,
+        "V_margem_estol_zero_m_s": 35.89,
+        "V_perde_5m_altitude_m_s": 35.98,
+        "alfa_max_graus": 19.2,
+        "perda_altitude_max_m": 30,
+        "phi_max_graus": 3.5
+      },
+      "esperado": {
+        "V_estol_referencia_enunciado_m_s": 31.6,
+        "V_estol_formula_desta_versao_m_s": 36.07,
+        "CLmax_projeto": 1.35,
+        "tolerancia": "±10 %"
+      },
+      "aprovado": true,
+      "criterio": "flap 0: |V_estol medida / √(2mg/(ρ S CLmax_limpo)) − 1| ≤ 10 % (31,6 m/s vale só com flaps)",
+      "graficos": [
+        "resultados/corrigido/a16_c_CL_alfa.svg",
+        "resultados/corrigido/a16_c_desaceleracao_V_CL.svg",
+        "resultados/corrigido/a16_c_desaceleracao_altitude.svg"
+      ],
+      "observacoes": "V em que a margem de estol chega a 0: 35.89 m/s; V em que a altitude caiu 5 m: 35.98 m/s. A V medida inclui a componente vertical do empuxo dos rotores (δ = 1,5 rad e α do corpo: os rotores apontam ~-10.6° do horizontal, i.e. ajudam um pouco) e a esteira sobre a asa."
+    },
+    {
+      "id": "16.c.2.fmax",
+      "nome": "V_estol real do avião completo — flap máximo — lateral 10 m/s + turbulência moderada",
+      "pedido": "Desacelerar a 0,5 m/s² com altitude mantida pelo profundor e rotores só para frente (δ = 1,5 rad); anotar V onde CL_asa atinge o máximo / margem de estol chega a 0; comparar com 31,6 m/s.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "rho_kg_m3": 1.193,
+        "massa_kg": 1281.8,
+        "desaceleracao_m_s2": 0.5,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "V_estol_CLmax_m_s": 34.11,
+        "V_estol_CLmax_km_h": 122.8,
+        "CL_asa_max": 1.579,
+        "alfa_no_CLmax_graus": 13.8,
+        "V_margem_estol_zero_m_s": 34.21,
+        "V_perde_5m_altitude_m_s": 33.93,
+        "alfa_max_graus": 19.2,
+        "perda_altitude_max_m": 30,
+        "phi_max_graus": 1.8
+      },
+      "esperado": {
+        "V_estol_referencia_enunciado_m_s": 31.6,
+        "V_estol_formula_desta_versao_m_s": 33.13,
+        "CLmax_projeto": 1.6,
+        "tolerancia": "±10 %"
+      },
+      "aprovado": true,
+      "criterio": "|V_estol medida (CL_asa máximo, média de 0,5 s) / 31,6 − 1| ≤ 10 %",
+      "graficos": [
+        "resultados/corrigido/a16_c_CL_alfa.svg",
+        "resultados/corrigido/a16_c_desaceleracao_V_CL.svg",
+        "resultados/corrigido/a16_c_desaceleracao_altitude.svg"
+      ],
+      "observacoes": "V em que a margem de estol chega a 0: 34.21 m/s; V em que a altitude caiu 5 m: 33.93 m/s. A V medida inclui a componente vertical do empuxo dos rotores (δ = 1,5 rad e α do corpo: os rotores apontam ~-9.7° do horizontal, i.e. ajudam um pouco) e a esteira sobre a asa."
+    },
+    {
+      "id": "16.a.0.f0.31.6",
+      "nome": "Estol sem rotores na sustentação — V0 = 31.6 m/s, flap 0 — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 31.6,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 1.24,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 2.3,
+        "alfa_max_graus": 17.9,
+        "alfa_max_faixa_graus": 15.8,
+        "CL_asa_max": 1.35,
+        "margem_estol_min": 0,
+        "perda_altitude_max_m": 90.3,
+        "V_min_m_s": 31.5,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.43,
+        "n_max": 1.7,
+        "P_max_kW": 244.5,
+        "altitude_final_rel_m": -88.8,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 3.24,
+          "t_recuperado_s": 10.82,
+          "duracao_s": 7.57,
+          "perda_altitude_ate_vz_zero_m": 90.3,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.96,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 1.24 s; CL_asa máximo 1.35 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.6 s com 90.3 m perdidos."
+    },
+    {
+      "id": "16.a.0.f0.28",
+      "nome": "Estol sem rotores na sustentação — V0 = 28 m/s, flap 0 — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 28,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0.03,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 1.3,
+        "alfa_max_graus": 17.4,
+        "alfa_max_faixa_graus": 15.1,
+        "CL_asa_max": 1.35,
+        "margem_estol_min": 0,
+        "perda_altitude_max_m": 114.9,
+        "V_min_m_s": 28,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.32,
+        "n_max": 1.83,
+        "P_max_kW": 244.6,
+        "altitude_final_rel_m": -113.5,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.03,
+          "t_recuperado_s": 9.87,
+          "duracao_s": 7.84,
+          "perda_altitude_ate_vz_zero_m": 114.9,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.92,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0.03 s; CL_asa máximo 1.35 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.8 s com 114.9 m perdidos."
+    },
+    {
+      "id": "16.a.0.f0.25",
+      "nome": "Estol sem rotores na sustentação — V0 = 25 m/s, flap 0 — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 25,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0.02,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 1.7,
+        "alfa_max_graus": 16.7,
+        "alfa_max_faixa_graus": 14.3,
+        "CL_asa_max": 1.35,
+        "margem_estol_min": 0,
+        "perda_altitude_max_m": 140.4,
+        "V_min_m_s": 25,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.28,
+        "n_max": 1.9,
+        "P_max_kW": 229.7,
+        "altitude_final_rel_m": -139.2,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.02,
+          "t_recuperado_s": 10.06,
+          "duracao_s": 8.04,
+          "perda_altitude_ate_vz_zero_m": 140.4,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.88,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0.02 s; CL_asa máximo 1.35 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 8 s com 140.4 m perdidos."
+    },
+    {
+      "id": "16.a.0.f0.20",
+      "nome": "Estol sem rotores na sustentação — V0 = 20 m/s, flap 0 — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 20,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0.01,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 1.9,
+        "alfa_max_graus": 21.2,
+        "alfa_max_faixa_graus": 19.6,
+        "CL_asa_max": 1.35,
+        "margem_estol_min": 0,
+        "perda_altitude_max_m": 168.1,
+        "V_min_m_s": 20,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.19,
+        "n_max": 2.02,
+        "P_max_kW": 216.3,
+        "altitude_final_rel_m": -167,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.02,
+          "t_recuperado_s": 9.87,
+          "duracao_s": 7.85,
+          "perda_altitude_ate_vz_zero_m": 168.1,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.83,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0.01 s; CL_asa máximo 1.35 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.8 s com 168.1 m perdidos."
+    },
+    {
+      "id": "16.a.0.fmax.31.6",
+      "nome": "Estol sem rotores na sustentação — V0 = 31.6 m/s, flap máximo — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 31.6,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 1.49,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 1,
+        "alfa_max_graus": 16.6,
+        "alfa_max_faixa_graus": 13.3,
+        "CL_asa_max": 1.6,
+        "margem_estol_min": -0.031,
+        "perda_altitude_max_m": 55.3,
+        "V_min_m_s": 31.4,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.54,
+        "n_max": 1.59,
+        "P_max_kW": 227.3,
+        "altitude_final_rel_m": -53.1,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 3.49,
+          "t_recuperado_s": 10.16,
+          "duracao_s": 6.67,
+          "perda_altitude_ate_vz_zero_m": 55.3,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.09,
+        "estola": "qualquer (±5 % de V_estol)",
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 1.49 s; CL_asa máximo 1.6 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.7 s com 55.3 m perdidos."
+    },
+    {
+      "id": "16.a.0.fmax.28",
+      "nome": "Estol sem rotores na sustentação — V0 = 28 m/s, flap máximo — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 28,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 1.75,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 2.3,
+        "alfa_max_graus": 16.4,
+        "alfa_max_faixa_graus": 13.1,
+        "CL_asa_max": 1.6,
+        "margem_estol_min": -0.031,
+        "perda_altitude_max_m": 89.6,
+        "V_min_m_s": 28,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.51,
+        "n_max": 1.64,
+        "P_max_kW": 208.3,
+        "altitude_final_rel_m": -87.6,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 3.75,
+          "t_recuperado_s": 10.68,
+          "duracao_s": 6.93,
+          "perda_altitude_ate_vz_zero_m": 89.6,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.04,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 1.75 s; CL_asa máximo 1.6 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.9 s com 89.6 m perdidos."
+    },
+    {
+      "id": "16.a.0.fmax.25",
+      "nome": "Estol sem rotores na sustentação — V0 = 25 m/s, flap máximo — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 25,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0.07,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 0.8,
+        "alfa_max_graus": 16,
+        "alfa_max_faixa_graus": 12.5,
+        "CL_asa_max": 1.6,
+        "margem_estol_min": -0.032,
+        "perda_altitude_max_m": 104.6,
+        "V_min_m_s": 25,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.34,
+        "n_max": 1.8,
+        "P_max_kW": 211.3,
+        "altitude_final_rel_m": -102.5,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.07,
+          "t_recuperado_s": 9.38,
+          "duracao_s": 7.31,
+          "perda_altitude_ate_vz_zero_m": 104.6,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.01,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0.07 s; CL_asa máximo 1.6 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.3 s com 104.6 m perdidos."
+    },
+    {
+      "id": "16.a.0.fmax.20",
+      "nome": "Estol sem rotores na sustentação — V0 = 20 m/s, flap máximo — calmo",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 20,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0.03,
+        "t_margem_zero_s": 0,
+        "tempo_estolado_s": 1.2,
+        "alfa_max_graus": 19.1,
+        "alfa_max_faixa_graus": 16.2,
+        "CL_asa_max": 1.6,
+        "margem_estol_min": -0.033,
+        "perda_altitude_max_m": 134.4,
+        "V_min_m_s": 20,
+        "phi_max_graus": 0,
+        "phi_max_apos_estol_graus": 0,
+        "n_min": 0.27,
+        "n_max": 1.94,
+        "P_max_kW": 196,
+        "altitude_final_rel_m": -132.3,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.03,
+          "t_recuperado_s": 9.27,
+          "duracao_s": 7.24,
+          "perda_altitude_ate_vz_zero_m": 134.4,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 32.97,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0.03 s; CL_asa máximo 1.6 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.2 s com 134.4 m perdidos."
+    },
+    {
+      "id": "16.a.1.f0.31.6",
+      "nome": "Estol sem rotores na sustentação — V0 = 31.6 m/s, flap 0 — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 31.6,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.35,
+        "tempo_estolado_s": 1.3,
+        "alfa_max_graus": 19.1,
+        "alfa_max_faixa_graus": 17.4,
+        "CL_asa_max": 1.362,
+        "margem_estol_min": -0.009,
+        "perda_altitude_max_m": 77.7,
+        "V_min_m_s": 30.8,
+        "phi_max_graus": 1.6,
+        "phi_max_apos_estol_graus": 1.6,
+        "n_min": 0.44,
+        "n_max": 1.74,
+        "P_max_kW": 244.6,
+        "altitude_final_rel_m": -75,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.36,
+          "duracao_s": 7.35,
+          "perda_altitude_ate_vz_zero_m": 77.7,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.99,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.362 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.4 s com 77.7 m perdidos."
+    },
+    {
+      "id": "16.a.1.f0.28",
+      "nome": "Estol sem rotores na sustentação — V0 = 28 m/s, flap 0 — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 28,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.59,
+        "tempo_estolado_s": 1.4,
+        "alfa_max_graus": 19,
+        "alfa_max_faixa_graus": 17,
+        "CL_asa_max": 1.356,
+        "margem_estol_min": -0.005,
+        "perda_altitude_max_m": 112.1,
+        "V_min_m_s": 27.2,
+        "phi_max_graus": 0.7,
+        "phi_max_apos_estol_graus": 0.7,
+        "n_min": 0.3,
+        "n_max": 1.84,
+        "P_max_kW": 233,
+        "altitude_final_rel_m": -109.6,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.8,
+          "duracao_s": 7.79,
+          "perda_altitude_ate_vz_zero_m": 112.1,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.93,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.356 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.8 s com 112.1 m perdidos."
+    },
+    {
+      "id": "16.a.1.f0.25",
+      "nome": "Estol sem rotores na sustentação — V0 = 25 m/s, flap 0 — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 25,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.87,
+        "tempo_estolado_s": 1.4,
+        "alfa_max_graus": 20.8,
+        "alfa_max_faixa_graus": 19.4,
+        "CL_asa_max": 1.36,
+        "margem_estol_min": -0.008,
+        "perda_altitude_max_m": 132.5,
+        "V_min_m_s": 24.2,
+        "phi_max_graus": 1.4,
+        "phi_max_apos_estol_graus": 1.4,
+        "n_min": 0.25,
+        "n_max": 1.92,
+        "P_max_kW": 223.1,
+        "altitude_final_rel_m": -130,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.8,
+          "duracao_s": 7.79,
+          "perda_altitude_ate_vz_zero_m": 132.5,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.89,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.36 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.8 s com 132.5 m perdidos."
+    },
+    {
+      "id": "16.a.1.f0.20",
+      "nome": "Estol sem rotores na sustentação — V0 = 20 m/s, flap 0 — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 20,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 2.73,
+        "tempo_estolado_s": 2.8,
+        "alfa_max_graus": 29.8,
+        "alfa_max_faixa_graus": 29.7,
+        "CL_asa_max": 1.356,
+        "margem_estol_min": -0.005,
+        "perda_altitude_max_m": 164.3,
+        "V_min_m_s": 19.2,
+        "phi_max_graus": 1.4,
+        "phi_max_apos_estol_graus": 1.4,
+        "n_min": 0.21,
+        "n_max": 2.12,
+        "P_max_kW": 209.7,
+        "altitude_final_rel_m": -161.5,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.45,
+          "duracao_s": 7.45,
+          "perda_altitude_ate_vz_zero_m": 164.3,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.84,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.356 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.4 s com 164.3 m perdidos."
+    },
+    {
+      "id": "16.a.1.fmax.31.6",
+      "nome": "Estol sem rotores na sustentação — V0 = 31.6 m/s, flap máximo — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 31.6,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.25,
+        "tempo_estolado_s": 1,
+        "alfa_max_graus": 17.9,
+        "alfa_max_faixa_graus": 15.1,
+        "CL_asa_max": 1.603,
+        "margem_estol_min": -0.002,
+        "perda_altitude_max_m": 47.2,
+        "V_min_m_s": 30.8,
+        "phi_max_graus": 0.4,
+        "phi_max_apos_estol_graus": 0.4,
+        "n_min": 0.56,
+        "n_max": 1.63,
+        "P_max_kW": 227.5,
+        "altitude_final_rel_m": -43.7,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.52,
+          "duracao_s": 6.51,
+          "perda_altitude_ate_vz_zero_m": 47.2,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.11,
+        "estola": "qualquer (±5 % de V_estol)",
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.603 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.5 s com 47.2 m perdidos."
+    },
+    {
+      "id": "16.a.1.fmax.28",
+      "nome": "Estol sem rotores na sustentação — V0 = 28 m/s, flap máximo — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 28,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.4,
+        "tempo_estolado_s": 1,
+        "alfa_max_graus": 18.8,
+        "alfa_max_faixa_graus": 16,
+        "CL_asa_max": 1.603,
+        "margem_estol_min": -0.002,
+        "perda_altitude_max_m": 75.2,
+        "V_min_m_s": 27.2,
+        "phi_max_graus": 0.3,
+        "phi_max_apos_estol_graus": 0.3,
+        "n_min": 0.43,
+        "n_max": 1.73,
+        "P_max_kW": 217.4,
+        "altitude_final_rel_m": -71.6,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.93,
+          "duracao_s": 6.92,
+          "perda_altitude_ate_vz_zero_m": 75.2,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.06,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.603 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.9 s com 75.2 m perdidos."
+    },
+    {
+      "id": "16.a.1.fmax.25",
+      "nome": "Estol sem rotores na sustentação — V0 = 25 m/s, flap máximo — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 25,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.65,
+        "tempo_estolado_s": 1.1,
+        "alfa_max_graus": 20.2,
+        "alfa_max_faixa_graus": 17.9,
+        "CL_asa_max": 1.605,
+        "margem_estol_min": -0.003,
+        "perda_altitude_max_m": 97.9,
+        "V_min_m_s": 24.2,
+        "phi_max_graus": 0.6,
+        "phi_max_apos_estol_graus": 0.6,
+        "n_min": 0.34,
+        "n_max": 1.82,
+        "P_max_kW": 203.3,
+        "altitude_final_rel_m": -94.5,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.11,
+          "duracao_s": 7.1,
+          "perda_altitude_ate_vz_zero_m": 97.9,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.03,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.605 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.1 s com 97.9 m perdidos."
+    },
+    {
+      "id": "16.a.1.fmax.20",
+      "nome": "Estol sem rotores na sustentação — V0 = 20 m/s, flap máximo — lateral 5 m/s + turbulência leve",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 20,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 2.78,
+        "tempo_estolado_s": 2.8,
+        "alfa_max_graus": 32.3,
+        "alfa_max_faixa_graus": 32.1,
+        "CL_asa_max": 1.605,
+        "margem_estol_min": -0.003,
+        "perda_altitude_max_m": 142.3,
+        "V_min_m_s": 19.2,
+        "phi_max_graus": 1.5,
+        "phi_max_apos_estol_graus": 1.5,
+        "n_min": 0.18,
+        "n_max": 2.09,
+        "P_max_kW": 182.9,
+        "altitude_final_rel_m": -138.3,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.87,
+          "duracao_s": 6.87,
+          "perda_altitude_ate_vz_zero_m": 142.3,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 32.96,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.605 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.9 s com 142.3 m perdidos."
+    },
+    {
+      "id": "16.a.2.f0.31.6",
+      "nome": "Estol sem rotores na sustentação — V0 = 31.6 m/s, flap 0 — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 31.6,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.61,
+        "tempo_estolado_s": 1.4,
+        "alfa_max_graus": 22.1,
+        "alfa_max_faixa_graus": 21.2,
+        "CL_asa_max": 1.362,
+        "margem_estol_min": -0.009,
+        "perda_altitude_max_m": 74.8,
+        "V_min_m_s": 30.1,
+        "phi_max_graus": 1.7,
+        "phi_max_apos_estol_graus": 1.7,
+        "n_min": 0.37,
+        "n_max": 1.76,
+        "P_max_kW": 232,
+        "altitude_final_rel_m": -70.9,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.19,
+          "duracao_s": 7.18,
+          "perda_altitude_ate_vz_zero_m": 74.8,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.99,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.362 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.2 s com 74.8 m perdidos."
+    },
+    {
+      "id": "16.a.2.f0.28",
+      "nome": "Estol sem rotores na sustentação — V0 = 28 m/s, flap 0 — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 28,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 1,
+        "tempo_estolado_s": 1.4,
+        "alfa_max_graus": 24.4,
+        "alfa_max_faixa_graus": 24.1,
+        "CL_asa_max": 1.356,
+        "margem_estol_min": -0.004,
+        "perda_altitude_max_m": 105.2,
+        "V_min_m_s": 26.5,
+        "phi_max_graus": 5.2,
+        "phi_max_apos_estol_graus": 5.2,
+        "n_min": 0.39,
+        "n_max": 1.88,
+        "P_max_kW": 220.8,
+        "altitude_final_rel_m": -101.3,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.47,
+          "duracao_s": 7.46,
+          "perda_altitude_ate_vz_zero_m": 105.2,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.94,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.356 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.5 s com 105.2 m perdidos."
+    },
+    {
+      "id": "16.a.2.f0.25",
+      "nome": "Estol sem rotores na sustentação — V0 = 25 m/s, flap 0 — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 25,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 2.06,
+        "tempo_estolado_s": 2,
+        "alfa_max_graus": 27.9,
+        "alfa_max_faixa_graus": 28,
+        "CL_asa_max": 1.349,
+        "margem_estol_min": 0.001,
+        "perda_altitude_max_m": 132.3,
+        "V_min_m_s": 23.5,
+        "phi_max_graus": 17.6,
+        "phi_max_apos_estol_graus": 17.6,
+        "n_min": 0.31,
+        "n_max": 2.03,
+        "P_max_kW": 207.3,
+        "altitude_final_rel_m": -128.5,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.46,
+          "duracao_s": 7.45,
+          "perda_altitude_ate_vz_zero_m": 132.3,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.89,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.349 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.4 s com 132.3 m perdidos."
+    },
+    {
+      "id": "16.a.2.f0.20",
+      "nome": "Estol sem rotores na sustentação — V0 = 20 m/s, flap 0 — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 20,
+        "flap_rad": 0,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 2.64,
+        "tempo_estolado_s": 2.7,
+        "alfa_max_graus": 34.3,
+        "alfa_max_faixa_graus": 33.9,
+        "CL_asa_max": 1.355,
+        "margem_estol_min": -0.004,
+        "perda_altitude_max_m": 153.7,
+        "V_min_m_s": 18.6,
+        "phi_max_graus": 1.5,
+        "phi_max_apos_estol_graus": 1.5,
+        "n_min": 0.18,
+        "n_max": 2.18,
+        "P_max_kW": 206.8,
+        "altitude_final_rel_m": -149.7,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 9.37,
+          "duracao_s": 7.37,
+          "perda_altitude_ate_vz_zero_m": 153.7,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 35.86,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_f0.svg",
+        "resultados/corrigido/a16_a_V_f0.svg",
+        "resultados/corrigido/a16_a_alt_f0.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.355 (CLmax do projeto 1.35). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 7.4 s com 153.7 m perdidos."
+    },
+    {
+      "id": "16.a.2.fmax.31.6",
+      "nome": "Estol sem rotores na sustentação — V0 = 31.6 m/s, flap máximo — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 31.6,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.48,
+        "tempo_estolado_s": 1.1,
+        "alfa_max_graus": 22,
+        "alfa_max_faixa_graus": 20.6,
+        "CL_asa_max": 1.608,
+        "margem_estol_min": -0.005,
+        "perda_altitude_max_m": 42.2,
+        "V_min_m_s": 30.1,
+        "phi_max_graus": 1,
+        "phi_max_apos_estol_graus": 1,
+        "n_min": 0.57,
+        "n_max": 1.63,
+        "P_max_kW": 217.7,
+        "altitude_final_rel_m": -36.9,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.1,
+          "duracao_s": 6.09,
+          "perda_altitude_ate_vz_zero_m": 42.2,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.12,
+        "estola": "qualquer (±5 % de V_estol)",
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.608 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.1 s com 42.2 m perdidos."
+    },
+    {
+      "id": "16.a.2.fmax.28",
+      "nome": "Estol sem rotores na sustentação — V0 = 28 m/s, flap máximo — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 28,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 0.86,
+        "tempo_estolado_s": 1.2,
+        "alfa_max_graus": 24.1,
+        "alfa_max_faixa_graus": 23.5,
+        "CL_asa_max": 1.606,
+        "margem_estol_min": -0.004,
+        "perda_altitude_max_m": 70.4,
+        "V_min_m_s": 26.5,
+        "phi_max_graus": 3.7,
+        "phi_max_apos_estol_graus": 3.7,
+        "n_min": 0.43,
+        "n_max": 1.74,
+        "P_max_kW": 198.6,
+        "altitude_final_rel_m": -65.4,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.57,
+          "duracao_s": 6.56,
+          "perda_altitude_ate_vz_zero_m": 70.4,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 33.07,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.606 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.6 s com 70.4 m perdidos."
+    },
+    {
+      "id": "16.a.2.fmax.25",
+      "nome": "Estol sem rotores na sustentação — V0 = 25 m/s, flap máximo — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 25,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": null,
+        "tempo_estolado_s": 2.7,
+        "alfa_max_graus": 28.2,
+        "alfa_max_faixa_graus": 31.3,
+        "CL_asa_max": 1.375,
+        "margem_estol_min": 0.14,
+        "perda_altitude_max_m": 124.6,
+        "V_min_m_s": 23.5,
+        "phi_max_graus": 40.2,
+        "phi_max_apos_estol_graus": 40.2,
+        "n_min": 0.22,
+        "n_max": 2.08,
+        "P_max_kW": 181.3,
+        "altitude_final_rel_m": -119.4,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.85,
+          "duracao_s": 6.84,
+          "perda_altitude_ate_vz_zero_m": 124.6,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 32.99,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": false,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.375 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.8 s com 124.6 m perdidos."
+    },
+    {
+      "id": "16.a.2.fmax.20",
+      "nome": "Estol sem rotores na sustentação — V0 = 20 m/s, flap máximo — lateral 10 m/s + turbulência moderada",
+      "pedido": "Asa aberta, rotores em δ = 1,5 rad só com empuxo para frente, comandos diretos (sem piloto automático); profundor tenta manter a altitude, aileron as asas niveladas, leme β ≈ 0, empuxo mantém V_ar = V0. O carro estola? α máximo, perda de altitude, rolagem. (Extra: recuperação só com superfícies 2 s após o estol.)",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 20,
+        "flap_rad": 0.52,
+        "altura_m": 300,
+        "duracao_s": 30,
+        "massa_kg": 1281.8,
+        "delta_rotores_rad": 1.5
+      },
+      "medido": {
+        "estolou": true,
+        "t_estol_s": 0,
+        "t_margem_zero_s": 2.77,
+        "tempo_estolado_s": 2.8,
+        "alfa_max_graus": 34.8,
+        "alfa_max_faixa_graus": 34.4,
+        "CL_asa_max": 1.606,
+        "margem_estol_min": -0.004,
+        "perda_altitude_max_m": 133.1,
+        "V_min_m_s": 18.6,
+        "phi_max_graus": 1.4,
+        "phi_max_apos_estol_graus": 1.4,
+        "n_min": 0.18,
+        "n_max": 2.1,
+        "P_max_kW": 182.2,
+        "altitude_final_rel_m": -127.7,
+        "recuperacao_so_superficies": {
+          "etapa_final": "recuperado",
+          "t_inicio_s": 2.01,
+          "t_recuperado_s": 8.84,
+          "duracao_s": 6.83,
+          "perda_altitude_ate_vz_zero_m": 133.1,
+          "abortado_a_30m_do_chao": false
+        }
+      },
+      "esperado": {
+        "V_estol_formula_m_s": 32.97,
+        "estola": true,
+        "phi_max_graus": "≤ 30"
+      },
+      "aprovado": true,
+      "criterio": "estola ⇔ V0 < V_estol(fórmula, CLmax da configuração) (faixa de ±5 % livre) E |φ|max ≤ 30° (estol dócil com aileron segurando asas niveladas) E sem dano E recuperável só com superfícies antes de perder 270 m",
+      "graficos": [
+        "resultados/corrigido/a16_a_alfa_fmax.svg",
+        "resultados/corrigido/a16_a_V_fmax.svg",
+        "resultados/corrigido/a16_a_alt_fmax.svg",
+        "resultados/corrigido/a16_a_phi_ventos.svg"
+      ],
+      "observacoes": "Entrou em estol em t = 0 s; CL_asa máximo 1.606 (CLmax do projeto 1.6). Após o estol o piloto de teste continua puxando 2 s e depois recupera só com superfícies e empuxo para frente (empurra até α = 3°, arredonda com α = 7°): recuperado (vz ≥ 0) em 6.8 s com 133.1 m perdidos."
+    },
+    {
+      "id": "16.b.0.cruzeiro.31.6",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 31.6 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 31.6 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 31.6,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 5,
+        "t_perda_maxima_s": 3,
+        "t_volta_1m_s": 6.2,
+        "alfa_max_graus": 14.5,
+        "estolou": false,
+        "tempo_estolado_s": 0,
+        "margem_estol_min": -0.031,
+        "n_min": 0.49,
+        "n_max": 1.3,
+        "phi_max_graus": 0,
+        "V_min_m_s": 31,
+        "delta_medio_min_graus": 5,
+        "t_rotores_verticais_s": 2.5,
+        "P_max_kW": 272.3,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "Sem estol durante a recuperação."
+    },
+    {
+      "id": "16.b.0.cruzeiro.28",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 28 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 28 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 28,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 5.1,
+        "t_perda_maxima_s": 2.8,
+        "t_volta_1m_s": 6.2,
+        "alfa_max_graus": 14.9,
+        "estolou": true,
+        "tempo_estolado_s": 0.08,
+        "margem_estol_min": -0.032,
+        "n_min": 0.47,
+        "n_max": 1.32,
+        "phi_max_graus": 0,
+        "V_min_m_s": 27.4,
+        "delta_medio_min_graus": 3.2,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 329,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.079,
+            "texto": "Aviso: asa estolada (α = 14.8°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.0.cruzeiro.25",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 25 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 25 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 25,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 7.4,
+        "t_perda_maxima_s": 3.2,
+        "t_volta_1m_s": 7.3,
+        "alfa_max_graus": 15.3,
+        "estolou": true,
+        "tempo_estolado_s": 0.07,
+        "margem_estol_min": -0.033,
+        "n_min": 0.39,
+        "n_max": 1.33,
+        "phi_max_graus": 0,
+        "V_min_m_s": 24.4,
+        "delta_medio_min_graus": 2,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 326.6,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.042,
+            "texto": "Aviso: asa estolada (α = 14.8°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.0.cruzeiro.20",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 20 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 20 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 20,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 14.3,
+        "t_perda_maxima_s": 4,
+        "t_volta_1m_s": 10.3,
+        "alfa_max_graus": 16.3,
+        "estolou": true,
+        "tempo_estolado_s": 0.07,
+        "margem_estol_min": -0.032,
+        "n_min": 0.32,
+        "n_max": 1.33,
+        "phi_max_graus": 0.1,
+        "V_min_m_s": 18.3,
+        "delta_medio_min_graus": -2.1,
+        "t_rotores_verticais_s": 2.3,
+        "P_max_kW": 341.6,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.021,
+            "texto": "Aviso: asa estolada (α = 14.7°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.0.transicao_pairar.31.6",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 31.6 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 31.6 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 31.6,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 5,
+        "t_perda_maxima_s": 3,
+        "t_volta_1m_s": 6.2,
+        "alfa_max_graus": 14.5,
+        "estolou": false,
+        "tempo_estolado_s": 0,
+        "margem_estol_min": -0.031,
+        "n_min": 0.49,
+        "n_max": 1.3,
+        "phi_max_graus": 0.1,
+        "V_min_m_s": 0,
+        "delta_medio_min_graus": -2.9,
+        "t_rotores_verticais_s": 2.4,
+        "P_max_kW": 355.9,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 13.058,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 31.762,
+            "texto": "Fim da fase transicao_pairar (31.8 s)"
+          },
+          {
+            "t_s": 31.762,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 41.763,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 41.763,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "Sem estol durante a recuperação."
+    },
+    {
+      "id": "16.b.0.transicao_pairar.28",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 28 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 28 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 28,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 5.2,
+        "t_perda_maxima_s": 2.8,
+        "t_volta_1m_s": 6,
+        "alfa_max_graus": 14.9,
+        "estolou": true,
+        "tempo_estolado_s": 0.08,
+        "margem_estol_min": -0.032,
+        "n_min": 0.47,
+        "n_max": 1.32,
+        "phi_max_graus": 0,
+        "V_min_m_s": 0,
+        "delta_medio_min_graus": -2.6,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 355.8,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.079,
+            "texto": "Aviso: asa estolada (α = 14.8°)"
+          },
+          {
+            "t_s": 10.812,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 29.525,
+            "texto": "Fim da fase transicao_pairar (29.5 s)"
+          },
+          {
+            "t_s": 29.525,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 39.525,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 39.525,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.0.transicao_pairar.25",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 25 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 25 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 25,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 7.4,
+        "t_perda_maxima_s": 3.2,
+        "t_volta_1m_s": 6.9,
+        "alfa_max_graus": 15.3,
+        "estolou": true,
+        "tempo_estolado_s": 0.07,
+        "margem_estol_min": -0.033,
+        "n_min": 0.39,
+        "n_max": 1.33,
+        "phi_max_graus": 0,
+        "V_min_m_s": 0,
+        "delta_medio_min_graus": -1.8,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 355.7,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.042,
+            "texto": "Aviso: asa estolada (α = 14.8°)"
+          },
+          {
+            "t_s": 8.871,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 27.762,
+            "texto": "Fim da fase transicao_pairar (27.8 s)"
+          },
+          {
+            "t_s": 27.762,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 37.763,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 37.763,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.0.transicao_pairar.20",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 20 m/s — calmo",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 20 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "V0_m_s": 20,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 14.3,
+        "t_perda_maxima_s": 4,
+        "t_volta_1m_s": 9.4,
+        "alfa_max_graus": 16.3,
+        "estolou": true,
+        "tempo_estolado_s": 0.07,
+        "margem_estol_min": -0.032,
+        "n_min": 0.32,
+        "n_max": 1.33,
+        "phi_max_graus": 0.1,
+        "V_min_m_s": 0,
+        "delta_medio_min_graus": -3.1,
+        "t_rotores_verticais_s": 2.3,
+        "P_max_kW": 429.1,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.021,
+            "texto": "Aviso: asa estolada (α = 14.7°)"
+          },
+          {
+            "t_s": 7.1,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 30.604,
+            "texto": "Fim da fase transicao_pairar (30.6 s)"
+          },
+          {
+            "t_s": 30.604,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 40.604,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 40.604,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.cruzeiro.31.6",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 31.6 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 31.6 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 31.6,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 6.9,
+        "t_perda_maxima_s": 3.6,
+        "t_volta_1m_s": 7.7,
+        "alfa_max_graus": 18,
+        "estolou": true,
+        "tempo_estolado_s": 0.24,
+        "margem_estol_min": -0.048,
+        "n_min": 0.51,
+        "n_max": 1.29,
+        "phi_max_graus": 19.8,
+        "V_min_m_s": 30.3,
+        "delta_medio_min_graus": 0.6,
+        "t_rotores_verticais_s": 2.6,
+        "P_max_kW": 247.2,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 17.5°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.cruzeiro.28",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 28 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 28 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 28,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 8.5,
+        "t_perda_maxima_s": 3.5,
+        "t_volta_1m_s": 7.8,
+        "alfa_max_graus": 18.9,
+        "estolou": true,
+        "tempo_estolado_s": 0.28,
+        "margem_estol_min": -0.048,
+        "n_min": 0.5,
+        "n_max": 1.32,
+        "phi_max_graus": 19.8,
+        "V_min_m_s": 26.8,
+        "delta_medio_min_graus": -1.4,
+        "t_rotores_verticais_s": 2.1,
+        "P_max_kW": 319.5,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 17.9°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.cruzeiro.25",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 25 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 25 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 25,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 11.5,
+        "t_perda_maxima_s": 3.9,
+        "t_volta_1m_s": 9.5,
+        "alfa_max_graus": 19.7,
+        "estolou": true,
+        "tempo_estolado_s": 0.26,
+        "margem_estol_min": 0.013,
+        "n_min": 0.45,
+        "n_max": 1.33,
+        "phi_max_graus": 20.1,
+        "V_min_m_s": 23.5,
+        "delta_medio_min_graus": -3.6,
+        "t_rotores_verticais_s": 2.1,
+        "P_max_kW": 315.4,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 18.3°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.cruzeiro.20",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 20 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 20 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 20,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 22.7,
+        "t_perda_maxima_s": 5.1,
+        "t_volta_1m_s": 14.2,
+        "alfa_max_graus": 21.7,
+        "estolou": true,
+        "tempo_estolado_s": 0.29,
+        "margem_estol_min": 0.085,
+        "n_min": 0.39,
+        "n_max": 1.33,
+        "phi_max_graus": 20.7,
+        "V_min_m_s": 17.3,
+        "delta_medio_min_graus": -8.5,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 302.4,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 19.4°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.transicao_pairar.31.6",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 31.6 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 31.6 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 31.6,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 7.1,
+        "t_perda_maxima_s": 3.6,
+        "t_volta_1m_s": 7.5,
+        "alfa_max_graus": 18,
+        "estolou": true,
+        "tempo_estolado_s": 0.24,
+        "margem_estol_min": -0.048,
+        "n_min": 0.51,
+        "n_max": 1.29,
+        "phi_max_graus": 19.8,
+        "V_min_m_s": 3.6,
+        "delta_medio_min_graus": -5.6,
+        "t_rotores_verticais_s": 2.6,
+        "P_max_kW": 460,
+        "tempo_bateria_limitada_s": 0.3,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 17.5°)"
+          },
+          {
+            "t_s": 13.558,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 36.138,
+            "texto": "Fim da fase transicao_pairar (36.1 s)"
+          },
+          {
+            "t_s": 36.138,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 46.138,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 46.138,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.transicao_pairar.28",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 28 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 28 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 28,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 8.3,
+        "t_perda_maxima_s": 3.5,
+        "t_volta_1m_s": 7.5,
+        "alfa_max_graus": 18.9,
+        "estolou": true,
+        "tempo_estolado_s": 0.28,
+        "margem_estol_min": -0.048,
+        "n_min": 0.51,
+        "n_max": 1.32,
+        "phi_max_graus": 19.8,
+        "V_min_m_s": 3.9,
+        "delta_medio_min_graus": -3,
+        "t_rotores_verticais_s": 2.1,
+        "P_max_kW": 347.4,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 17.9°)"
+          },
+          {
+            "t_s": 12.004,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 33.988,
+            "texto": "Fim da fase transicao_pairar (34.0 s)"
+          },
+          {
+            "t_s": 33.988,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 43.988,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 43.988,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.transicao_pairar.25",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 25 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 25 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 25,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 11.5,
+        "t_perda_maxima_s": 3.9,
+        "t_volta_1m_s": 9,
+        "alfa_max_graus": 19.7,
+        "estolou": true,
+        "tempo_estolado_s": 0.25,
+        "margem_estol_min": 0.013,
+        "n_min": 0.45,
+        "n_max": 1.33,
+        "phi_max_graus": 20.1,
+        "V_min_m_s": 4,
+        "delta_medio_min_graus": -2.6,
+        "t_rotores_verticais_s": 2.1,
+        "P_max_kW": 347.9,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 18.3°)"
+          },
+          {
+            "t_s": 10.617,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 32.125,
+            "texto": "Fim da fase transicao_pairar (32.1 s)"
+          },
+          {
+            "t_s": 32.125,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 42.125,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 42.125,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.1.transicao_pairar.20",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 20 m/s — lateral 5 m/s + turbulência leve",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 20 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "V0_m_s": 20,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 22.7,
+        "t_perda_maxima_s": 5.1,
+        "t_volta_1m_s": 13.6,
+        "alfa_max_graus": 21.7,
+        "estolou": true,
+        "tempo_estolado_s": 0.29,
+        "margem_estol_min": 0.085,
+        "n_min": 0.39,
+        "n_max": 1.33,
+        "phi_max_graus": 20.7,
+        "V_min_m_s": 4,
+        "delta_medio_min_graus": -0.1,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 348,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 19.4°)"
+          },
+          {
+            "t_s": 9.287,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 33.337,
+            "texto": "Fim da fase transicao_pairar (33.3 s)"
+          },
+          {
+            "t_s": 33.337,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 43.338,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 43.338,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.cruzeiro.31.6",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 31.6 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 31.6 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 31.6,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 8.6,
+        "t_perda_maxima_s": 4.2,
+        "t_volta_1m_s": 8.9,
+        "alfa_max_graus": 22,
+        "estolou": true,
+        "tempo_estolado_s": 0.35,
+        "margem_estol_min": -0.048,
+        "n_min": 0.54,
+        "n_max": 1.32,
+        "phi_max_graus": 26.6,
+        "V_min_m_s": 29.5,
+        "delta_medio_min_graus": -0.1,
+        "t_rotores_verticais_s": 2.3,
+        "P_max_kW": 231.7,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 20.8°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.cruzeiro.28",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 28 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 28 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 28,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 15.2,
+        "t_perda_maxima_s": 5.3,
+        "t_volta_1m_s": 11.9,
+        "alfa_max_graus": 23.4,
+        "estolou": true,
+        "tempo_estolado_s": 0.4,
+        "margem_estol_min": -0.046,
+        "n_min": 0.53,
+        "n_max": 1.32,
+        "phi_max_graus": 26.4,
+        "V_min_m_s": 24.8,
+        "delta_medio_min_graus": -2.4,
+        "t_rotores_verticais_s": 2.4,
+        "P_max_kW": 316.1,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 21.6°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.cruzeiro.25",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 25 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 25 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 25,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 16.6,
+        "t_perda_maxima_s": 5,
+        "t_volta_1m_s": 12,
+        "alfa_max_graus": 24.7,
+        "estolou": true,
+        "tempo_estolado_s": 0.32,
+        "margem_estol_min": 0.085,
+        "n_min": 0.47,
+        "n_max": 1.32,
+        "phi_max_graus": 26.2,
+        "V_min_m_s": 22.1,
+        "delta_medio_min_graus": -4.6,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 307.1,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 22.6°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.cruzeiro.20",
+      "nome": "Recuperação com piloto 'cruzeiro' — V0 = 20 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 20 m/s) com o piloto automático em 'cruzeiro' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 20,
+        "fase": "cruzeiro",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 49.7,
+        "t_perda_maxima_s": 8.7,
+        "t_volta_1m_s": 26.7,
+        "alfa_max_graus": 27.8,
+        "estolou": true,
+        "tempo_estolado_s": 0.58,
+        "margem_estol_min": 0.082,
+        "n_min": 0.37,
+        "n_max": 1.35,
+        "phi_max_graus": 33.9,
+        "V_min_m_s": 17.6,
+        "delta_medio_min_graus": -9.2,
+        "t_rotores_verticais_s": 2.6,
+        "P_max_kW": 298.9,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": -0.1,
+        "fase_final": "cruzeiro",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/1: cruzeiro"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 24.8°)"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "±1 m em ≤ 20 s",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": false,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_cruzeiro.svg",
+        "resultados/corrigido/a16_b_alfa_cruzeiro.svg",
+        "resultados/corrigido/a16_b_delta_cruzeiro.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.transicao_pairar.31.6",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 31.6 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 31.6 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 31.6,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 8.7,
+        "t_perda_maxima_s": 4.2,
+        "t_volta_1m_s": 8.8,
+        "alfa_max_graus": 22,
+        "estolou": true,
+        "tempo_estolado_s": 0.35,
+        "margem_estol_min": -0.048,
+        "n_min": 0.54,
+        "n_max": 1.32,
+        "phi_max_graus": 26.6,
+        "V_min_m_s": 6.7,
+        "delta_medio_min_graus": -3,
+        "t_rotores_verticais_s": 2.3,
+        "P_max_kW": 331.4,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 20.8°)"
+          },
+          {
+            "t_s": 13.667,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 37.588,
+            "texto": "Fim da fase transicao_pairar (37.6 s)"
+          },
+          {
+            "t_s": 37.588,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 47.588,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 47.588,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.transicao_pairar.28",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 28 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 28 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 28,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 14.6,
+        "t_perda_maxima_s": 5.1,
+        "t_volta_1m_s": 11.3,
+        "alfa_max_graus": 23.4,
+        "estolou": true,
+        "tempo_estolado_s": 0.4,
+        "margem_estol_min": -0.046,
+        "n_min": 0.54,
+        "n_max": 1.31,
+        "phi_max_graus": 26.3,
+        "V_min_m_s": 6.7,
+        "delta_medio_min_graus": -2.1,
+        "t_rotores_verticais_s": 2.4,
+        "P_max_kW": 332.7,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 21.6°)"
+          },
+          {
+            "t_s": 12.904,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 37.088,
+            "texto": "Fim da fase transicao_pairar (37.1 s)"
+          },
+          {
+            "t_s": 37.088,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 47.088,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 47.088,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.transicao_pairar.25",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 25 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 25 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 25,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 16.6,
+        "t_perda_maxima_s": 5,
+        "t_volta_1m_s": 11.9,
+        "alfa_max_graus": 24.7,
+        "estolou": true,
+        "tempo_estolado_s": 0.33,
+        "margem_estol_min": 0.084,
+        "n_min": 0.47,
+        "n_max": 1.32,
+        "phi_max_graus": 26.2,
+        "V_min_m_s": 7.4,
+        "delta_medio_min_graus": -4.6,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 424.6,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 22.6°)"
+          },
+          {
+            "t_s": 11.933,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 34.571,
+            "texto": "Fim da fase transicao_pairar (34.6 s)"
+          },
+          {
+            "t_s": 34.571,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 44.571,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 44.571,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": true,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    },
+    {
+      "id": "16.b.2.transicao_pairar.20",
+      "nome": "Recuperação com piloto 'transicao_pairar' — V0 = 20 m/s — lateral 10 m/s + turbulência moderada",
+      "pedido": "Mesmo estado inicial do caso (a) (asa aberta, δ = 1,5 rad, V0 = 20 m/s) com o piloto automático em 'transicao_pairar' recuperando (rotores voltam para a vertical quando a asa não basta): altitude perdida até recuperar, tempo, α máximo, fator de carga.",
+      "condicoes": {
+        "vento_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "V0_m_s": 20,
+        "fase": "transicao_pairar",
+        "altura_m": 300,
+        "flap": "agenda do piloto",
+        "massa_kg": 1281.8
+      },
+      "medido": {
+        "perda_altitude_ate_recuperar_m": 50.4,
+        "t_perda_maxima_s": 8.8,
+        "t_volta_1m_s": 27.8,
+        "alfa_max_graus": 27.8,
+        "estolou": true,
+        "tempo_estolado_s": 1.38,
+        "margem_estol_min": -0.027,
+        "n_min": 0.37,
+        "n_max": 1.35,
+        "phi_max_graus": 33.9,
+        "V_min_m_s": 6.7,
+        "delta_medio_min_graus": 0,
+        "t_rotores_verticais_s": 2.6,
+        "P_max_kW": 360.2,
+        "tempo_bateria_limitada_s": 0,
+        "pouso_emergencia_iniciado_s": null,
+        "altitude_final_rel_m": 0,
+        "fase_final": "concluido",
+        "eventos": [
+          {
+            "t_s": 0,
+            "texto": "Início da fase 1/2: transicao_pairar"
+          },
+          {
+            "t_s": 0.004,
+            "texto": "Aviso: asa estolada (α = 24.8°)"
+          },
+          {
+            "t_s": 15.35,
+            "texto": "Transição: lei de pairar assume (V_ar = 23.2 m/s)"
+          },
+          {
+            "t_s": 37.754,
+            "texto": "Fim da fase transicao_pairar (37.8 s)"
+          },
+          {
+            "t_s": 37.754,
+            "texto": "Início da fase 2/2: pairar"
+          },
+          {
+            "t_s": 47.754,
+            "texto": "Fim da fase pairar (10.0 s)"
+          },
+          {
+            "t_s": 47.754,
+            "texto": "Missão concluída"
+          }
+        ]
+      },
+      "esperado": {
+        "perda_altitude_m": "≤ 30",
+        "n": "0..2.5",
+        "volta_altitude": "n/a (só a perda até parar a descida)",
+        "pouso_emergencia": "não",
+        "V_estol_flaps_m_s": 33.18
+      },
+      "aprovado": false,
+      "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
+      "graficos": [
+        "resultados/corrigido/a16_b_alt_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_alfa_transicao_pairar.svg",
+        "resultados/corrigido/a16_b_delta_transicao_pairar.svg"
+      ],
+      "observacoes": "A asa estolou durante a recuperação."
+    }
+  ]
+}

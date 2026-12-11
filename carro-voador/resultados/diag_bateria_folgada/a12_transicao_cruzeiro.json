@@ -1,0 +1,1482 @@
+{
+  "agente": 12,
+  "semente": 20261211,
+  "versao_projeto": "diag_bateria_folgada",
+  "descricao_versao": "DIAGNÓSTICO: original com bateria.C_max = 12 (não é projeto proposto)",
+  "data": "2026-12-11T19:04:30.255Z",
+  "testes": [
+    {
+      "id": "3",
+      "nome": "Transição pairar → cruzeiro a 200 km/h (decolagem do chão: desdobrar, decolar 15 m, subir 150 m)",
+      "pedido": "Decolar, subir a 150 m e fazer transicao_cruzeiro a 55,6 m/s; medir tempo, distância, perda de altitude, α máx (corpo e faixa), potência de pico, margem de estol mínima.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "fases": [
+          {
+            "tipo": "desdobrar"
+          },
+          {
+            "tipo": "decolar",
+            "altitude_m": 15,
+            "vz_m_s": 2
+          },
+          {
+            "tipo": "subir",
+            "altitude_m": 150,
+            "vz_m_s": 3
+          },
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": true,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0.05,
+        "tempo_transicao_s": 44.02,
+        "tempo_abertura_asa_s": 7.84,
+        "tempo_aceleracao_s": 36.18,
+        "tempo_ate_95pct_V_s": 43.02,
+        "distancia_m": 965.6,
+        "altitude_entrada_m": 150.11,
+        "perda_altitude_max_m": 0.25,
+        "ganho_altitude_max_m": 0.86,
+        "alfa_max_corpo_graus": 6.24,
+        "alfa_max_faixa_asa_graus": 5.72,
+        "margem_estol_min": 0.303,
+        "asa_estolou": false,
+        "P_pico_kW": 464.9,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 3.791,
+        "theta_min_max_graus": [
+          -0.1,
+          6.4
+        ],
+        "n_max": 1.104,
+        "V_final_m_s": 54.31,
+        "inclinacao_rotores_final_graus": 95,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.14,
+            0
+          ],
+          "alfa_max_graus": 2.63,
+          "margem_estol_min": 0.566
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10",
+        "asa_estolou": false,
+        "P_pico_kW": "≤ teto da bateria (C_max·Ah·V ≈ ~570)",
+        "referencia_P_pairar_kW": 365
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta).",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_t3_velocidade.svg",
+        "resultados/diag_bateria_folgada/a12_t3_altitude.svg",
+        "resultados/diag_bateria_folgada/a12_t3_alfa.svg",
+        "resultados/diag_bateria_folgada/a12_t3_inclinacao_rotores.svg",
+        "resultados/diag_bateria_folgada/a12_t3_potencia.svg"
+      ],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/5: desdobrar | 6.0 s: Fim da fase desdobrar (6.0 s) | 6.0 s: Início da fase 2/5: decolar | 14.6 s: Fim da fase decolar (8.6 s) | 14.6 s: Início da fase 3/5: subir | 61.6 s: Fim da fase subir (47.0 s) | 61.6 s: Início da fase 4/5: transicao_cruzeiro | 69.5 s: Asa aberta: início da aceleração | 105.7 s: Fim da fase transicao_cruzeiro (44.0 s) | 105.7 s: Início da fase 5/5: cruzeiro | 132.4 s: Fim da fase cruzeiro (26.7 s) | 132.4 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3",
+      "nome": "Transição pairar → cruzeiro a 200 km/h (decolagem do chão: desdobrar, decolar 15 m, subir 150 m)",
+      "pedido": "Decolar, subir a 150 m e fazer transicao_cruzeiro a 55,6 m/s; medir tempo, distância, perda de altitude, α máx (corpo e faixa), potência de pico, margem de estol mínima.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "fases": [
+          {
+            "tipo": "desdobrar"
+          },
+          {
+            "tipo": "decolar",
+            "altitude_m": 15,
+            "vz_m_s": 2
+          },
+          {
+            "tipo": "subir",
+            "altitude_m": 150,
+            "vz_m_s": 3
+          },
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": true,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0.05,
+        "tempo_transicao_s": 43.97,
+        "tempo_abertura_asa_s": 7.84,
+        "tempo_aceleracao_s": 36.13,
+        "tempo_ate_95pct_V_s": 42.96,
+        "distancia_m": 986.4,
+        "altitude_entrada_m": 150.11,
+        "perda_altitude_max_m": 0.24,
+        "ganho_altitude_max_m": 0.81,
+        "alfa_max_corpo_graus": 7.14,
+        "alfa_max_faixa_asa_graus": 5.81,
+        "margem_estol_min": 0.257,
+        "asa_estolou": false,
+        "P_pico_kW": 449.4,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 3.669,
+        "theta_min_max_graus": [
+          -1.3,
+          7.6
+        ],
+        "n_max": 1.166,
+        "V_final_m_s": 55.31,
+        "inclinacao_rotores_final_graus": 88.6,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.16,
+            0.27
+          ],
+          "alfa_max_graus": 3.15,
+          "margem_estol_min": 0.536
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10",
+        "asa_estolou": false,
+        "P_pico_kW": "≤ teto da bateria (C_max·Ah·V ≈ ~570)",
+        "referencia_P_pairar_kW": 365
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta).",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_t3_velocidade.svg",
+        "resultados/diag_bateria_folgada/a12_t3_altitude.svg",
+        "resultados/diag_bateria_folgada/a12_t3_alfa.svg",
+        "resultados/diag_bateria_folgada/a12_t3_inclinacao_rotores.svg",
+        "resultados/diag_bateria_folgada/a12_t3_potencia.svg"
+      ],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/5: desdobrar | 6.0 s: Fim da fase desdobrar (6.0 s) | 6.0 s: Início da fase 2/5: decolar | 14.6 s: Fim da fase decolar (8.6 s) | 14.6 s: Início da fase 3/5: subir | 61.6 s: Fim da fase subir (47.0 s) | 61.6 s: Início da fase 4/5: transicao_cruzeiro | 69.5 s: Asa aberta: início da aceleração | 105.6 s: Fim da fase transicao_cruzeiro (44.0 s) | 105.6 s: Início da fase 5/5: cruzeiro | 132.5 s: Fim da fase cruzeiro (26.9 s) | 132.5 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3",
+      "nome": "Transição pairar → cruzeiro a 200 km/h (decolagem do chão: desdobrar, decolar 15 m, subir 150 m)",
+      "pedido": "Decolar, subir a 150 m e fazer transicao_cruzeiro a 55,6 m/s; medir tempo, distância, perda de altitude, α máx (corpo e faixa), potência de pico, margem de estol mínima.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "fases": [
+          {
+            "tipo": "desdobrar"
+          },
+          {
+            "tipo": "decolar",
+            "altitude_m": 15,
+            "vz_m_s": 2
+          },
+          {
+            "tipo": "subir",
+            "altitude_m": 150,
+            "vz_m_s": 3
+          },
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": true,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0.06,
+        "tempo_transicao_s": 43.92,
+        "tempo_abertura_asa_s": 7.84,
+        "tempo_aceleracao_s": 36.08,
+        "tempo_ate_95pct_V_s": 42.52,
+        "distancia_m": 980.8,
+        "altitude_entrada_m": 150.09,
+        "perda_altitude_max_m": 0.38,
+        "ganho_altitude_max_m": 0.71,
+        "alfa_max_corpo_graus": 8.28,
+        "alfa_max_faixa_asa_graus": 7.99,
+        "margem_estol_min": 0.2,
+        "asa_estolou": false,
+        "P_pico_kW": 428,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 3.523,
+        "theta_min_max_graus": [
+          -10.5,
+          15.8
+        ],
+        "n_max": 1.439,
+        "V_final_m_s": 56.48,
+        "inclinacao_rotores_final_graus": 90.3,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.22,
+            0.74
+          ],
+          "alfa_max_graus": 4.21,
+          "margem_estol_min": 0.476
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10",
+        "asa_estolou": false,
+        "P_pico_kW": "≤ teto da bateria (C_max·Ah·V ≈ ~570)",
+        "referencia_P_pairar_kW": 365
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta).",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_t3_velocidade.svg",
+        "resultados/diag_bateria_folgada/a12_t3_altitude.svg",
+        "resultados/diag_bateria_folgada/a12_t3_alfa.svg",
+        "resultados/diag_bateria_folgada/a12_t3_inclinacao_rotores.svg",
+        "resultados/diag_bateria_folgada/a12_t3_potencia.svg"
+      ],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/5: desdobrar | 6.0 s: Fim da fase desdobrar (6.0 s) | 6.0 s: Início da fase 2/5: decolar | 14.6 s: Fim da fase decolar (8.6 s) | 14.6 s: Início da fase 3/5: subir | 61.6 s: Fim da fase subir (47.0 s) | 61.6 s: Início da fase 4/5: transicao_cruzeiro | 69.5 s: Asa aberta: início da aceleração | 105.6 s: Fim da fase transicao_cruzeiro (43.9 s) | 105.6 s: Início da fase 5/5: cruzeiro | 132.9 s: Fim da fase cruzeiro (27.3 s) | 132.9 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3b",
+      "nome": "Transição a partir de pairar a 150 m (estadoInicial { pairando: 150 }, braços abertos, asa fechada; o piloto abre a asa)",
+      "pedido": "Avaliar a transição em si, sem depender da decolagem (pedido para a versão original, que não decola; rodado em todas para comparação).",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "estadoInicial": {
+          "pairando": 150
+        },
+        "fases": [
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": null,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_transicao_s": 44.02,
+        "tempo_abertura_asa_s": 7.84,
+        "tempo_aceleracao_s": 36.18,
+        "tempo_ate_95pct_V_s": 43.02,
+        "distancia_m": 965,
+        "altitude_entrada_m": 150.85,
+        "perda_altitude_max_m": 1.46,
+        "ganho_altitude_max_m": 0.05,
+        "alfa_max_corpo_graus": 6.25,
+        "alfa_max_faixa_asa_graus": 5.72,
+        "margem_estol_min": 0.302,
+        "asa_estolou": false,
+        "P_pico_kW": 487.8,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 3.796,
+        "theta_min_max_graus": [
+          -1.8,
+          6.4
+        ],
+        "n_max": 1.104,
+        "V_final_m_s": 54.31,
+        "inclinacao_rotores_final_graus": 95,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.14,
+            0
+          ],
+          "alfa_max_graus": 2.63,
+          "margem_estol_min": 0.566
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10",
+        "asa_estolou": false
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta).",
+      "graficos": [],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/2: transicao_cruzeiro | 7.8 s: Asa aberta: início da aceleração | 44.0 s: Fim da fase transicao_cruzeiro (44.0 s) | 44.0 s: Início da fase 2/2: cruzeiro | 70.7 s: Fim da fase cruzeiro (26.7 s) | 70.7 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3b",
+      "nome": "Transição a partir de pairar a 150 m (estadoInicial { pairando: 150 }, braços abertos, asa fechada; o piloto abre a asa)",
+      "pedido": "Avaliar a transição em si, sem depender da decolagem (pedido para a versão original, que não decola; rodado em todas para comparação).",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "estadoInicial": {
+          "pairando": 150
+        },
+        "fases": [
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": null,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_transicao_s": 43.46,
+        "tempo_abertura_asa_s": 7.84,
+        "tempo_aceleracao_s": 35.62,
+        "tempo_ate_95pct_V_s": 42.45,
+        "distancia_m": 933.6,
+        "altitude_entrada_m": 150.85,
+        "perda_altitude_max_m": 1.27,
+        "ganho_altitude_max_m": 0.11,
+        "alfa_max_corpo_graus": 7.53,
+        "alfa_max_faixa_asa_graus": 6.43,
+        "margem_estol_min": 0.238,
+        "asa_estolou": false,
+        "P_pico_kW": 478.7,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 3.82,
+        "theta_min_max_graus": [
+          -1.4,
+          8.5
+        ],
+        "n_max": 1.182,
+        "V_final_m_s": 54.38,
+        "inclinacao_rotores_final_graus": 91.7,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.32,
+            0.26
+          ],
+          "alfa_max_graus": 2.86,
+          "margem_estol_min": 0.553
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10",
+        "asa_estolou": false
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta).",
+      "graficos": [],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/2: transicao_cruzeiro | 7.8 s: Asa aberta: início da aceleração | 43.5 s: Fim da fase transicao_cruzeiro (43.5 s) | 43.5 s: Início da fase 2/2: cruzeiro | 70.1 s: Fim da fase cruzeiro (26.6 s) | 70.1 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3b",
+      "nome": "Transição a partir de pairar a 150 m (estadoInicial { pairando: 150 }, braços abertos, asa fechada; o piloto abre a asa)",
+      "pedido": "Avaliar a transição em si, sem depender da decolagem (pedido para a versão original, que não decola; rodado em todas para comparação).",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "estadoInicial": {
+          "pairando": 150
+        },
+        "fases": [
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": null,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_transicao_s": 106.23,
+        "tempo_abertura_asa_s": 7.84,
+        "tempo_aceleracao_s": 98.4,
+        "tempo_ate_95pct_V_s": 105.23,
+        "distancia_m": 1021.2,
+        "altitude_entrada_m": 150.85,
+        "perda_altitude_max_m": 29.6,
+        "ganho_altitude_max_m": 0,
+        "alfa_max_corpo_graus": 13.67,
+        "alfa_max_faixa_asa_graus": 10.72,
+        "margem_estol_min": -0.019,
+        "asa_estolou": false,
+        "P_pico_kW": 461.4,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 10.951,
+        "theta_min_max_graus": [
+          -17.4,
+          20.4
+        ],
+        "n_max": 1.387,
+        "V_final_m_s": 55.78,
+        "inclinacao_rotores_final_graus": 91.6,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.24,
+            0.73
+          ],
+          "alfa_max_graus": 4.21,
+          "margem_estol_min": 0.476
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10",
+        "asa_estolou": false
+      },
+      "aprovado": false,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta).",
+      "graficos": [],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/2: transicao_cruzeiro | 7.8 s: Asa aberta: início da aceleração | 106.2 s: Fim da fase transicao_cruzeiro (106.2 s) | 106.2 s: Início da fase 2/2: cruzeiro | 133.4 s: Fim da fase cruzeiro (27.2 s) | 133.4 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3c",
+      "nome": "DIAGNÓSTICO: transição começando a 150 m já com asa aberta a 30 m/s (≈ V_estol), δ inicial 0,5 rad",
+      "pedido": "Separar a fase de baixa velocidade (pairar + abrir asa, que exige ~potência de pairar) da aceleração sustentada pela asa.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "estadoInicial": {
+          "pairando": 150,
+          "asa": 1,
+          "V_m_s": 30,
+          "delta_rad": 0.5
+        },
+        "fases": [
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": null,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_transicao_s": 16.3,
+        "tempo_abertura_asa_s": 0,
+        "tempo_aceleracao_s": 16.3,
+        "tempo_ate_95pct_V_s": 15.3,
+        "distancia_m": 673.3,
+        "altitude_entrada_m": 150.85,
+        "perda_altitude_max_m": 0.89,
+        "ganho_altitude_max_m": 0,
+        "alfa_max_corpo_graus": 8.67,
+        "alfa_max_faixa_asa_graus": 6.88,
+        "margem_estol_min": 0.19,
+        "asa_estolou": false,
+        "P_pico_kW": 270.1,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 0.928,
+        "theta_min_max_graus": [
+          0,
+          8.2
+        ],
+        "n_max": 1.085,
+        "V_final_m_s": 54.36,
+        "inclinacao_rotores_final_graus": 95,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.14,
+            0
+          ],
+          "alfa_max_graus": 2.63,
+          "margem_estol_min": 0.566
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10"
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta). (diagnóstico; não substitui o teste 3)",
+      "graficos": [],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/2: transicao_cruzeiro | 0.0 s: Asa aberta: início da aceleração | 16.3 s: Fim da fase transicao_cruzeiro (16.3 s) | 16.3 s: Início da fase 2/2: cruzeiro | 43.0 s: Fim da fase cruzeiro (26.7 s) | 43.0 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3c",
+      "nome": "DIAGNÓSTICO: transição começando a 150 m já com asa aberta a 30 m/s (≈ V_estol), δ inicial 0,5 rad",
+      "pedido": "Separar a fase de baixa velocidade (pairar + abrir asa, que exige ~potência de pairar) da aceleração sustentada pela asa.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "estadoInicial": {
+          "pairando": 150,
+          "asa": 1,
+          "V_m_s": 30,
+          "delta_rad": 0.5
+        },
+        "fases": [
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": null,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_transicao_s": 16.3,
+        "tempo_abertura_asa_s": 0,
+        "tempo_aceleracao_s": 16.3,
+        "tempo_ate_95pct_V_s": 15.3,
+        "distancia_m": 677.2,
+        "altitude_entrada_m": 150.85,
+        "perda_altitude_max_m": 0.79,
+        "ganho_altitude_max_m": 0,
+        "alfa_max_corpo_graus": 10.19,
+        "alfa_max_faixa_asa_graus": 8.38,
+        "margem_estol_min": 0.161,
+        "asa_estolou": false,
+        "P_pico_kW": 317.3,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 0.938,
+        "theta_min_max_graus": [
+          0,
+          10.1
+        ],
+        "n_max": 1.183,
+        "V_final_m_s": 54.67,
+        "inclinacao_rotores_final_graus": 93.7,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.15,
+            0.51
+          ],
+          "alfa_max_graus": 2.96,
+          "margem_estol_min": 0.546
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10"
+      },
+      "aprovado": true,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta). (diagnóstico; não substitui o teste 3)",
+      "graficos": [],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/2: transicao_cruzeiro | 0.0 s: Asa aberta: início da aceleração | 16.3 s: Fim da fase transicao_cruzeiro (16.3 s) | 16.3 s: Início da fase 2/2: cruzeiro | 42.9 s: Fim da fase cruzeiro (26.6 s) | 42.9 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "3c",
+      "nome": "DIAGNÓSTICO: transição começando a 150 m já com asa aberta a 30 m/s (≈ V_estol), δ inicial 0,5 rad",
+      "pedido": "Separar a fase de baixa velocidade (pairar + abrir asa, que exige ~potência de pairar) da aceleração sustentada pela asa.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "altitude_m": 150,
+        "versao_projeto": "diag_bateria_folgada",
+        "estadoInicial": {
+          "pairando": 150,
+          "asa": 1,
+          "V_m_s": 30,
+          "delta_rad": 0.5
+        },
+        "fases": [
+          {
+            "tipo": "transicao_cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150
+          },
+          {
+            "tipo": "cruzeiro",
+            "V_m_s": 55.6,
+            "altitude_m": 150,
+            "distancia_m": 1500,
+            "rumo_rad": 0
+          }
+        ]
+      },
+      "medido": {
+        "decolou": null,
+        "transicao_iniciada": true,
+        "transicao_concluida": true,
+        "caiu_no_solo": false,
+        "queda": null,
+        "dano_casco": false,
+        "v_impacto_max_m_s": 0,
+        "tempo_transicao_s": 16.3,
+        "tempo_abertura_asa_s": 0,
+        "tempo_aceleracao_s": 16.3,
+        "tempo_ate_95pct_V_s": 15.3,
+        "distancia_m": 663.2,
+        "altitude_entrada_m": 150.85,
+        "perda_altitude_max_m": 0.9,
+        "ganho_altitude_max_m": 0.45,
+        "alfa_max_corpo_graus": 11.81,
+        "alfa_max_faixa_asa_graus": 9.91,
+        "margem_estol_min": 0.068,
+        "asa_estolou": false,
+        "P_pico_kW": 352.6,
+        "tempo_bateria_limitada_s": 0,
+        "energia_transicao_kWh": 0.948,
+        "theta_min_max_graus": [
+          0,
+          12.2
+        ],
+        "n_max": 1.319,
+        "V_final_m_s": 54.98,
+        "inclinacao_rotores_final_graus": 84.8,
+        "pos_transicao_1500m": {
+          "desvio_altitude_min_max_m": [
+            -0.16,
+            0.98
+          ],
+          "alfa_max_graus": 4.15,
+          "margem_estol_min": 0.478
+        }
+      },
+      "esperado": {
+        "transicao_concluida": true,
+        "perda_altitude_max_m": "≤ 10",
+        "margem_estol_min": "≥ 0,10"
+      },
+      "aprovado": false,
+      "criterio": "Transição concluída sem tocar o solo (V_ar ≥ 0,95·55,6 m/s e δ médio ≥ 1,2 rad, sem atingir o tempo máximo de 120 s), sem dano do casco, perda de altitude ≤ 10 m, asa sem estol e margem de estol mínima ≥ 0,10 (contadas com V_ar > 15 m/s e asa aberta). (diagnóstico; não substitui o teste 3)",
+      "graficos": [],
+      "observacoes": "Eventos do piloto: 0.0 s: Início da fase 1/2: transicao_cruzeiro | 0.0 s: Asa aberta: início da aceleração | 16.3 s: Fim da fase transicao_cruzeiro (16.3 s) | 16.3 s: Início da fase 2/2: cruzeiro | 43.1 s: Fim da fase cruzeiro (26.8 s) | 43.1 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "4",
+      "nome": "Cruzeiro de 30 km a 200 km/h (começa no ar a 300 m, V = 55,6 m/s, asa aberta, δ = 1,5 rad)",
+      "pedido": "Potência real média × 80 kW esperados, consumo (kWh, Wh/km), temperatura da bateria, L/D real (aero e m·g/empuxo horizontal), α e CL médios.",
+      "condicoes": {
+        "vento": "calmo",
+        "vento_medio_m_s": [
+          0,
+          0,
+          0
+        ],
+        "W20_m_s": 0,
+        "semente": 20261211,
+        "versao_projeto": "diag_bateria_folgada",
+        "altitude_m": 300,
+        "V_ar_m_s": 55.6,
+        "distancia_m": 30000,
+        "estadoInicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        }
+      },
+      "medido": {
+        "concluido": true,
+        "distancia_km": 30,
+        "tempo_s": 539.6,
+        "energia_kWh": 22.523,
+        "consumo_Wh_km": 750.8,
+        "P_eletrica_media_kW": 150.27,
+        "regime": {
+          "trecho_km": 29,
+          "P_eletrica_media_kW": 150.29,
+          "P_eletrica_media_amostras_kW": 150.29,
+          "P_eixo_rotores_media_kW": 128.21,
+          "P_pico_kW": 150.3,
+          "consumo_Wh_km": 750.8,
+          "V_ar_media_m_s": 55.6,
+          "V_ar_min_max_m_s": [
+            55.6,
+            55.61
+          ],
+          "V_solo_media_m_s": 55.6,
+          "desvio_altitude_min_max_m": [
+            0,
+            0
+          ],
+          "alfa_medio_graus": 1.928,
+          "theta_medio_graus": 1.928,
+          "CL_medio": 0.5321,
+          "margem_estol_min": 0.606,
+          "inclinacao_rotores_media_graus": 91.74,
+          "flap_medio_graus": 0,
+          "profundor_medio_graus": 3.02,
+          "L_N": 11764.9,
+          "D_N": 2007.7,
+          "L_sobre_D_aero": 5.86,
+          "empuxo_horizontal_rotores_N": 2007.7,
+          "empuxo_vertical_rotores_N": 7,
+          "peso_N": 11772,
+          "L_sobre_D_efetivo_mg_Th": 5.864,
+          "eficiencia_propulsiva_TV_Peixo": 0.871,
+          "eficiencia_total_TV_Peletrica": 0.743,
+          "arrasto_por_componente_N": {
+            "asa": 579,
+            "empenagem_horizontal": 32.6,
+            "empenagem_vertical": 16.5,
+            "corpo": 1377.9
+          },
+          "sem_esteira_dos_rotores": {
+            "D_N": 1993.1,
+            "L_N": 11534.5,
+            "L_sobre_D": 5.787
+          }
+        },
+        "T_bateria_inicial_C": 25,
+        "T_bateria_final_C": 26.29,
+        "T_bateria_max_C": 26.29,
+        "soc_final": 0.4095
+      },
+      "esperado": {
+        "P_eletrica_media_kW": 80,
+        "energia_kWh": 12,
+        "consumo_Wh_km": 400,
+        "L_sobre_D": 11.3,
+        "CL": 0.52,
+        "arrasto_N": 1041,
+        "P_mec_kW": 57.8,
+        "eficiencia_helice": 0.85,
+        "T_bateria_max_C": "< 60"
+      },
+      "aprovado": false,
+      "criterio": "Cruzeiro concluído sem dano, P elétrica média (30 km, com 1,5 kW de auxiliares) dentro de ±15 % de 80 kW e T da bateria < T_max.",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_t4_potencia.svg",
+        "resultados/diag_bateria_folgada/a12_t4_temperatura_bateria.svg"
+      ],
+      "observacoes": "Regime (após o 1º km): P = 150.29 kW (1.88× o esperado); arrasto aero 2007.7 N × 1041 N esperados; L/D aero 5.86 (sem a esteira dos rotores: 5.787); L/D efetivo m·g/T_h 5.864 × 11.3; η propulsiva T·V/P_eixo 0.871 × 0.85; arrasto por componente {\"asa\":579,\"empenagem_horizontal\":32.6,\"empenagem_vertical\":16.5,\"corpo\":1377.9}. Eventos: 0.0 s: Início da fase 1/1: cruzeiro | 539.6 s: Fim da fase cruzeiro (539.6 s) | 539.6 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "4",
+      "nome": "Cruzeiro de 30 km a 200 km/h (começa no ar a 300 m, V = 55,6 m/s, asa aberta, δ = 1,5 rad)",
+      "pedido": "Potência real média × 80 kW esperados, consumo (kWh, Wh/km), temperatura da bateria, L/D real (aero e m·g/empuxo horizontal), α e CL médios.",
+      "condicoes": {
+        "vento": "lateral 5 m/s + turbulência leve",
+        "vento_medio_m_s": [
+          0,
+          0,
+          5
+        ],
+        "W20_m_s": 7.7,
+        "semente": 20261211,
+        "versao_projeto": "diag_bateria_folgada",
+        "altitude_m": 300,
+        "V_ar_m_s": 55.6,
+        "distancia_m": 30000,
+        "estadoInicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        }
+      },
+      "medido": {
+        "concluido": true,
+        "distancia_km": 30,
+        "tempo_s": 540.3,
+        "energia_kWh": 22.419,
+        "consumo_Wh_km": 747.3,
+        "P_eletrica_media_kW": 149.39,
+        "regime": {
+          "trecho_km": 29,
+          "P_eletrica_media_kW": 149.27,
+          "P_eletrica_media_amostras_kW": 149.27,
+          "P_eixo_rotores_media_kW": 127.56,
+          "P_pico_kW": 232.6,
+          "consumo_Wh_km": 746.8,
+          "V_ar_media_m_s": 55.61,
+          "V_ar_min_max_m_s": [
+            53.8,
+            57.15
+          ],
+          "V_solo_media_m_s": 55.52,
+          "desvio_altitude_min_max_m": [
+            -0.19,
+            0.42
+          ],
+          "alfa_medio_graus": 1.978,
+          "theta_medio_graus": 1.922,
+          "CL_medio": 0.536,
+          "margem_estol_min": 0.533,
+          "inclinacao_rotores_media_graus": 88.79,
+          "flap_medio_graus": 0,
+          "profundor_medio_graus": 3.03,
+          "L_N": 11654.3,
+          "D_N": 2005.9,
+          "L_sobre_D_aero": 5.81,
+          "empuxo_horizontal_rotores_N": 1993.6,
+          "empuxo_vertical_rotores_N": 116.8,
+          "peso_N": 11772,
+          "L_sobre_D_efetivo_mg_Th": 5.905,
+          "eficiencia_propulsiva_TV_Peixo": 0.868,
+          "eficiencia_total_TV_Peletrica": 0.742,
+          "arrasto_por_componente_N": {
+            "asa": 576.2,
+            "empenagem_horizontal": 32.8,
+            "empenagem_vertical": 17.1,
+            "corpo": 1380.7
+          },
+          "sem_esteira_dos_rotores": {
+            "D_N": 2003.1,
+            "L_N": 11644.3,
+            "L_sobre_D": 5.813
+          }
+        },
+        "T_bateria_inicial_C": 25,
+        "T_bateria_final_C": 26.35,
+        "T_bateria_max_C": 26.36,
+        "soc_final": 0.4117
+      },
+      "esperado": {
+        "P_eletrica_media_kW": 80,
+        "energia_kWh": 12,
+        "consumo_Wh_km": 400,
+        "L_sobre_D": 11.3,
+        "CL": 0.52,
+        "arrasto_N": 1041,
+        "P_mec_kW": 57.8,
+        "eficiencia_helice": 0.85,
+        "T_bateria_max_C": "< 60"
+      },
+      "aprovado": false,
+      "criterio": "Cruzeiro concluído sem dano, P elétrica média (30 km, com 1,5 kW de auxiliares) dentro de ±15 % de 80 kW e T da bateria < T_max.",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_t4_potencia.svg",
+        "resultados/diag_bateria_folgada/a12_t4_temperatura_bateria.svg"
+      ],
+      "observacoes": "Regime (após o 1º km): P = 149.27 kW (1.87× o esperado); arrasto aero 2005.9 N × 1041 N esperados; L/D aero 5.81 (sem a esteira dos rotores: 5.813); L/D efetivo m·g/T_h 5.905 × 11.3; η propulsiva T·V/P_eixo 0.868 × 0.85; arrasto por componente {\"asa\":576.2,\"empenagem_horizontal\":32.8,\"empenagem_vertical\":17.1,\"corpo\":1380.7}. Eventos: 0.0 s: Início da fase 1/1: cruzeiro | 540.3 s: Fim da fase cruzeiro (540.3 s) | 540.3 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "4",
+      "nome": "Cruzeiro de 30 km a 200 km/h (começa no ar a 300 m, V = 55,6 m/s, asa aberta, δ = 1,5 rad)",
+      "pedido": "Potência real média × 80 kW esperados, consumo (kWh, Wh/km), temperatura da bateria, L/D real (aero e m·g/empuxo horizontal), α e CL médios.",
+      "condicoes": {
+        "vento": "lateral 10 m/s + turbulência moderada",
+        "vento_medio_m_s": [
+          0,
+          0,
+          10
+        ],
+        "W20_m_s": 15.4,
+        "semente": 20261211,
+        "versao_projeto": "diag_bateria_folgada",
+        "altitude_m": 300,
+        "V_ar_m_s": 55.6,
+        "distancia_m": 30000,
+        "estadoInicial": {
+          "pairando": 300,
+          "V_m_s": 55.6,
+          "asa": 1,
+          "delta_rad": 1.5
+        }
+      },
+      "medido": {
+        "concluido": true,
+        "distancia_km": 30,
+        "tempo_s": 545.7,
+        "energia_kWh": 22.549,
+        "consumo_Wh_km": 751.6,
+        "P_eletrica_media_kW": 148.75,
+        "regime": {
+          "trecho_km": 29,
+          "P_eletrica_media_kW": 148.55,
+          "P_eletrica_media_amostras_kW": 148.55,
+          "P_eixo_rotores_media_kW": 127.44,
+          "P_pico_kW": 324.9,
+          "consumo_Wh_km": 750.9,
+          "V_ar_media_m_s": 55.64,
+          "V_ar_min_max_m_s": [
+            52.22,
+            58.76
+          ],
+          "V_solo_media_m_s": 54.96,
+          "desvio_altitude_min_max_m": [
+            -0.42,
+            0.81
+          ],
+          "alfa_medio_graus": 1.932,
+          "theta_medio_graus": 1.823,
+          "CL_medio": 0.5325,
+          "margem_estol_min": 0.46,
+          "inclinacao_rotores_media_graus": 86.27,
+          "flap_medio_graus": 0,
+          "profundor_medio_graus": 3.03,
+          "L_N": 11563.8,
+          "D_N": 2012.4,
+          "L_sobre_D_aero": 5.746,
+          "empuxo_horizontal_rotores_N": 1986.5,
+          "empuxo_vertical_rotores_N": 208.9,
+          "peso_N": 11772,
+          "L_sobre_D_efetivo_mg_Th": 5.926,
+          "eficiencia_propulsiva_TV_Peixo": 0.863,
+          "eficiencia_total_TV_Peletrica": 0.741,
+          "arrasto_por_componente_N": {
+            "asa": 571.4,
+            "empenagem_horizontal": 36.3,
+            "empenagem_vertical": 18.7,
+            "corpo": 1385.8
+          },
+          "sem_esteira_dos_rotores": {
+            "D_N": 2006.6,
+            "L_N": 11528.9,
+            "L_sobre_D": 5.745
+          }
+        },
+        "T_bateria_inicial_C": 25,
+        "T_bateria_final_C": 26.64,
+        "T_bateria_max_C": 26.66,
+        "soc_final": 0.4082
+      },
+      "esperado": {
+        "P_eletrica_media_kW": 80,
+        "energia_kWh": 12,
+        "consumo_Wh_km": 400,
+        "L_sobre_D": 11.3,
+        "CL": 0.52,
+        "arrasto_N": 1041,
+        "P_mec_kW": 57.8,
+        "eficiencia_helice": 0.85,
+        "T_bateria_max_C": "< 60"
+      },
+      "aprovado": false,
+      "criterio": "Cruzeiro concluído sem dano, P elétrica média (30 km, com 1,5 kW de auxiliares) dentro de ±15 % de 80 kW e T da bateria < T_max.",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_t4_potencia.svg",
+        "resultados/diag_bateria_folgada/a12_t4_temperatura_bateria.svg"
+      ],
+      "observacoes": "Regime (após o 1º km): P = 148.55 kW (1.86× o esperado); arrasto aero 2012.4 N × 1041 N esperados; L/D aero 5.746 (sem a esteira dos rotores: 5.745); L/D efetivo m·g/T_h 5.926 × 11.3; η propulsiva T·V/P_eixo 0.863 × 0.85; arrasto por componente {\"asa\":571.4,\"empenagem_horizontal\":36.3,\"empenagem_vertical\":18.7,\"corpo\":1385.8}. Eventos: 0.0 s: Início da fase 1/1: cruzeiro | 545.7 s: Fim da fase cruzeiro (545.7 s) | 545.7 s: Missão concluída",
+      "semente": 20261211
+    },
+    {
+      "id": "4v",
+      "nome": "Varredura de velocidade de cruzeiro (35–60 m/s, 3 km cada, vento calmo, 300 m)",
+      "pedido": "P elétrica e Wh/km por velocidade (insumo para o agente de alcance).",
+      "condicoes": {
+        "vento": "calmo",
+        "semente": 20261211,
+        "versao_projeto": "diag_bateria_folgada",
+        "altitude_m": 300,
+        "distancia_m": 3000,
+        "V_m_s": [
+          35,
+          40,
+          45,
+          50,
+          55.6,
+          60
+        ],
+        "regime": "médias após o 1º km"
+      },
+      "medido": {
+        "pontos": [
+          {
+            "V_m_s": 35,
+            "V_km_h": 126,
+            "concluido": true,
+            "P_eletrica_regime_kW": 104.47,
+            "consumo_regime_Wh_km": 829.2,
+            "P_eletrica_media_3km_kW": 103.85,
+            "consumo_3km_Wh_km": 824.1,
+            "P_eixo_kW": 87.72,
+            "alfa_graus": 7.128,
+            "CL": 0.9009,
+            "L_sobre_D_aero": 5.508,
+            "L_sobre_D_efetivo": 7.887,
+            "eta_propulsiva": 0.595,
+            "inclinacao_rotores_graus": 30.89,
+            "empuxo_vertical_rotores_N": 3551.8,
+            "flap_graus": 20.05,
+            "margem_estol_min": 0.407,
+            "desvio_altitude_min_max_m": [
+              0,
+              0
+            ]
+          },
+          {
+            "V_m_s": 40,
+            "V_km_h": 144,
+            "concluido": true,
+            "P_eletrica_regime_kW": 85.25,
+            "consumo_regime_Wh_km": 592,
+            "P_eletrica_media_3km_kW": 85.18,
+            "consumo_3km_Wh_km": 591.6,
+            "P_eixo_kW": 71.19,
+            "alfa_graus": 5.858,
+            "CL": 0.9556,
+            "L_sobre_D_aero": 7.312,
+            "L_sobre_D_efetivo": 7.964,
+            "eta_propulsiva": 0.83,
+            "inclinacao_rotores_graus": 63.93,
+            "empuxo_vertical_rotores_N": 965.2,
+            "flap_graus": 10.29,
+            "margem_estol_min": 0.329,
+            "desvio_altitude_min_max_m": [
+              0,
+              0.01
+            ]
+          },
+          {
+            "V_m_s": 45,
+            "V_km_h": 162,
+            "concluido": true,
+            "P_eletrica_regime_kW": 99.85,
+            "consumo_regime_Wh_km": 616.4,
+            "P_eletrica_media_3km_kW": 99.76,
+            "consumo_3km_Wh_km": 615.9,
+            "P_eixo_kW": 83.71,
+            "alfa_graus": 5.272,
+            "CL": 0.7891,
+            "L_sobre_D_aero": 7.23,
+            "L_sobre_D_efetivo": 7.269,
+            "eta_propulsiva": 0.871,
+            "inclinacao_rotores_graus": 93.03,
+            "empuxo_vertical_rotores_N": 66.3,
+            "flap_graus": 0,
+            "margem_estol_min": 0.405,
+            "desvio_altitude_min_max_m": [
+              -0.07,
+              0.08
+            ]
+          },
+          {
+            "V_m_s": 50,
+            "V_km_h": 180,
+            "concluido": true,
+            "P_eletrica_regime_kW": 120.66,
+            "consumo_regime_Wh_km": 670.3,
+            "P_eletrica_media_3km_kW": 120.52,
+            "consumo_3km_Wh_km": 669.7,
+            "P_eixo_kW": 101.8,
+            "alfa_graus": 3.441,
+            "CL": 0.6486,
+            "L_sobre_D_aero": 6.637,
+            "L_sobre_D_efetivo": 6.637,
+            "eta_propulsiva": 0.871,
+            "inclinacao_rotores_graus": 93.46,
+            "empuxo_vertical_rotores_N": -0.6,
+            "flap_graus": 0,
+            "margem_estol_min": 0.519,
+            "desvio_altitude_min_max_m": [
+              -0.01,
+              0
+            ]
+          },
+          {
+            "V_m_s": 55.6,
+            "V_km_h": 200.2,
+            "concluido": true,
+            "P_eletrica_regime_kW": 150.27,
+            "consumo_regime_Wh_km": 750.8,
+            "P_eletrica_media_3km_kW": 150.1,
+            "consumo_3km_Wh_km": 750,
+            "P_eixo_kW": 128.2,
+            "alfa_graus": 1.928,
+            "CL": 0.5321,
+            "L_sobre_D_aero": 5.86,
+            "L_sobre_D_efetivo": 5.864,
+            "eta_propulsiva": 0.871,
+            "inclinacao_rotores_graus": 91.74,
+            "empuxo_vertical_rotores_N": 7,
+            "flap_graus": 0,
+            "margem_estol_min": 0.606,
+            "desvio_altitude_min_max_m": [
+              -0.01,
+              0
+            ]
+          },
+          {
+            "V_m_s": 60,
+            "V_km_h": 216,
+            "concluido": true,
+            "P_eletrica_regime_kW": 178.17,
+            "consumo_regime_Wh_km": 824.8,
+            "P_eletrica_media_3km_kW": 177.98,
+            "consumo_3km_Wh_km": 824.2,
+            "P_eixo_kW": 153.84,
+            "alfa_graus": 1.035,
+            "CL": 0.4633,
+            "L_sobre_D_aero": 5.269,
+            "L_sobre_D_efetivo": 5.276,
+            "eta_propulsiva": 0.87,
+            "inclinacao_rotores_graus": 90.72,
+            "empuxo_vertical_rotores_N": 13,
+            "flap_graus": 0,
+            "margem_estol_min": 0.657,
+            "desvio_altitude_min_max_m": [
+              0,
+              0.01
+            ]
+          }
+        ],
+        "V_menor_consumo_m_s": 40,
+        "menor_consumo_Wh_km": 592
+      },
+      "esperado": {
+        "P_eletrica_kW_a_55_6_m_s": 80,
+        "consumo_Wh_km_a_55_6_m_s": 400
+      },
+      "aprovado": true,
+      "criterio": "Informativo: aprovado se todas as velocidades mantêm cruzeiro nivelado por 3 km sem dano.",
+      "graficos": [
+        "resultados/diag_bateria_folgada/a12_varredura_potencia_velocidade.svg",
+        "resultados/diag_bateria_folgada/a12_varredura_consumo_velocidade.svg"
+      ],
+      "observacoes": "Wh/km de bateria (inclui 1,5 kW de auxiliares) por km de solo; vento calmo, então km de solo = km de ar.",
+      "semente": 20261211
+    }
+  ],
+  "arrasto_parasita_do_projeto": {
+    "componentes_CdA_m2": {
+      "asa_perfil_m2": 0.10799999999999998,
+      "empenagem_horizontal_m2": 0.0198,
+      "empenagem_vertical_m2": 0.009,
+      "corpo_frontal_m2": 0.63,
+      "extras_voo_m2": 0.12
+    },
+    "total_CdA_m2": 0.8868,
+    "CD0_equivalente": 0.0739,
+    "CD0_referencia": 0.03,
+    "razao": 2.463
+  },
+  "diagnostico_simulacao": [
+    {
+      "nan": false,
+      "max_phi_graus": 0.00002363321613646562,
+      "max_theta_graus": 6.412991585097061,
+      "max_omega_rad_s": 0.14694433090933134,
+      "dano": false,
+      "passos": 31774,
+      "nome": "t3 completo calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.00024592345483650586,
+      "max_theta_graus": 6.413809568546371,
+      "max_omega_rad_s": 0.145284118312216,
+      "dano": false,
+      "passos": 16978,
+      "nome": "t3 pairando calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.00003177684516397491,
+      "max_theta_graus": 8.220221803451462,
+      "max_omega_rad_s": 0.4181965669341521,
+      "dano": false,
+      "passos": 10326,
+      "nome": "t3 lento_asa calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 4.0989654652497505,
+      "max_theta_graus": 7.6126333116475315,
+      "max_omega_rad_s": 0.194025175532062,
+      "dano": false,
+      "passos": 31806,
+      "nome": "t3 completo lateral 5 m/s + turbulência leve"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 4.490677841164565,
+      "max_theta_graus": 8.491812050316819,
+      "max_omega_rad_s": 0.23505206968524156,
+      "dano": false,
+      "passos": 16822,
+      "nome": "t3 pairando lateral 5 m/s + turbulência leve"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 2.008609069549849,
+      "max_theta_graus": 10.09133845599713,
+      "max_omega_rad_s": 0.46014306319882464,
+      "dano": false,
+      "passos": 10306,
+      "nome": "t3 lento_asa lateral 5 m/s + turbulência leve"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 6.740309556641295,
+      "max_theta_graus": 15.773717179866065,
+      "max_omega_rad_s": 0.6927932557519861,
+      "dano": false,
+      "passos": 31887,
+      "nome": "t3 completo lateral 10 m/s + turbulência moderada"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 9.33946153839402,
+      "max_theta_graus": 20.43696912712641,
+      "max_omega_rad_s": 0.8582455298883588,
+      "dano": false,
+      "passos": 32028,
+      "nome": "t3 pairando lateral 10 m/s + turbulência moderada"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 4.393003793758689,
+      "max_theta_graus": 12.227068217486025,
+      "max_omega_rad_s": 0.5120283783532695,
+      "dano": false,
+      "passos": 10345,
+      "nome": "t3 lento_asa lateral 10 m/s + turbulência moderada"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.000003343840546208136,
+      "max_theta_graus": 5.647228456649905,
+      "max_omega_rad_s": 0.32917067383195625,
+      "dano": false,
+      "passos": 129500,
+      "nome": "cruzeiro 55.6 m/s calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 2.805566790004074,
+      "max_theta_graus": 6.549457672246638,
+      "max_omega_rad_s": 0.3641358480942211,
+      "dano": false,
+      "passos": 129663,
+      "nome": "cruzeiro 55.6 m/s lateral 5 m/s + turbulência leve"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 5.967755877219672,
+      "max_theta_graus": 8.194204615968728,
+      "max_omega_rad_s": 0.3922628501681971,
+      "dano": false,
+      "passos": 130974,
+      "nome": "cruzeiro 55.6 m/s lateral 10 m/s + turbulência moderada"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.02769380759627718,
+      "max_theta_graus": 7.904504652756599,
+      "max_omega_rad_s": 0.4091042455053869,
+      "dano": false,
+      "passos": 20568,
+      "nome": "cruzeiro 35 m/s calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.0000054557786170211235,
+      "max_theta_graus": 7.336021497342621,
+      "max_omega_rad_s": 0.4092673931212858,
+      "dano": false,
+      "passos": 18003,
+      "nome": "cruzeiro 40 m/s calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.000007151859449323969,
+      "max_theta_graus": 7.572271007961719,
+      "max_omega_rad_s": 0.4198267617150612,
+      "dano": false,
+      "passos": 16002,
+      "nome": "cruzeiro 45 m/s calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.0000014800968569199536,
+      "max_theta_graus": 6.651164113271095,
+      "max_omega_rad_s": 0.38159581182497576,
+      "dano": false,
+      "passos": 14403,
+      "nome": "cruzeiro 50 m/s calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.000003343840546208136,
+      "max_theta_graus": 5.647228456649905,
+      "max_omega_rad_s": 0.32917067383195625,
+      "dano": false,
+      "passos": 12953,
+      "nome": "cruzeiro 55.6 m/s calmo"
+    },
+    {
+      "nan": false,
+      "max_phi_graus": 0.000003695153257646037,
+      "max_theta_graus": 5.126318723630056,
+      "max_omega_rad_s": 0.2937913860956364,
+      "dano": false,
+      "passos": 12004,
+      "nome": "cruzeiro 60 m/s calmo"
+    }
+  ]
+}

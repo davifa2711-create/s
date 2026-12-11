@@ -186,3 +186,67 @@ export function estrada(p) {
   }
   return { t_0_100_s: t100, consumo_rodas_Wh_km: P / n / Vr / 3.6 };
 }
+
+/**
+ * Falha PARCIAL (um dos `motores_por_rotor` motores do rotor 1 parado), análise de rotor isolado (nível do mar, fora do solo):
+ * teto do rotor 1 = Pmax·(N−1)/N; equilíbrio de arfagem/rolagem com T1 = T4 e T2 = T3 (rotores a ±x e ±z do CG).
+ * Margem de empuxo = (2·T(P_meio) + 2·T(Pmax))·(1 − download)/W. Potência elétrica de equilíbrio: T1 = T4 = T(P_meio)
+ * (no limite), T2 = T3 = W'/2 − T1, com W' = W/(1 − download).
+ */
+export function falhaParcial(p, { download_fracao = 0 } = {}) {
+  const mi = calcularMassaInercia(p);
+  const W = mi.massa_kg * p.constantes.g, rho = p.constantes.rho0, pr = p.rotores;
+  const N = Math.max(1, Math.round(pr.motores_por_rotor ?? 1));
+  const rot = new Rotor(p, 0, mi.cg_O_m);
+  const Pm = (pr.Pmax_eixo_W * (N - 1)) / N; // [W] teto do rotor com um motor parado
+  const T = (P) => rot._empuxoPorPotencia(P, 3 * W / 4, 0, 0, rho, Infinity, 1);
+  const Tm = T(Pm), Tc = T(pr.Pmax_eixo_W);
+  const We = W / (1 - download_fracao);
+  const el = (Tn, Pteto) => { const d = rot.desempenho(Tn, 0, 0, rho); return d.P / eficienciaMotor(d.P / Pteto, pr.eta_motor_inversor_pico, pr.eta_motor_inversor_carga_parcial); };
+  // equilíbrio: se T(P_meio) ≥ W'/4 os quatro iguais; senão T1 = T4 = T(P_meio)
+  const T1 = Math.min(Tm, We / 4), T2 = We / 2 - T1;
+  // rotor 1 com teto Pm; rotor 4 saudável no mesmo empuxo (teto Pmax)
+  const P_el_eq = el(T1, Pm) + el(T1, pr.Pmax_eixo_W) + 2 * el(T2, pr.Pmax_eixo_W);
+  const Q = (Tn) => rot.desempenho(Tn, 0, 0, rho).P / rot.desempenho(Tn, 0, 0, rho).Omega; // N·m
+  return {
+    motores_por_rotor: N, P_teto_rotor_falho_W: Pm, T_meio_N: Tm, T_cheio_N: Tc,
+    margem_empuxo: (2 * Tm + 2 * Tc) * (1 - download_fracao) / W,
+    T1_eq_N: T1, T2_eq_N: T2, T2_sobre_Tcheio: T2 / Tc, P_el_equilibrio_W: P_el_eq,
+    P_el_maximo_W: el(Tm, Pm) + el(Tm, pr.Pmax_eixo_W) + 2 * el(Tc, pr.Pmax_eixo_W),
+    desequilibrio_guinada_Nm: 2 * (Q(T2) - Q(T1)),
+  };
+}
+
+/**
+ * Mesma falha na Simulacao integrada (comandos fixos): falharMotor(0) com motores_por_rotor ≥ 2. Empuxos comandados
+ * T1 = T4 = T_meio e T2 = T3 = T_cheio (máximo do caso de falha): mede a aceleração vertical → margem = 1 + a_y/g;
+ * depois bisseção em T2 = T3 (T1 = T4 = T_meio) para a_y = 0 → potência elétrica de equilíbrio. Guinada não controlada
+ * (o desequilíbrio de torque é informado; o controle usa inclinação diferencial).
+ */
+export function medirFalhaParcialSim(p, { soc = 0.9, h = 20 } = {}) {
+  const fa = falhaParcial(p);
+  const rodar = (T1, T2) => {
+    const s = new Simulacao(p, { estadoInicial: { pairando: h }, soc_inicial: soc });
+    s.falharMotor(0);
+    const c = COMANDO_NEUTRO(); c.abertura_braco_cmd = 1; c.modo_rodas = 'voo';
+    [T1, T2, T2, T1].forEach((T, i) => { c.rotores[i].T_cmd_N = T; });
+    s.comandos = c;
+    s.rodar(1.0); s.estado = { ...s.estado, vel: [0, 0, 0], omega: [0, 0, 0] };
+    let vz0 = null, t0 = 0; const acc = { P: 0, Pt: 0, n: 0, T: [0, 0, 0, 0], sat: [0, 0, 0, 0], lim: 0 };
+    s.rodar(3.0, (t) => {
+      if (t.t_s < 1.5) return;
+      if (vz0 === null) { vz0 = t.vz_m_s; t0 = t.t_s; }
+      acc.P += t.P_rotores_eletrica_W; acc.Pt += t.P_total_eletrica_W; acc.n++;
+      t.rotores.forEach((r, i) => { acc.T[i] += r.T_N; if (r.saturado) acc.sat[i]++; });
+      if (t.bateria.limitada) acc.lim++;
+    });
+    return { a_y: (s.tele.vz_m_s - vz0) / (s.tele.t_s - t0), P_rot_el_W: acc.P / acc.n, P_total_W: acc.Pt / acc.n,
+      T_N: acc.T.map((x) => x / acc.n), passos_saturados: acc.sat, passos_bateria_limitada: acc.lim, passos: acc.n,
+      omega_y_final: s.tele.omega_rad_s[1], theta_phi_graus: [s.tele.euler.theta * 57.3, s.tele.euler.phi * 57.3] };
+  };
+  const max = rodar(fa.T_meio_N, fa.T_cheio_N * 1.5); // T2 acima do possível: rotores 2 e 3 saturam em Pmax
+  let lo = 0, hi = fa.T_cheio_N * 1.2, eq;
+  for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; eq = rodar(fa.T_meio_N, m); if (eq.a_y > 0) hi = m; else lo = m; }
+  eq = rodar(fa.T_meio_N, (lo + hi) / 2);
+  return { analise: fa, maximo: { ...max, margem_empuxo: 1 + max.a_y / p.constantes.g }, equilibrio: { ...eq, T2_cmd_N: (lo + hi) / 2 } };
+}

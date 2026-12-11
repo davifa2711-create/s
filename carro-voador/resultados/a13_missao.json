@@ -2,7 +2,7 @@
   "agente": 13,
   "semente": 20261211,
   "versao_projeto": "original",
-  "data": "2026-12-11T18:57:18.091Z",
+  "data": "2026-12-11T19:03:31.400Z",
   "testes": [
     {
       "id": "6.1a",
@@ -110,6 +110,8 @@
           "por_fase_s": {}
         },
         "bateria_esgotada_t_s": null,
+        "voltou_ao_chao_t_s": null,
+        "execucao_encerrada": null,
         "pouso_final": "nao_decolou",
         "v_toque_m_s": null,
         "v_impacto_max_m_s": 0.05,
@@ -193,23 +195,23 @@
         "sequencia_fases": [
           "subir"
         ],
-        "tempo_total_s": 2000,
-        "energia_total_kWh": 38.977,
+        "tempo_total_s": 36.8,
+        "energia_total_kWh": 3.806,
         "energia_util_inicial_kWh": 36.395,
-        "reserva_kWh": 0,
-        "reserva_pct_util": 0,
+        "reserva_kWh": 32.445,
+        "reserva_pct_util": 89.15,
         "soc_inicial": 0.9,
-        "soc_final": 0,
+        "soc_final": 0.82,
         "energia_por_fase": {
           "subir": {
-            "energia_kWh": 38.977,
-            "tempo_s": 2000,
-            "P_media_kW": 70.16,
+            "energia_kWh": 3.806,
+            "tempo_s": 36.8,
+            "P_media_kW": 372.38,
             "P_pico_kW": 381.99
           }
         },
-        "energia_fases_pairar_kWh": 38.977,
-        "tempo_fases_pairar_s": 2000,
+        "energia_fases_pairar_kWh": 3.806,
+        "tempo_fases_pairar_s": 36.8,
         "energia_transicoes_kWh": 0,
         "energia_cruzeiro_kWh": 0,
         "energia_pouso_emergencia_kWh": 0,
@@ -220,7 +222,7 @@
         "altitude_max_m": 15.85,
         "V_ar_max_m_s": 6.71,
         "P_max_kW": 381.99,
-        "T_bateria_max_C": 41.77,
+        "T_bateria_max_C": 26.95,
         "C_max": 8,
         "C_max_permitido": 8,
         "Ah_nominal": 64.93,
@@ -228,12 +230,14 @@
           "bateu": true,
           "primeiro_t_s": 1.78,
           "fase_primeiro": "subir",
-          "tempo_total_s": 1998.22,
+          "tempo_total_s": 35.02,
           "por_fase_s": {
-            "subir": 1998.22
+            "subir": 35.02
           }
         },
-        "bateria_esgotada_t_s": 412.48,
+        "bateria_esgotada_t_s": null,
+        "voltou_ao_chao_t_s": 3.13,
+        "execucao_encerrada": "encerrada: no chão há 20 s ainda na fase subir (caiu de volta)",
         "pouso_final": "nao_pousou",
         "v_toque_m_s": null,
         "v_impacto_max_m_s": 6.73,
@@ -241,8 +245,8 @@
         "eventos": [
           "0 s Início da fase 1/6: subir"
         ],
-        "desvio_energia_total_pct": 28.64,
-        "desvio_pairar_pct": 112.99,
+        "desvio_energia_total_pct": -87.44,
+        "desvio_pairar_pct": -79.2,
         "desvio_cruzeiro_pct": -100
       },
       "esperado": {
@@ -263,7 +267,7 @@
         "resultados/a13_t6_calmo_ar_potencia.svg",
         "resultados/a13_t6_calmo_ar_soc_energia.svg"
       ],
-      "observacoes": "Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar. Bateu no limite da bateria pela 1ª vez em t = 1.78 s (fase subir), total 1998.22 s. Bateria esgotada (abaixo do mínimo) em t = 412.48 s."
+      "observacoes": "Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar. Sem potência para pairar: caiu de volta ao chão em t = 3.13 s (v impacto máx 6.73 m/s); encerrada: no chão há 20 s ainda na fase subir (caiu de volta) Bateu no limite da bateria pela 1ª vez em t = 1.78 s (fase subir), total 35.02 s."
     },
     {
       "id": "6.2a",
@@ -371,6 +375,8 @@
           "por_fase_s": {}
         },
         "bateria_esgotada_t_s": null,
+        "voltou_ao_chao_t_s": null,
+        "execucao_encerrada": null,
         "pouso_final": "nao_decolou",
         "v_toque_m_s": null,
         "v_impacto_max_m_s": 0.05,
@@ -454,34 +460,34 @@
         "sequencia_fases": [
           "subir"
         ],
-        "tempo_total_s": 2000,
-        "energia_total_kWh": 38.98,
+        "tempo_total_s": 31.32,
+        "energia_total_kWh": 3.195,
         "energia_util_inicial_kWh": 36.395,
-        "reserva_kWh": 0,
-        "reserva_pct_util": 0,
+        "reserva_kWh": 33.08,
+        "reserva_pct_util": 90.89,
         "soc_inicial": 0.9,
-        "soc_final": 0,
+        "soc_final": 0.833,
         "energia_por_fase": {
           "subir": {
-            "energia_kWh": 38.98,
-            "tempo_s": 2000,
-            "P_media_kW": 70.16,
+            "energia_kWh": 3.195,
+            "tempo_s": 31.32,
+            "P_media_kW": 367.24,
             "P_pico_kW": 382.05
           }
         },
-        "energia_fases_pairar_kWh": 38.98,
-        "tempo_fases_pairar_s": 2000,
+        "energia_fases_pairar_kWh": 3.195,
+        "tempo_fases_pairar_s": 31.32,
         "energia_transicoes_kWh": 0,
         "energia_cruzeiro_kWh": 0,
         "energia_pouso_emergencia_kWh": 0,
         "tempo_pairar_efetivo_s": 10.56,
         "energia_pairar_efetivo_kWh": 1.021,
-        "distancia_horizontal_final_m": 0.03,
-        "caminho_horizontal_m": 2.3,
+        "distancia_horizontal_final_m": 0.04,
+        "caminho_horizontal_m": 0.89,
         "altitude_max_m": 15.85,
         "V_ar_max_m_s": 9.48,
         "P_max_kW": 382.05,
-        "T_bateria_max_C": 41.71,
+        "T_bateria_max_C": 26.62,
         "C_max": 8,
         "C_max_permitido": 8,
         "Ah_nominal": 64.93,
@@ -489,12 +495,14 @@
           "bateu": true,
           "primeiro_t_s": 2.3,
           "fase_primeiro": "subir",
-          "tempo_total_s": 1996.37,
+          "tempo_total_s": 27.69,
           "por_fase_s": {
-            "subir": 1996.37
+            "subir": 27.69
           }
         },
-        "bateria_esgotada_t_s": 413.77,
+        "bateria_esgotada_t_s": null,
+        "voltou_ao_chao_t_s": 3.35,
+        "execucao_encerrada": "encerrada: no chão há 20 s ainda na fase subir (caiu de volta)",
         "pouso_final": "nao_pousou",
         "v_toque_m_s": null,
         "v_impacto_max_m_s": 5.52,
@@ -502,8 +510,8 @@
         "eventos": [
           "0 s Início da fase 1/6: subir"
         ],
-        "desvio_energia_total_pct": 28.65,
-        "desvio_pairar_pct": 113.01,
+        "desvio_energia_total_pct": -89.46,
+        "desvio_pairar_pct": -82.54,
         "desvio_cruzeiro_pct": -100
       },
       "esperado": {
@@ -524,7 +532,7 @@
         "resultados/a13_t6_v5_ar_potencia.svg",
         "resultados/a13_t6_v5_ar_soc_energia.svg"
       ],
-      "observacoes": "Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar. Bateu no limite da bateria pela 1ª vez em t = 2.3 s (fase subir), total 1996.37 s. Bateria esgotada (abaixo do mínimo) em t = 413.77 s."
+      "observacoes": "Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar. Sem potência para pairar: caiu de volta ao chão em t = 3.35 s (v impacto máx 5.52 m/s); encerrada: no chão há 20 s ainda na fase subir (caiu de volta) Bateu no limite da bateria pela 1ª vez em t = 2.3 s (fase subir), total 27.69 s."
     },
     {
       "id": "6.3a",
@@ -632,6 +640,8 @@
           "por_fase_s": {}
         },
         "bateria_esgotada_t_s": null,
+        "voltou_ao_chao_t_s": null,
+        "execucao_encerrada": null,
         "pouso_final": "nao_decolou",
         "v_toque_m_s": null,
         "v_impacto_max_m_s": 0.06,
@@ -715,34 +725,34 @@
         "sequencia_fases": [
           "subir"
         ],
-        "tempo_total_s": 2000,
-        "energia_total_kWh": 38.987,
+        "tempo_total_s": 60.25,
+        "energia_total_kWh": 6.177,
         "energia_util_inicial_kWh": 36.395,
-        "reserva_kWh": 0,
-        "reserva_pct_util": 0,
+        "reserva_kWh": 29.989,
+        "reserva_pct_util": 82.4,
         "soc_inicial": 0.9,
-        "soc_final": 0,
+        "soc_final": 0.769,
         "energia_por_fase": {
           "subir": {
-            "energia_kWh": 38.987,
-            "tempo_s": 2000,
-            "P_media_kW": 70.18,
+            "energia_kWh": 6.177,
+            "tempo_s": 60.25,
+            "P_media_kW": 369.06,
             "P_pico_kW": 382.23
           }
         },
-        "energia_fases_pairar_kWh": 38.987,
-        "tempo_fases_pairar_s": 2000,
+        "energia_fases_pairar_kWh": 6.177,
+        "tempo_fases_pairar_s": 60.25,
         "energia_transicoes_kWh": 0,
         "energia_cruzeiro_kWh": 0,
         "energia_pouso_emergencia_kWh": 0,
-        "tempo_pairar_efetivo_s": 11.83,
-        "energia_pairar_efetivo_kWh": 1.195,
-        "distancia_horizontal_final_m": 1.84,
-        "caminho_horizontal_m": 14.59,
+        "tempo_pairar_efetivo_s": 11.63,
+        "energia_pairar_efetivo_kWh": 1.179,
+        "distancia_horizontal_final_m": 1.04,
+        "caminho_horizontal_m": 4.5,
         "altitude_max_m": 15.85,
-        "V_ar_max_m_s": 17.59,
+        "V_ar_max_m_s": 14.38,
         "P_max_kW": 382.23,
-        "T_bateria_max_C": 41.58,
+        "T_bateria_max_C": 28.08,
         "C_max": 8,
         "C_max_permitido": 8,
         "Ah_nominal": 64.93,
@@ -750,12 +760,14 @@
           "bateu": true,
           "primeiro_t_s": 1.76,
           "fase_primeiro": "subir",
-          "tempo_total_s": 1969.13,
+          "tempo_total_s": 52.08,
           "por_fase_s": {
-            "subir": 1969.13
+            "subir": 52.08
           }
         },
-        "bateria_esgotada_t_s": 416.31,
+        "bateria_esgotada_t_s": null,
+        "voltou_ao_chao_t_s": 8.6,
+        "execucao_encerrada": "encerrada: no chão há 20 s ainda na fase subir (caiu de volta)",
         "pouso_final": "nao_pousou",
         "v_toque_m_s": null,
         "v_impacto_max_m_s": 2.71,
@@ -763,8 +775,8 @@
         "eventos": [
           "0 s Início da fase 1/6: subir"
         ],
-        "desvio_energia_total_pct": 28.67,
-        "desvio_pairar_pct": 113.04,
+        "desvio_energia_total_pct": -79.61,
+        "desvio_pairar_pct": -66.25,
         "desvio_cruzeiro_pct": -100
       },
       "esperado": {
@@ -785,7 +797,7 @@
         "resultados/a13_t6_v10_ar_potencia.svg",
         "resultados/a13_t6_v10_ar_soc_energia.svg"
       ],
-      "observacoes": "Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar. Bateu no limite da bateria pela 1ª vez em t = 1.76 s (fase subir), total 1969.13 s. Bateria esgotada (abaixo do mínimo) em t = 416.31 s."
+      "observacoes": "Missão começando no ar (estadoInicial { pairando: 15 }, braços abertos), porque a versão não decola do chão; sem desdobrar/decolar. Sem potência para pairar: caiu de volta ao chão em t = 8.6 s (v impacto máx 2.71 m/s); encerrada: no chão há 20 s ainda na fase subir (caiu de volta) Bateu no limite da bateria pela 1ª vez em t = 1.76 s (fase subir), total 52.08 s."
     }
   ]
 }
