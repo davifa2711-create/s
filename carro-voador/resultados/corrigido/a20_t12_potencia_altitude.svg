@@ -30,12 +30,12 @@
 <line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
 <text x="337" y="352" text-anchor="middle" fill="#666666">altitude do chão (m)</text>
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">P elétrica total (kW)</text>
-<line x1="64" x2="610" y1="91.15218128870478" y2="91.15218128870478" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="606" y="86.15218128870478" text-anchor="end" fill="#191919">bateria 462.4 kW</text>
-<path d="M64.0 302.1L142.0 282.4L220.0 261.1L259.0 250.0L298.0 238.4L337.0 226.5L376.0 213.9L415.0 201.0L454.0 187.7L493.0 173.7L532.0 159.3L610.0 128.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M64.0 288.5L142.0 267.8L220.0 245.5L259.0 233.8L298.0 221.7L337.0 209.0L376.0 196.0L415.0 182.4L454.0 168.2L493.0 153.6L532.0 138.3L610.0 106.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="618" x2="632" y1="105.96000000000001" y2="105.96000000000001" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
-<text x="636" y="109.96000000000001" fill="#191919">dia quente (ISA+20 °C)</text>
-<line x1="618" x2="632" y1="128.53600000000003" y2="128.53600000000003" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
-<text x="636" y="132.53600000000003" fill="#191919">dia padrão</text>
+<line x1="64" x2="610" y1="79.72553189622013" y2="79.72553189622013" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="74.72553189622013" text-anchor="end" fill="#191919">bateria 470.8 kW</text>
+<path d="M64.0 291.2L142.0 270.9L220.0 249.2L259.0 237.7L298.0 225.9L337.0 213.5L376.0 200.8L415.0 187.6L454.0 173.8L493.0 159.5L532.0 144.7L610.0 113.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 277.3L142.0 256.0L220.0 233.1L259.0 221.2L298.0 208.6L337.0 195.7L376.0 182.3L415.0 168.4L454.0 153.8L493.0 138.9L532.0 123.2L610.0 89.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="618" x2="632" y1="89.912" y2="89.912" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="93.912" fill="#191919">dia quente (ISA+20 °C)</text>
+<line x1="618" x2="632" y1="113.168" y2="113.168" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="117.168" fill="#191919">dia padrão</text>
 </svg>

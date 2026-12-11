@@ -26,16 +26,16 @@
 <text x="606" y="286.6" text-anchor="end" fill="#191919">missão ref. 30 km</text>
 <line x1="64" x2="610" y1="142" y2="142" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="606" y="137" text-anchor="end" fill="#191919">estrada ref. 250 km</text>
-<path d="M272.8 290.6L320.9 282.5L345.0 272.8L369.1 270.5L393.2 271.2L417.3 272.2L465.5 275.5L513.6 279.1L561.8 282.5L610.0 285.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M272.8 306.0L320.9 304.0L345.0 301.7L369.1 301.2L393.2 301.4L417.3 301.6L465.5 302.4L513.6 303.2L561.8 304.0L610.0 304.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.8 290.6L320.9 282.5L345.0 272.8L369.1 270.5L393.2 271.2L417.3 272.2L465.5 275.5L513.6 279.1L561.8 282.5L610.0 285.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.8 302.5L320.9 299.1L345.0 295.3L369.1 294.4L393.2 294.7L417.3 295.1L465.5 296.4L513.6 297.8L561.8 299.2L610.0 300.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M64.0 77.4L90.8 65.2L117.5 69.2L144.3 85.6L170.8 103.9L197.6 125.7L224.6 143.4L251.4 161.7L278.1 178.0L304.9 192.3L331.6 205.2" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M90.8 65.3L251.4 162.3" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="618" x2="632" y1="162.332" y2="162.332" stroke="#f2a600" stroke-width="3" stroke-linecap="round"/>
 <text x="636" y="166.332" fill="#191919">estrada a17 (20 km)</text>
 <line x1="618" x2="632" y1="205.24" y2="205.24" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
 <text x="636" y="209.24" fill="#191919">estrada (a19) até soc_min</text>
-<line x1="618" x2="632" y1="285.616" y2="285.616" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
-<text x="636" y="289.616" fill="#191919">ar: só cruzeiro até soc_min</text>
-<line x1="618" x2="632" y1="304.792" y2="304.792" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
-<text x="636" y="308.792" fill="#191919">ar: missão VTOL c/ reserva 20 %</text>
+<line x1="618" x2="632" y1="285.548" y2="285.548" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="289.548" fill="#191919">ar: só cruzeiro até soc_min</text>
+<line x1="618" x2="632" y1="301.548" y2="301.548" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="305.548" fill="#191919">ar: missão VTOL c/ reserva 20 %</text>
 </svg>

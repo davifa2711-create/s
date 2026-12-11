@@ -30,5 +30,5 @@
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">consumo em regime (Wh/km)</text>
 <line x1="64" x2="610" y1="203.2" y2="203.2" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="606" y="198.2" text-anchor="end" fill="#191919">ref. 400 Wh/km</text>
-<path d="M64.0 86.5L173.2 151.0L282.4 144.3L391.6 129.7L513.9 107.8L610.0 87.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 86.5L173.2 151.0L282.4 144.4L391.6 129.6L513.9 107.9L610.0 87.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

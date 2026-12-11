@@ -2,7 +2,7 @@
   "agente": 16,
   "semente": 20261216,
   "versao_projeto": "diag_bateria_folgada",
-  "data": "2026-12-11T19:02:41.955Z",
+  "data": "2026-12-11T19:22:20.280Z",
   "teste": "9 — estol e limites de voo",
   "hipoteses": [
     "Caso (a): o \"piloto de teste\" é uma lei simples escrita no próprio teste (profundor segura altitude via θ, aileron asas niveladas, leme β → 0, empuxo dos rotores em δ = 1,5 rad mantém V_ar). Não é o piloto automático do agente 7.",
@@ -215,147 +215,147 @@
     },
     "b": {
       "0_cruzeiro_31.6": {
-        "perda": 3.7130964688033146,
+        "perda": 3.5643306461041675,
         "ok": true,
-        "alfa": 14.461355871324312,
+        "alfa": 14.461289061158366,
         "tEmerg": null
       },
       "0_cruzeiro_28": {
-        "perda": 3.220286467562971,
+        "perda": 3.0560863251581054,
         "ok": true,
-        "alfa": 14.963316484671395,
+        "alfa": 14.963224369308124,
         "tEmerg": null
       },
       "0_cruzeiro_25": {
-        "perda": 4.06459273755388,
+        "perda": 4.513031467976532,
         "ok": true,
-        "alfa": 15.360031644201662,
+        "alfa": 15.320732677151655,
         "tEmerg": null
       },
       "0_cruzeiro_20": {
-        "perda": 5.971573716351543,
+        "perda": 6.1381936870088225,
         "ok": true,
-        "alfa": 16.360775167840337,
+        "alfa": 16.319457558961968,
         "tEmerg": null
       },
       "0_transicao_pairar_31.6": {
-        "perda": 3.9875341101123922,
+        "perda": 3.8361123703122644,
         "ok": true,
-        "alfa": 14.461476678543253,
+        "alfa": 14.461409764484397,
         "tEmerg": null
       },
       "0_transicao_pairar_28": {
-        "perda": 3.3292031806248588,
+        "perda": 3.129182847179152,
         "ok": true,
-        "alfa": 14.962835808550805,
+        "alfa": 14.962868594558525,
         "tEmerg": null
       },
       "0_transicao_pairar_25": {
-        "perda": 4.065927417766659,
+        "perda": 4.486294847553268,
         "ok": true,
-        "alfa": 15.363998941100299,
+        "alfa": 15.326226762367842,
         "tEmerg": null
       },
       "0_transicao_pairar_20": {
-        "perda": 5.97157341512451,
+        "perda": 6.138190248382216,
         "ok": true,
-        "alfa": 16.360774986819052,
+        "alfa": 16.319457383959257,
         "tEmerg": null
       },
       "1_cruzeiro_31.6": {
-        "perda": 5.120107421968328,
+        "perda": 5.010738735585051,
         "ok": true,
-        "alfa": 18.051069859319394,
+        "alfa": 18.05223895260623,
         "tEmerg": null
       },
       "1_cruzeiro_28": {
-        "perda": 5.498499388894913,
+        "perda": 4.973842328775788,
         "ok": true,
-        "alfa": 18.916310847290365,
+        "alfa": 18.916501548959452,
         "tEmerg": null
       },
       "1_cruzeiro_25": {
-        "perda": 5.467491852634794,
+        "perda": 5.700283794081315,
         "ok": true,
-        "alfa": 19.697429509205886,
+        "alfa": 19.698288163953677,
         "tEmerg": null
       },
       "1_cruzeiro_20": {
-        "perda": 10.347826256092901,
+        "perda": 18.773643236662622,
         "ok": true,
-        "alfa": 21.696196738106057,
+        "alfa": 21.74823501327709,
         "tEmerg": null
       },
       "1_transicao_pairar_31.6": {
-        "perda": 5.642402460492235,
+        "perda": 5.511938657302096,
         "ok": true,
-        "alfa": 18.05357478451217,
+        "alfa": 18.053688740714847,
         "tEmerg": null
       },
       "1_transicao_pairar_28": {
-        "perda": 5.607851060940959,
+        "perda": 5.244791512927463,
         "ok": true,
-        "alfa": 18.917084126445605,
+        "alfa": 18.91723210793801,
         "tEmerg": null
       },
       "1_transicao_pairar_25": {
-        "perda": 5.434861269152805,
+        "perda": 5.697815857073465,
         "ok": true,
-        "alfa": 19.698035379686342,
+        "alfa": 19.698301681252886,
         "tEmerg": null
       },
       "1_transicao_pairar_20": {
-        "perda": 10.342596237238354,
+        "perda": 18.77503149636584,
         "ok": true,
-        "alfa": 21.69619652115307,
+        "alfa": 21.748233111304277,
         "tEmerg": null
       },
       "2_cruzeiro_31.6": {
-        "perda": 5.7228823915376665,
+        "perda": 5.364525685920739,
         "ok": true,
-        "alfa": 22.091709344770646,
+        "alfa": 22.09359543706415,
         "tEmerg": null
       },
       "2_cruzeiro_28": {
-        "perda": 8.165214787802427,
+        "perda": 6.6240577557498455,
         "ok": true,
-        "alfa": 23.44759209514117,
+        "alfa": 23.443078450013104,
         "tEmerg": null
       },
       "2_cruzeiro_25": {
-        "perda": 7.179181105094699,
+        "perda": 6.100535566850851,
         "ok": true,
-        "alfa": 24.734976564414012,
+        "alfa": 24.686977519332796,
         "tEmerg": null
       },
       "2_cruzeiro_20": {
-        "perda": 18.48281700431346,
-        "ok": true,
-        "alfa": 27.781523041539298,
+        "perda": 35.09420666722667,
+        "ok": false,
+        "alfa": 27.774317577157884,
         "tEmerg": null
       },
       "2_transicao_pairar_31.6": {
-        "perda": 6.030262873137701,
+        "perda": 5.678951384505012,
         "ok": true,
-        "alfa": 22.091799306350836,
+        "alfa": 22.09345005310722,
         "tEmerg": null
       },
       "2_transicao_pairar_28": {
-        "perda": 8.632563975044434,
+        "perda": 6.566205702971274,
         "ok": true,
-        "alfa": 23.447929614481296,
+        "alfa": 23.44304453295476,
         "tEmerg": null
       },
       "2_transicao_pairar_25": {
-        "perda": 7.245185091145515,
+        "perda": 6.090071827044653,
         "ok": true,
-        "alfa": 24.73499566760862,
+        "alfa": 24.687138248977067,
         "tEmerg": null
       },
       "2_transicao_pairar_20": {
-        "perda": 18.907841119969362,
-        "ok": true,
-        "alfa": 27.781522950857585,
+        "perda": 37.069797591537224,
+        "ok": false,
+        "alfa": 27.774317535399533,
         "tEmerg": null
       }
     }
@@ -2059,20 +2059,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 3.7,
-        "t_perda_maxima_s": 2.9,
-        "t_volta_1m_s": 5.8,
+        "perda_altitude_ate_recuperar_m": 3.6,
+        "t_perda_maxima_s": 2.8,
+        "t_volta_1m_s": 5.7,
         "alfa_max_graus": 14.5,
         "estolou": false,
         "tempo_estolado_s": 0,
         "margem_estol_min": -0.031,
-        "n_min": 0.52,
+        "n_min": 0.53,
         "n_max": 1.25,
         "phi_max_graus": 0,
         "V_min_m_s": 31.1,
-        "delta_medio_min_graus": 5.6,
+        "delta_medio_min_graus": 5.5,
         "t_rotores_verticais_s": 2.6,
-        "P_max_kW": 260.7,
+        "P_max_kW": 256.8,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2118,20 +2118,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 3.2,
+        "perda_altitude_ate_recuperar_m": 3.1,
         "t_perda_maxima_s": 2.4,
-        "t_volta_1m_s": 5.1,
+        "t_volta_1m_s": 5,
         "alfa_max_graus": 15,
         "estolou": true,
         "tempo_estolado_s": 0.11,
         "margem_estol_min": -0.032,
-        "n_min": 0.57,
-        "n_max": 1.27,
+        "n_min": 0.58,
+        "n_max": 1.28,
         "phi_max_graus": 0,
         "V_min_m_s": 27.4,
-        "delta_medio_min_graus": 3,
-        "t_rotores_verticais_s": 2,
-        "P_max_kW": 327.1,
+        "delta_medio_min_graus": 2.9,
+        "t_rotores_verticais_s": 2.1,
+        "P_max_kW": 308,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2181,20 +2181,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 4.1,
-        "t_perda_maxima_s": 2.6,
-        "t_volta_1m_s": 5.5,
-        "alfa_max_graus": 15.4,
+        "perda_altitude_ate_recuperar_m": 4.5,
+        "t_perda_maxima_s": 2.7,
+        "t_volta_1m_s": 5.8,
+        "alfa_max_graus": 15.3,
         "estolou": true,
-        "tempo_estolado_s": 0.21,
+        "tempo_estolado_s": 0.2,
         "margem_estol_min": -0.033,
-        "n_min": 0.41,
-        "n_max": 1.3,
+        "n_min": 0.4,
+        "n_max": 1.31,
         "phi_max_graus": 0,
         "V_min_m_s": 24.4,
-        "delta_medio_min_graus": 1.3,
-        "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 325.9,
+        "delta_medio_min_graus": 1.2,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 311.8,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2244,10 +2244,10 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 6,
+        "perda_altitude_ate_recuperar_m": 6.1,
         "t_perda_maxima_s": 2.8,
-        "t_volta_1m_s": 6.2,
-        "alfa_max_graus": 16.4,
+        "t_volta_1m_s": 6.3,
+        "alfa_max_graus": 16.3,
         "estolou": true,
         "tempo_estolado_s": 0.07,
         "margem_estol_min": -0.032,
@@ -2255,9 +2255,9 @@
         "n_max": 1.33,
         "phi_max_graus": 0,
         "V_min_m_s": 19.5,
-        "delta_medio_min_graus": -1.5,
+        "delta_medio_min_graus": -1.4,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 358.1,
+        "P_max_kW": 337.9,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2307,20 +2307,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 4,
+        "perda_altitude_ate_recuperar_m": 3.8,
         "t_perda_maxima_s": 2.9,
-        "t_volta_1m_s": 6,
+        "t_volta_1m_s": 5.9,
         "alfa_max_graus": 14.5,
         "estolou": false,
         "tempo_estolado_s": 0,
         "margem_estol_min": -0.031,
-        "n_min": 0.52,
+        "n_min": 0.53,
         "n_max": 1.26,
         "phi_max_graus": 0,
         "V_min_m_s": 0,
-        "delta_medio_min_graus": -7,
+        "delta_medio_min_graus": -2.6,
         "t_rotores_verticais_s": 2.6,
-        "P_max_kW": 460.1,
+        "P_max_kW": 459.6,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2331,23 +2331,23 @@
             "texto": "Início da fase 1/2: transicao_pairar"
           },
           {
-            "t_s": 13.258,
+            "t_s": 13.225,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 31.858,
-            "texto": "Fim da fase transicao_pairar (31.9 s)"
+            "t_s": 31.267,
+            "texto": "Fim da fase transicao_pairar (31.3 s)"
           },
           {
-            "t_s": 31.858,
+            "t_s": 31.267,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 41.858,
+            "t_s": 41.267,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 41.858,
+            "t_s": 41.267,
             "texto": "Missão concluída"
           }
         ]
@@ -2386,20 +2386,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 3.3,
-        "t_perda_maxima_s": 2.5,
-        "t_volta_1m_s": 5.1,
+        "perda_altitude_ate_recuperar_m": 3.1,
+        "t_perda_maxima_s": 2.4,
+        "t_volta_1m_s": 5,
         "alfa_max_graus": 15,
         "estolou": true,
         "tempo_estolado_s": 0.11,
         "margem_estol_min": -0.032,
-        "n_min": 0.57,
-        "n_max": 1.28,
-        "phi_max_graus": 0,
+        "n_min": 0.58,
+        "n_max": 1.26,
+        "phi_max_graus": 0.1,
         "V_min_m_s": 0,
-        "delta_medio_min_graus": -7,
+        "delta_medio_min_graus": -2.5,
         "t_rotores_verticais_s": 2,
-        "P_max_kW": 460.1,
+        "P_max_kW": 459.6,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2414,23 +2414,23 @@
             "texto": "Aviso: asa estolada (α = 14.8°)"
           },
           {
-            "t_s": 10.504,
+            "t_s": 10.508,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 29.112,
-            "texto": "Fim da fase transicao_pairar (29.1 s)"
+            "t_s": 28.558,
+            "texto": "Fim da fase transicao_pairar (28.6 s)"
           },
           {
-            "t_s": 29.112,
+            "t_s": 28.558,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 39.113,
+            "t_s": 38.558,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 39.113,
+            "t_s": 38.558,
             "texto": "Missão concluída"
           }
         ]
@@ -2469,20 +2469,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 4.1,
-        "t_perda_maxima_s": 2.6,
-        "t_volta_1m_s": 5.4,
-        "alfa_max_graus": 15.4,
+        "perda_altitude_ate_recuperar_m": 4.5,
+        "t_perda_maxima_s": 2.7,
+        "t_volta_1m_s": 5.7,
+        "alfa_max_graus": 15.3,
         "estolou": true,
         "tempo_estolado_s": 0.21,
         "margem_estol_min": -0.033,
-        "n_min": 0.41,
-        "n_max": 1.3,
+        "n_min": 0.4,
+        "n_max": 1.31,
         "phi_max_graus": 0,
         "V_min_m_s": 0,
-        "delta_medio_min_graus": -7,
-        "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 460.1,
+        "delta_medio_min_graus": -2.6,
+        "t_rotores_verticais_s": 2.2,
+        "P_max_kW": 459.6,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2497,23 +2497,23 @@
             "texto": "Aviso: asa estolada (α = 14.7°)"
           },
           {
-            "t_s": 9.058,
+            "t_s": 9.362,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 27.696,
-            "texto": "Fim da fase transicao_pairar (27.7 s)"
+            "t_s": 27.442,
+            "texto": "Fim da fase transicao_pairar (27.4 s)"
           },
           {
-            "t_s": 27.696,
+            "t_s": 27.442,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 37.696,
+            "t_s": 37.442,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 37.696,
+            "t_s": 37.442,
             "texto": "Missão concluída"
           }
         ]
@@ -2552,10 +2552,10 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 6,
+        "perda_altitude_ate_recuperar_m": 6.1,
         "t_perda_maxima_s": 2.8,
-        "t_volta_1m_s": 6.2,
-        "alfa_max_graus": 16.4,
+        "t_volta_1m_s": 6.3,
+        "alfa_max_graus": 16.3,
         "estolou": true,
         "tempo_estolado_s": 0.07,
         "margem_estol_min": -0.032,
@@ -2563,9 +2563,9 @@
         "n_max": 1.33,
         "phi_max_graus": 0,
         "V_min_m_s": 0,
-        "delta_medio_min_graus": -7,
+        "delta_medio_min_graus": -2.7,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 460.2,
+        "P_max_kW": 459.9,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2580,23 +2580,23 @@
             "texto": "Aviso: asa estolada (α = 14.7°)"
           },
           {
-            "t_s": 6.746,
+            "t_s": 6.542,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 25.992,
-            "texto": "Fim da fase transicao_pairar (26.0 s)"
+            "t_s": 25.446,
+            "texto": "Fim da fase transicao_pairar (25.4 s)"
           },
           {
-            "t_s": 25.992,
+            "t_s": 25.446,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 35.992,
+            "t_s": 35.446,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 35.992,
+            "t_s": 35.446,
             "texto": "Missão concluída"
           }
         ]
@@ -2635,20 +2635,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.1,
+        "perda_altitude_ate_recuperar_m": 5,
         "t_perda_maxima_s": 3.4,
-        "t_volta_1m_s": 7,
+        "t_volta_1m_s": 6.9,
         "alfa_max_graus": 18.1,
         "estolou": true,
         "tempo_estolado_s": 0.25,
         "margem_estol_min": -0.049,
         "n_min": 0.55,
-        "n_max": 1.27,
-        "phi_max_graus": 19.3,
+        "n_max": 1.26,
+        "phi_max_graus": 18.6,
         "V_min_m_s": 30.3,
         "delta_medio_min_graus": 2.1,
-        "t_rotores_verticais_s": 3.2,
-        "P_max_kW": 241.8,
+        "t_rotores_verticais_s": 2.5,
+        "P_max_kW": 240.2,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2698,20 +2698,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.5,
-        "t_perda_maxima_s": 3.1,
-        "t_volta_1m_s": 6.6,
+        "perda_altitude_ate_recuperar_m": 5,
+        "t_perda_maxima_s": 3,
+        "t_volta_1m_s": 6.3,
         "alfa_max_graus": 18.9,
         "estolou": true,
-        "tempo_estolado_s": 0.3,
-        "margem_estol_min": -0.049,
-        "n_min": 0.56,
-        "n_max": 1.32,
-        "phi_max_graus": 19.3,
+        "tempo_estolado_s": 0.31,
+        "margem_estol_min": -0.05,
+        "n_min": 0.58,
+        "n_max": 1.3,
+        "phi_max_graus": 18.2,
         "V_min_m_s": 26.8,
         "delta_medio_min_graus": -0.7,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 325.8,
+        "P_max_kW": 306.8,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2761,20 +2761,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.5,
+        "perda_altitude_ate_recuperar_m": 5.7,
         "t_perda_maxima_s": 3,
-        "t_volta_1m_s": 6.3,
+        "t_volta_1m_s": 6.4,
         "alfa_max_graus": 19.7,
         "estolou": true,
         "tempo_estolado_s": 0.27,
-        "margem_estol_min": 0.042,
-        "n_min": 0.43,
-        "n_max": 1.31,
-        "phi_max_graus": 20.3,
+        "margem_estol_min": 0.046,
+        "n_min": 0.42,
+        "n_max": 1.32,
+        "phi_max_graus": 19.5,
         "V_min_m_s": 23.8,
         "delta_medio_min_graus": -2.8,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 330.2,
+        "P_max_kW": 308.9,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2824,20 +2824,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 10.3,
-        "t_perda_maxima_s": 3.6,
-        "t_volta_1m_s": 8.3,
+        "perda_altitude_ate_recuperar_m": 18.8,
+        "t_perda_maxima_s": 4.8,
+        "t_volta_1m_s": 12.6,
         "alfa_max_graus": 21.7,
         "estolou": true,
-        "tempo_estolado_s": 0.1,
+        "tempo_estolado_s": 0.17,
         "margem_estol_min": 0.099,
-        "n_min": 0.37,
+        "n_min": 0.38,
         "n_max": 1.34,
-        "phi_max_graus": 24.2,
-        "V_min_m_s": 18.7,
+        "phi_max_graus": 20.2,
+        "V_min_m_s": 17.1,
         "delta_medio_min_graus": -5.8,
-        "t_rotores_verticais_s": 2.2,
-        "P_max_kW": 357.3,
+        "t_rotores_verticais_s": 2.3,
+        "P_max_kW": 318.8,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2887,20 +2887,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.6,
+        "perda_altitude_ate_recuperar_m": 5.5,
         "t_perda_maxima_s": 3.5,
-        "t_volta_1m_s": 7.2,
+        "t_volta_1m_s": 7.1,
         "alfa_max_graus": 18.1,
         "estolou": true,
         "tempo_estolado_s": 0.25,
         "margem_estol_min": -0.049,
         "n_min": 0.54,
         "n_max": 1.27,
-        "phi_max_graus": 19.3,
+        "phi_max_graus": 18.7,
         "V_min_m_s": 3.8,
-        "delta_medio_min_graus": -4.3,
-        "t_rotores_verticais_s": 3,
-        "P_max_kW": 472.1,
+        "delta_medio_min_graus": -2.8,
+        "t_rotores_verticais_s": 2.7,
+        "P_max_kW": 457,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -2915,23 +2915,23 @@
             "texto": "Aviso: asa estolada (α = 17.5°)"
           },
           {
-            "t_s": 13.596,
-            "texto": "Transição: lei de pairar assume (V_ar = 22.4 m/s)"
+            "t_s": 13.512,
+            "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 35.513,
-            "texto": "Fim da fase transicao_pairar (35.5 s)"
+            "t_s": 35.363,
+            "texto": "Fim da fase transicao_pairar (35.4 s)"
           },
           {
-            "t_s": 35.513,
+            "t_s": 35.363,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 45.513,
+            "t_s": 45.363,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 45.513,
+            "t_s": 45.363,
             "texto": "Missão concluída"
           }
         ]
@@ -2970,18 +2970,18 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.6,
-        "t_perda_maxima_s": 3.1,
-        "t_volta_1m_s": 6.5,
+        "perda_altitude_ate_recuperar_m": 5.2,
+        "t_perda_maxima_s": 3,
+        "t_volta_1m_s": 6.3,
         "alfa_max_graus": 18.9,
         "estolou": true,
-        "tempo_estolado_s": 0.3,
-        "margem_estol_min": -0.049,
-        "n_min": 0.57,
-        "n_max": 1.32,
-        "phi_max_graus": 19.4,
+        "tempo_estolado_s": 0.31,
+        "margem_estol_min": -0.05,
+        "n_min": 0.58,
+        "n_max": 1.3,
+        "phi_max_graus": 18.3,
         "V_min_m_s": 4,
-        "delta_medio_min_graus": -2.9,
+        "delta_medio_min_graus": -3,
         "t_rotores_verticais_s": 2.1,
         "P_max_kW": 456.7,
         "tempo_bateria_limitada_s": 0,
@@ -2998,23 +2998,23 @@
             "texto": "Aviso: asa estolada (α = 17.9°)"
           },
           {
-            "t_s": 12.062,
+            "t_s": 12.058,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 33.379,
+            "t_s": 33.4,
             "texto": "Fim da fase transicao_pairar (33.4 s)"
           },
           {
-            "t_s": 33.379,
+            "t_s": 33.4,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 43.379,
+            "t_s": 43.4,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 43.379,
+            "t_s": 43.4,
             "texto": "Missão concluída"
           }
         ]
@@ -3053,20 +3053,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.4,
+        "perda_altitude_ate_recuperar_m": 5.7,
         "t_perda_maxima_s": 3,
-        "t_volta_1m_s": 6.3,
+        "t_volta_1m_s": 6.4,
         "alfa_max_graus": 19.7,
         "estolou": true,
-        "tempo_estolado_s": 0.28,
-        "margem_estol_min": 0.045,
-        "n_min": 0.43,
-        "n_max": 1.31,
-        "phi_max_graus": 20.3,
+        "tempo_estolado_s": 0.27,
+        "margem_estol_min": 0.046,
+        "n_min": 0.42,
+        "n_max": 1.32,
+        "phi_max_graus": 19.5,
         "V_min_m_s": 4,
-        "delta_medio_min_graus": -2.7,
+        "delta_medio_min_graus": -2.8,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 455.8,
+        "P_max_kW": 455.9,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3081,23 +3081,23 @@
             "texto": "Aviso: asa estolada (α = 18.3°)"
           },
           {
-            "t_s": 11.5,
+            "t_s": 11.442,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 32.271,
-            "texto": "Fim da fase transicao_pairar (32.3 s)"
+            "t_s": 32.212,
+            "texto": "Fim da fase transicao_pairar (32.2 s)"
           },
           {
-            "t_s": 32.271,
+            "t_s": 32.212,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 42.271,
+            "t_s": 42.213,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 42.271,
+            "t_s": 42.213,
             "texto": "Missão concluída"
           }
         ]
@@ -3136,20 +3136,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 10.3,
-        "t_perda_maxima_s": 3.6,
-        "t_volta_1m_s": 8.3,
+        "perda_altitude_ate_recuperar_m": 18.8,
+        "t_perda_maxima_s": 4.8,
+        "t_volta_1m_s": 11.7,
         "alfa_max_graus": 21.7,
         "estolou": true,
-        "tempo_estolado_s": 0.1,
+        "tempo_estolado_s": 0.17,
         "margem_estol_min": 0.099,
-        "n_min": 0.37,
+        "n_min": 0.38,
         "n_max": 1.34,
-        "phi_max_graus": 24.2,
+        "phi_max_graus": 20.2,
         "V_min_m_s": 4,
-        "delta_medio_min_graus": -2.6,
-        "t_rotores_verticais_s": 2.2,
-        "P_max_kW": 454.6,
+        "delta_medio_min_graus": -2.5,
+        "t_rotores_verticais_s": 2.3,
+        "P_max_kW": 456.5,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3164,23 +3164,23 @@
             "texto": "Aviso: asa estolada (α = 19.4°)"
           },
           {
-            "t_s": 8.237,
+            "t_s": 8.954,
             "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 29.783,
-            "texto": "Fim da fase transicao_pairar (29.8 s)"
+            "t_s": 32.029,
+            "texto": "Fim da fase transicao_pairar (32.0 s)"
           },
           {
-            "t_s": 29.783,
+            "t_s": 32.029,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 39.783,
+            "t_s": 42.029,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 39.783,
+            "t_s": 42.029,
             "texto": "Missão concluída"
           }
         ]
@@ -3219,20 +3219,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 5.7,
-        "t_perda_maxima_s": 3.6,
-        "t_volta_1m_s": 7.5,
+        "perda_altitude_ate_recuperar_m": 5.4,
+        "t_perda_maxima_s": 3.5,
+        "t_volta_1m_s": 7.2,
         "alfa_max_graus": 22.1,
         "estolou": true,
         "tempo_estolado_s": 0.38,
-        "margem_estol_min": -0.048,
+        "margem_estol_min": -0.049,
         "n_min": 0.62,
-        "n_max": 1.31,
-        "phi_max_graus": 26.7,
+        "n_max": 1.32,
+        "phi_max_graus": 25.5,
         "V_min_m_s": 29.7,
         "delta_medio_min_graus": 0.8,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 252.7,
+        "P_max_kW": 251.7,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": -0.1,
@@ -3282,20 +3282,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 8.2,
-        "t_perda_maxima_s": 3.9,
-        "t_volta_1m_s": 8.3,
+        "perda_altitude_ate_recuperar_m": 6.6,
+        "t_perda_maxima_s": 3.5,
+        "t_volta_1m_s": 7.4,
         "alfa_max_graus": 23.4,
         "estolou": true,
         "tempo_estolado_s": 0.44,
-        "margem_estol_min": -0.049,
-        "n_min": 0.48,
-        "n_max": 1.33,
-        "phi_max_graus": 26.8,
-        "V_min_m_s": 26,
+        "margem_estol_min": -0.051,
+        "n_min": 0.49,
+        "n_max": 1.32,
+        "phi_max_graus": 25.4,
+        "V_min_m_s": 26.1,
         "delta_medio_min_graus": -1.5,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 322.8,
+        "P_max_kW": 319.8,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3345,20 +3345,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 7.2,
-        "t_perda_maxima_s": 3.6,
-        "t_volta_1m_s": 7.4,
+        "perda_altitude_ate_recuperar_m": 6.1,
+        "t_perda_maxima_s": 3.4,
+        "t_volta_1m_s": 7,
         "alfa_max_graus": 24.7,
         "estolou": true,
-        "tempo_estolado_s": 0.36,
-        "margem_estol_min": 0.106,
-        "n_min": 0.46,
-        "n_max": 1.34,
-        "phi_max_graus": 27,
-        "V_min_m_s": 23.2,
+        "tempo_estolado_s": 0.35,
+        "margem_estol_min": 0.121,
+        "n_min": 0.5,
+        "n_max": 1.33,
+        "phi_max_graus": 24.9,
+        "V_min_m_s": 23.3,
         "delta_medio_min_graus": -3.6,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 335,
+        "P_max_kW": 341.6,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3408,20 +3408,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 18.5,
-        "t_perda_maxima_s": 5,
-        "t_volta_1m_s": 12.6,
+        "perda_altitude_ate_recuperar_m": 35.1,
+        "t_perda_maxima_s": 7.1,
+        "t_volta_1m_s": 19.7,
         "alfa_max_graus": 27.8,
         "estolou": true,
-        "tempo_estolado_s": 0.37,
-        "margem_estol_min": 0.078,
+        "tempo_estolado_s": 0.42,
+        "margem_estol_min": 0.072,
         "n_min": 0.42,
-        "n_max": 1.34,
-        "phi_max_graus": 34.2,
-        "V_min_m_s": 17.2,
-        "delta_medio_min_graus": -7.2,
+        "n_max": 1.37,
+        "phi_max_graus": 34.7,
+        "V_min_m_s": 17.4,
+        "delta_medio_min_graus": -6.9,
         "t_rotores_verticais_s": 2.3,
-        "P_max_kW": 356.1,
+        "P_max_kW": 358.1,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3444,7 +3444,7 @@
         "pouso_emergencia": "não",
         "V_estol_flaps_m_s": 32.1
       },
-      "aprovado": true,
+      "aprovado": false,
       "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
       "graficos": [
         "resultados/diag_bateria_folgada/a16_b_alt_cruzeiro.svg",
@@ -3471,20 +3471,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 6,
-        "t_perda_maxima_s": 3.7,
-        "t_volta_1m_s": 7.6,
+        "perda_altitude_ate_recuperar_m": 5.7,
+        "t_perda_maxima_s": 3.6,
+        "t_volta_1m_s": 7.4,
         "alfa_max_graus": 22.1,
         "estolou": true,
-        "tempo_estolado_s": 0.38,
-        "margem_estol_min": -0.048,
+        "tempo_estolado_s": 0.39,
+        "margem_estol_min": -0.049,
         "n_min": 0.62,
-        "n_max": 1.31,
-        "phi_max_graus": 26.8,
+        "n_max": 1.32,
+        "phi_max_graus": 25.5,
         "V_min_m_s": 6.9,
         "delta_medio_min_graus": -3.1,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 438.1,
+        "P_max_kW": 437.2,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3499,23 +3499,23 @@
             "texto": "Aviso: asa estolada (α = 20.7°)"
           },
           {
-            "t_s": 13.183,
-            "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
+            "t_s": 13.2,
+            "texto": "Transição: lei de pairar assume (V_ar = 22.4 m/s)"
           },
           {
-            "t_s": 36.025,
+            "t_s": 36.042,
             "texto": "Fim da fase transicao_pairar (36.0 s)"
           },
           {
-            "t_s": 36.025,
+            "t_s": 36.042,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 46.025,
+            "t_s": 46.042,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 46.025,
+            "t_s": 46.042,
             "texto": "Missão concluída"
           }
         ]
@@ -3554,23 +3554,23 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 8.6,
-        "t_perda_maxima_s": 4,
-        "t_volta_1m_s": 8.4,
+        "perda_altitude_ate_recuperar_m": 6.6,
+        "t_perda_maxima_s": 3.5,
+        "t_volta_1m_s": 7.3,
         "alfa_max_graus": 23.4,
         "estolou": true,
-        "tempo_estolado_s": 0.44,
-        "margem_estol_min": -0.049,
-        "n_min": 0.51,
-        "n_max": 1.36,
-        "phi_max_graus": 26.7,
-        "V_min_m_s": 7.1,
-        "delta_medio_min_graus": -6.8,
+        "tempo_estolado_s": 0.45,
+        "margem_estol_min": -0.051,
+        "n_min": 0.49,
+        "n_max": 1.32,
+        "phi_max_graus": 25.4,
+        "V_min_m_s": 7.2,
+        "delta_medio_min_graus": -2.4,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 478.3,
+        "P_max_kW": 435.3,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
-        "altitude_final_rel_m": 0.2,
+        "altitude_final_rel_m": 0,
         "fase_final": "concluido",
         "eventos": [
           {
@@ -3582,23 +3582,23 @@
             "texto": "Aviso: asa estolada (α = 21.6°)"
           },
           {
-            "t_s": 12.612,
-            "texto": "Transição: lei de pairar assume (V_ar = 22.4 m/s)"
+            "t_s": 12.625,
+            "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
           },
           {
-            "t_s": 35.65,
-            "texto": "Fim da fase transicao_pairar (35.7 s)"
+            "t_s": 35.417,
+            "texto": "Fim da fase transicao_pairar (35.4 s)"
           },
           {
-            "t_s": 35.65,
+            "t_s": 35.417,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 45.65,
+            "t_s": 45.417,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 45.65,
+            "t_s": 45.417,
             "texto": "Missão concluída"
           }
         ]
@@ -3637,23 +3637,23 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 7.2,
-        "t_perda_maxima_s": 3.6,
-        "t_volta_1m_s": 7.5,
+        "perda_altitude_ate_recuperar_m": 6.1,
+        "t_perda_maxima_s": 3.4,
+        "t_volta_1m_s": 7,
         "alfa_max_graus": 24.7,
         "estolou": true,
         "tempo_estolado_s": 0.36,
-        "margem_estol_min": 0.106,
-        "n_min": 0.46,
-        "n_max": 1.34,
-        "phi_max_graus": 27,
-        "V_min_m_s": 6.9,
+        "margem_estol_min": 0.121,
+        "n_min": 0.5,
+        "n_max": 1.33,
+        "phi_max_graus": 25,
+        "V_min_m_s": 7.5,
         "delta_medio_min_graus": -2.9,
         "t_rotores_verticais_s": 2.1,
-        "P_max_kW": 472,
+        "P_max_kW": 434.3,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
-        "altitude_final_rel_m": 0.1,
+        "altitude_final_rel_m": 0,
         "fase_final": "concluido",
         "eventos": [
           {
@@ -3665,23 +3665,23 @@
             "texto": "Aviso: asa estolada (α = 22.6°)"
           },
           {
-            "t_s": 12.292,
-            "texto": "Transição: lei de pairar assume (V_ar = 22.5 m/s)"
+            "t_s": 12.504,
+            "texto": "Transição: lei de pairar assume (V_ar = 22.4 m/s)"
           },
           {
-            "t_s": 36.071,
-            "texto": "Fim da fase transicao_pairar (36.1 s)"
+            "t_s": 34.508,
+            "texto": "Fim da fase transicao_pairar (34.5 s)"
           },
           {
-            "t_s": 36.071,
+            "t_s": 34.508,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 46.071,
+            "t_s": 44.508,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 46.071,
+            "t_s": 44.508,
             "texto": "Missão concluída"
           }
         ]
@@ -3720,20 +3720,20 @@
         "massa_kg": 1200
       },
       "medido": {
-        "perda_altitude_ate_recuperar_m": 18.9,
-        "t_perda_maxima_s": 5,
-        "t_volta_1m_s": 12.2,
+        "perda_altitude_ate_recuperar_m": 37.1,
+        "t_perda_maxima_s": 7.4,
+        "t_volta_1m_s": 21.6,
         "alfa_max_graus": 27.8,
         "estolou": true,
-        "tempo_estolado_s": 0.37,
-        "margem_estol_min": 0.076,
+        "tempo_estolado_s": 0.46,
+        "margem_estol_min": 0.08,
         "n_min": 0.42,
-        "n_max": 1.33,
-        "phi_max_graus": 34.2,
+        "n_max": 1.37,
+        "phi_max_graus": 34.7,
         "V_min_m_s": 7.6,
-        "delta_medio_min_graus": 0,
+        "delta_medio_min_graus": -9.1,
         "t_rotores_verticais_s": 2.3,
-        "P_max_kW": 446.3,
+        "P_max_kW": 466.1,
         "tempo_bateria_limitada_s": 0,
         "pouso_emergencia_iniciado_s": null,
         "altitude_final_rel_m": 0,
@@ -3748,23 +3748,23 @@
             "texto": "Aviso: asa estolada (α = 24.8°)"
           },
           {
-            "t_s": 11.5,
+            "t_s": 13.204,
             "texto": "Transição: lei de pairar assume (V_ar = 22.4 m/s)"
           },
           {
-            "t_s": 31.012,
-            "texto": "Fim da fase transicao_pairar (31.0 s)"
+            "t_s": 32.346,
+            "texto": "Fim da fase transicao_pairar (32.3 s)"
           },
           {
-            "t_s": 31.012,
+            "t_s": 32.346,
             "texto": "Início da fase 2/2: pairar"
           },
           {
-            "t_s": 41.013,
+            "t_s": 42.346,
             "texto": "Fim da fase pairar (10.0 s)"
           },
           {
-            "t_s": 41.013,
+            "t_s": 42.346,
             "texto": "Missão concluída"
           }
         ]
@@ -3776,7 +3776,7 @@
         "pouso_emergencia": "não",
         "V_estol_flaps_m_s": 32.1
       },
-      "aprovado": true,
+      "aprovado": false,
       "criterio": "perda de altitude ≤ 30 m E 0 ≤ n ≤ 2.5 E (cruzeiro: volta a ±1 m da altitude inicial em ≤ 20 s) E sem dano E sem abortar para pouso de emergência (hipótese do agente 16)",
       "graficos": [
         "resultados/diag_bateria_folgada/a16_b_alt_transicao_pairar.svg",

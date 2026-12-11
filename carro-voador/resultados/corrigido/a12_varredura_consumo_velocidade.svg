@@ -3,20 +3,12 @@
 <text x="64" y="22" fill="#191919" font-size="14" font-weight="600">Cruzeiro: consumo × velocidade (corrigido, vento calmo)</text>
 <line x1="64" x2="610" y1="312" y2="312" stroke="#e6e6e6" stroke-width="1"/>
 <text x="58" y="316" text-anchor="end" fill="#666666">0</text>
-<line x1="64" x2="610" y1="278" y2="278" stroke="#e6e6e6" stroke-width="1"/>
-<text x="58" y="282" text-anchor="end" fill="#666666">100</text>
 <line x1="64" x2="610" y1="244" y2="244" stroke="#e6e6e6" stroke-width="1"/>
 <text x="58" y="248" text-anchor="end" fill="#666666">200</text>
-<line x1="64" x2="610" y1="210" y2="210" stroke="#e6e6e6" stroke-width="1"/>
-<text x="58" y="214" text-anchor="end" fill="#666666">300</text>
 <line x1="64" x2="610" y1="176" y2="176" stroke="#e6e6e6" stroke-width="1"/>
 <text x="58" y="180" text-anchor="end" fill="#666666">400</text>
-<line x1="64" x2="610" y1="142" y2="142" stroke="#e6e6e6" stroke-width="1"/>
-<text x="58" y="146" text-anchor="end" fill="#666666">500</text>
 <line x1="64" x2="610" y1="108" y2="108" stroke="#e6e6e6" stroke-width="1"/>
 <text x="58" y="112" text-anchor="end" fill="#666666">600</text>
-<line x1="64" x2="610" y1="74" y2="74" stroke="#e6e6e6" stroke-width="1"/>
-<text x="58" y="78" text-anchor="end" fill="#666666">700</text>
 <line x1="64" x2="610" y1="40" y2="40" stroke="#e6e6e6" stroke-width="1"/>
 <text x="58" y="44" text-anchor="end" fill="#666666">800</text>
 <line x1="64" x2="64" y1="312" y2="316" stroke="#9c9c9c"/>
@@ -34,7 +26,7 @@
 <line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
 <text x="337" y="352" text-anchor="middle" fill="#666666">V_ar (m/s)</text>
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">consumo em regime (Wh/km)</text>
-<line x1="64" x2="610" y1="100.06666666666666" y2="100.06666666666666" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="606" y="95.06666666666666" text-anchor="end" fill="#191919">ref. 400 Wh/km</text>
-<path d="M64.0 73.5L173.2 115.6L282.4 111.5L391.6 99.6L513.9 79.0L610.0 58.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="64" x2="610" y1="97.80000000000001" y2="97.80000000000001" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="92.80000000000001" text-anchor="end" fill="#191919">ref. 400 Wh/km</text>
+<path d="M64.0 64.3L173.2 111.0L282.4 108.3L391.6 97.2L513.9 77.0L610.0 56.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

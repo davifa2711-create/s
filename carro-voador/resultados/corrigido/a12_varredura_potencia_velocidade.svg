@@ -26,7 +26,7 @@
 <line x1="64" x2="610" y1="312" y2="312" stroke="#9c9c9c"/>
 <text x="337" y="352" text-anchor="middle" fill="#666666">V_ar (m/s)</text>
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">P elétrica em regime (kW)</text>
-<line x1="64" x2="610" y1="159.45832000000001" y2="159.45832000000001" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="606" y="154.45832000000001" text-anchor="end" fill="#191919">ref. 80 kW a 55,6 m/s</text>
-<path d="M64.0 191.8L173.2 198.9L282.4 182.1L391.6 159.1L513.9 125.4L610.0 93.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="64" x2="610" y1="157.7896" y2="157.7896" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="606" y="152.7896" text-anchor="end" fill="#191919">ref. 80 kW a 55,6 m/s</text>
+<path d="M64.0 187.2L173.2 196.2L282.4 180.0L391.6 157.3L513.9 123.8L610.0 91.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

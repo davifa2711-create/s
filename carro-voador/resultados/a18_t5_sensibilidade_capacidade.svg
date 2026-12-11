@@ -32,10 +32,10 @@
 <text transform="translate(16 176) rotate(-90)" text-anchor="middle" fill="#666666">reserva [% da missão] / tempo limitado [s]</text>
 <line x1="64" x2="610" y1="284.8" y2="284.8" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="606" y="279.8" text-anchor="end" fill="#191919">reserva 20 %</text>
-<path d="M64.0 312.0L103.0 312.0L142.0 312.0L181.0 312.0L220.0 302.5L259.0 289.8L298.0 277.2L337.0 264.7L376.0 252.1L415.0 239.6L454.0 227.1L493.0 214.6L532.0 202.1L571.0 189.6L610.0 177.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0 312.0L103.0 312.0L142.0 312.0L181.0 309.2L220.0 297.8L259.0 284.8L298.0 271.8L337.0 258.9L376.0 245.9L415.0 233.0L454.0 220.1L493.0 207.2L532.0 194.3L571.0 181.4L610.0 168.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M64.0 67.2L103.0 67.2L142.0 67.2L181.0 189.6L220.0 312.0L259.0 312.0L298.0 312.0L337.0 312.0L376.0 312.0L415.0 312.0L454.0 312.0L493.0 312.0L532.0 312.0L571.0 312.0L610.0 312.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="618" x2="632" y1="177.07890307909452" y2="177.07890307909452" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
-<text x="636" y="181.07890307909452" fill="#191919">reserva restante [%]</text>
+<line x1="618" x2="632" y1="168.55948341226062" y2="168.55948341226062" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="636" y="172.55948341226062" fill="#191919">reserva restante [%]</text>
 <line x1="618" x2="632" y1="312" y2="312" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
 <text x="636" y="316" fill="#191919">tempo limitado [s]</text>
 </svg>

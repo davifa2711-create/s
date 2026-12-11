@@ -3,7 +3,7 @@
   "semente": 20261211,
   "versao_projeto": "corrigido",
   "rotulo_versao": "projeto_corrigido.json (agente 23)",
-  "data": "2026-12-11T19:01:33.004Z",
+  "data": "2026-12-11T19:19:18.309Z",
   "ventos": [
     "calmo",
     "lateral 5 m/s + turbulência leve",
@@ -30,29 +30,29 @@
       "medido": {
         "pairou_60s": true,
         "fase_final": "concluido",
-        "altitude_max_m": 10.24,
-        "tempo_decolar_s": 6.2,
-        "P_total_media_decolar_kW": 335.7,
-        "tempo_limitada_decolar_s": 0.3,
-        "P_rotores_media_kW": 336.2,
-        "P_total_carro_media_kW": 337.7,
-        "P_bateria_fornecida_media_kW": 337.7,
-        "P_total_pico_kW": 352.1,
-        "P_por_motor_max_kW": 87.7,
+        "altitude_max_m": 10.26,
+        "tempo_decolar_s": 6.1,
+        "P_total_media_decolar_kW": 344.4,
+        "tempo_limitada_decolar_s": 0,
+        "P_rotores_media_kW": 345,
+        "P_total_carro_media_kW": 346.5,
+        "P_bateria_fornecida_media_kW": 346.5,
+        "P_total_pico_kW": 361.4,
+        "P_por_motor_max_kW": 90,
         "desvio_P_rotores_vs_ref_pct": 0,
         "potencia_conforme_ref_10pct": true,
         "erro_horizontal_max_m": 0,
         "erro_horizontal_rms_m": 0,
-        "erro_altitude_max_m": 0.14,
+        "erro_altitude_max_m": 0.17,
         "erro_altitude_rms_m": 0.02,
-        "C_media": 5.87,
-        "C_max_obs": 6.05,
+        "C_media": 5.91,
+        "C_max_obs": 6.1,
         "T_bateria_inicio_C": 25.12,
-        "T_bateria_fim_C": 26.66,
-        "T_bateria_max_C": 26.66,
+        "T_bateria_fim_C": 26.69,
+        "T_bateria_max_C": 26.69,
         "tempo_bateria_limitada_s": 0,
         "tempo_rotor_saturado_s": 0,
-        "energia_pairar_kWh": 5.628,
+        "energia_pairar_kWh": 5.774,
         "v_toque_m_s": 0.312,
         "dano": false,
         "energia_fases": {
@@ -63,45 +63,45 @@
             "P_pico_kW": 1.5
           },
           "decolar": {
-            "energia_kWh": 0.574,
-            "tempo_s": 6.2,
-            "P_media_kW": 335.7,
-            "P_pico_kW": 462.3
+            "energia_kWh": 0.588,
+            "tempo_s": 6.1,
+            "P_media_kW": 344.4,
+            "P_pico_kW": 469.2
           },
           "pairar": {
-            "energia_kWh": 5.628,
+            "energia_kWh": 5.774,
             "tempo_s": 60,
-            "P_media_kW": 337.7,
-            "P_pico_kW": 352.1
+            "P_media_kW": 346.5,
+            "P_pico_kW": 361.4
           },
           "pousar": {
-            "energia_kWh": 1.012,
-            "tempo_s": 12.7,
-            "P_media_kW": 285.8,
-            "P_pico_kW": 358.7
+            "energia_kWh": 1.053,
+            "tempo_s": 13.1,
+            "P_media_kW": 290,
+            "P_pico_kW": 368
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.3,
-            "P_pico_kW": 6.3
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
           }
         },
         "eventos": [
           "0.0 s: Início da fase 1/4: desdobrar",
           "6.0 s: Fim da fase desdobrar (6.0 s)",
           "6.0 s: Início da fase 2/4: decolar",
-          "12.2 s: Fim da fase decolar (6.2 s)",
-          "12.2 s: Início da fase 3/4: pairar",
-          "72.2 s: Fim da fase pairar (60.0 s)",
-          "72.2 s: Início da fase 4/4: pousar",
+          "12.1 s: Fim da fase decolar (6.1 s)",
+          "12.1 s: Início da fase 3/4: pairar",
+          "72.1 s: Fim da fase pairar (60.0 s)",
+          "72.1 s: Início da fase 4/4: pousar",
           "82.7 s: Toque no solo: v = 0.31 m/s",
-          "84.9 s: Fim da fase pousar (12.7 s)",
-          "84.9 s: Missão concluída"
+          "85.2 s: Fim da fase pousar (13.1 s)",
+          "85.2 s: Missão concluída"
         ]
       },
       "esperado": {
-        "P_eletrica_pairar_kW": 336.1,
+        "P_eletrica_pairar_kW": 344.9,
         "fonte": "projeto.referencia.P_eletrica_pairar_W (teoria do momento, FM 0,70, η 0,90; sem auxiliares nem carga da esteira)",
         "erro_horizontal_max_m": "≤ 2",
         "erro_altitude_max_m": "≤ 1,0",
@@ -115,7 +115,7 @@
         "resultados/corrigido/a11_t1_potencia_motor.svg",
         "resultados/corrigido/a11_t1_potencia_total.svg"
       ],
-      "observacoes": "Potência dos rotores 336.2 kW = 0 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
+      "observacoes": "Potência dos rotores 345 kW = 0 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
     },
     {
       "id": "1.2",
@@ -138,29 +138,29 @@
         "pairou_60s": true,
         "fase_final": "concluido",
         "altitude_max_m": 10.26,
-        "tempo_decolar_s": 6.2,
-        "P_total_media_decolar_kW": 332.2,
-        "tempo_limitada_decolar_s": 0.2,
-        "P_rotores_media_kW": 330.2,
-        "P_total_carro_media_kW": 331.7,
-        "P_bateria_fornecida_media_kW": 331.7,
-        "P_total_pico_kW": 357.7,
-        "P_por_motor_max_kW": 97.5,
-        "desvio_P_rotores_vs_ref_pct": -1.8,
+        "tempo_decolar_s": 6.1,
+        "P_total_media_decolar_kW": 340.8,
+        "tempo_limitada_decolar_s": 0,
+        "P_rotores_media_kW": 339,
+        "P_total_carro_media_kW": 340.5,
+        "P_bateria_fornecida_media_kW": 340.5,
+        "P_total_pico_kW": 367,
+        "P_por_motor_max_kW": 99.8,
+        "desvio_P_rotores_vs_ref_pct": -1.7,
         "potencia_conforme_ref_10pct": true,
         "erro_horizontal_max_m": 0.04,
         "erro_horizontal_rms_m": 0.02,
-        "erro_altitude_max_m": 0.16,
+        "erro_altitude_max_m": 0.17,
         "erro_altitude_rms_m": 0.02,
-        "C_media": 5.76,
-        "C_max_obs": 6.15,
-        "T_bateria_inicio_C": 25.11,
-        "T_bateria_fim_C": 26.58,
-        "T_bateria_max_C": 26.58,
+        "C_media": 5.81,
+        "C_max_obs": 6.2,
+        "T_bateria_inicio_C": 25.12,
+        "T_bateria_fim_C": 26.62,
+        "T_bateria_max_C": 26.62,
         "tempo_bateria_limitada_s": 0,
         "tempo_rotor_saturado_s": 0,
-        "energia_pairar_kWh": 5.529,
-        "v_toque_m_s": 0.309,
+        "energia_pairar_kWh": 5.674,
+        "v_toque_m_s": 0.31,
         "dano": false,
         "energia_fases": {
           "desdobrar": {
@@ -170,28 +170,28 @@
             "P_pico_kW": 1.5
           },
           "decolar": {
-            "energia_kWh": 0.567,
+            "energia_kWh": 0.582,
             "tempo_s": 6.1,
-            "P_media_kW": 332.2,
-            "P_pico_kW": 462.3
+            "P_media_kW": 340.8,
+            "P_pico_kW": 470.3
           },
           "pairar": {
-            "energia_kWh": 5.529,
+            "energia_kWh": 5.674,
             "tempo_s": 60,
-            "P_media_kW": 331.7,
-            "P_pico_kW": 357.7
+            "P_media_kW": 340.5,
+            "P_pico_kW": 367
           },
           "pousar": {
-            "energia_kWh": 0.971,
-            "tempo_s": 12.8,
-            "P_media_kW": 273.7,
-            "P_pico_kW": 349.4
+            "energia_kWh": 1.012,
+            "tempo_s": 13.1,
+            "P_media_kW": 278,
+            "P_pico_kW": 358.6
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.4,
-            "P_pico_kW": 6.4
+            "P_media_kW": 6.5,
+            "P_pico_kW": 6.5
           }
         },
         "eventos": [
@@ -203,12 +203,12 @@
           "72.1 s: Fim da fase pairar (60.0 s)",
           "72.1 s: Início da fase 4/4: pousar",
           "82.7 s: Toque no solo: v = 0.31 m/s",
-          "84.9 s: Fim da fase pousar (12.8 s)",
-          "84.9 s: Missão concluída"
+          "85.2 s: Fim da fase pousar (13.1 s)",
+          "85.2 s: Missão concluída"
         ]
       },
       "esperado": {
-        "P_eletrica_pairar_kW": 336.1,
+        "P_eletrica_pairar_kW": 344.9,
         "fonte": "projeto.referencia.P_eletrica_pairar_W (teoria do momento, FM 0,70, η 0,90; sem auxiliares nem carga da esteira)",
         "erro_horizontal_max_m": "≤ 5",
         "erro_altitude_max_m": "≤ 1,0",
@@ -222,7 +222,7 @@
         "resultados/corrigido/a11_t1_potencia_motor.svg",
         "resultados/corrigido/a11_t1_potencia_total.svg"
       ],
-      "observacoes": "Potência dos rotores 330.2 kW = -1.8 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
+      "observacoes": "Potência dos rotores 339 kW = -1.7 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
     },
     {
       "id": "1.3",
@@ -246,28 +246,28 @@
         "fase_final": "concluido",
         "altitude_max_m": 10.26,
         "tempo_decolar_s": 6.1,
-        "P_total_media_decolar_kW": 330.2,
-        "tempo_limitada_decolar_s": 0,
-        "P_rotores_media_kW": 327.4,
-        "P_total_carro_media_kW": 328.9,
-        "P_bateria_fornecida_media_kW": 328.9,
-        "P_total_pico_kW": 378.3,
-        "P_por_motor_max_kW": 118.4,
-        "desvio_P_rotores_vs_ref_pct": -2.6,
+        "P_total_media_decolar_kW": 338.6,
+        "tempo_limitada_decolar_s": 0.1,
+        "P_rotores_media_kW": 336.6,
+        "P_total_carro_media_kW": 338.1,
+        "P_bateria_fornecida_media_kW": 338.1,
+        "P_total_pico_kW": 387.8,
+        "P_por_motor_max_kW": 123.9,
+        "desvio_P_rotores_vs_ref_pct": -2.4,
         "potencia_conforme_ref_10pct": true,
         "erro_horizontal_max_m": 0.21,
-        "erro_horizontal_rms_m": 0.09,
-        "erro_altitude_max_m": 0.16,
+        "erro_horizontal_rms_m": 0.08,
+        "erro_altitude_max_m": 0.15,
         "erro_altitude_rms_m": 0.02,
-        "C_media": 5.71,
-        "C_max_obs": 6.52,
+        "C_media": 5.77,
+        "C_max_obs": 6.56,
         "T_bateria_inicio_C": 25.11,
-        "T_bateria_fim_C": 26.55,
-        "T_bateria_max_C": 26.55,
+        "T_bateria_fim_C": 26.59,
+        "T_bateria_max_C": 26.59,
         "tempo_bateria_limitada_s": 0,
         "tempo_rotor_saturado_s": 0,
-        "energia_pairar_kWh": 5.482,
-        "v_toque_m_s": 0.27,
+        "energia_pairar_kWh": 5.634,
+        "v_toque_m_s": 0.271,
         "dano": false,
         "energia_fases": {
           "desdobrar": {
@@ -277,28 +277,28 @@
             "P_pico_kW": 1.5
           },
           "decolar": {
-            "energia_kWh": 0.563,
+            "energia_kWh": 0.578,
             "tempo_s": 6.1,
-            "P_media_kW": 330.2,
-            "P_pico_kW": 461.4
+            "P_media_kW": 338.6,
+            "P_pico_kW": 467.1
           },
           "pairar": {
-            "energia_kWh": 5.482,
+            "energia_kWh": 5.634,
             "tempo_s": 60,
-            "P_media_kW": 328.9,
-            "P_pico_kW": 378.3
+            "P_media_kW": 338.1,
+            "P_pico_kW": 387.8
           },
           "pousar": {
-            "energia_kWh": 0.974,
-            "tempo_s": 13,
-            "P_media_kW": 270,
-            "P_pico_kW": 359.5
+            "energia_kWh": 1.018,
+            "tempo_s": 13.3,
+            "P_media_kW": 274.5,
+            "P_pico_kW": 370.3
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.5,
-            "P_pico_kW": 6.5
+            "P_media_kW": 6.6,
+            "P_pico_kW": 6.6
           }
         },
         "eventos": [
@@ -310,12 +310,12 @@
           "72.1 s: Fim da fase pairar (60.0 s)",
           "72.1 s: Início da fase 4/4: pousar",
           "82.9 s: Toque no solo: v = 0.27 m/s",
-          "85.1 s: Fim da fase pousar (13.0 s)",
-          "85.1 s: Missão concluída"
+          "85.5 s: Fim da fase pousar (13.3 s)",
+          "85.5 s: Missão concluída"
         ]
       },
       "esperado": {
-        "P_eletrica_pairar_kW": 336.1,
+        "P_eletrica_pairar_kW": 344.9,
         "fonte": "projeto.referencia.P_eletrica_pairar_W (teoria do momento, FM 0,70, η 0,90; sem auxiliares nem carga da esteira)",
         "erro_horizontal_max_m": "≤ 5",
         "erro_altitude_max_m": "≤ 1,0",
@@ -329,7 +329,7 @@
         "resultados/corrigido/a11_t1_potencia_motor.svg",
         "resultados/corrigido/a11_t1_potencia_total.svg"
       ],
-      "observacoes": "Potência dos rotores 327.4 kW = -2.6 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
+      "observacoes": "Potência dos rotores 336.6 kW = -2.4 % da referência (a referência não inclui a carga da esteira sobre a carroceria nem o controle)."
     },
     {
       "id": "2.1",
@@ -354,23 +354,23 @@
         "sobressinal_m": 0.15,
         "tempo_subida_ate_99m_s": 33.1,
         "tempo_fase_decolar_s": 35.2,
-        "tempo_fase_pousar_s": 70.7,
-        "tempo_total_s": 116.9,
-        "vz_subida_max_m_s": 3.7,
+        "tempo_fase_pousar_s": 71,
+        "tempo_total_s": 117.2,
+        "vz_subida_max_m_s": 4,
         "vz_descida_max_m_s": 1.63,
-        "P_pico_demanda_kW": 462.3,
-        "P_pico_bateria_kW": 462.3,
-        "C_max_obs": 8,
-        "T_bateria_max_C": 27.9,
-        "tempo_bateria_limitada_s": 0.88,
+        "P_pico_demanda_kW": 469.2,
+        "P_pico_bateria_kW": 469.2,
+        "C_max_obs": 7.97,
+        "T_bateria_max_C": 27.96,
+        "tempo_bateria_limitada_s": 0,
         "v_toque_m_s": 0.287,
-        "v_impacto_max_sim_m_s": 0.292,
+        "v_impacto_max_sim_m_s": 0.29,
         "dano": false,
         "pousou": true,
         "atitude_max_abaixo_3m_graus": 0.1,
-        "energia_subida_kWh": 3.489,
-        "energia_descida_kWh": 6.502,
-        "energia_total_kWh": 10.469,
+        "energia_subida_kWh": 3.578,
+        "energia_descida_kWh": 6.687,
+        "energia_total_kWh": 10.755,
         "fase_final": "concluido",
         "energia_fases": {
           "desdobrar": {
@@ -380,28 +380,28 @@
             "P_pico_kW": 1.5
           },
           "decolar": {
-            "energia_kWh": 3.489,
+            "energia_kWh": 3.578,
             "tempo_s": 35.2,
-            "P_media_kW": 356.8,
-            "P_pico_kW": 462.3
+            "P_media_kW": 365.9,
+            "P_pico_kW": 469.2
           },
           "pairar": {
-            "energia_kWh": 0.475,
+            "energia_kWh": 0.488,
             "tempo_s": 5,
-            "P_media_kW": 342.3,
-            "P_pico_kW": 353.4
+            "P_media_kW": 351.2,
+            "P_pico_kW": 362.6
           },
           "pousar": {
-            "energia_kWh": 6.502,
-            "tempo_s": 70.7,
-            "P_media_kW": 331.2,
-            "P_pico_kW": 365.5
+            "energia_kWh": 6.687,
+            "tempo_s": 71,
+            "P_media_kW": 339,
+            "P_pico_kW": 375
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.3,
-            "P_pico_kW": 6.3
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
           }
         },
         "eventos": [
@@ -413,8 +413,8 @@
           "46.2 s: Fim da fase pairar (5.0 s)",
           "46.2 s: Início da fase 4/4: pousar",
           "114.7 s: Toque no solo: v = 0.29 m/s",
-          "116.9 s: Fim da fase pousar (70.7 s)",
-          "116.9 s: Missão concluída"
+          "117.2 s: Fim da fase pousar (71.0 s)",
+          "117.2 s: Missão concluída"
         ]
       },
       "esperado": {
@@ -454,23 +454,23 @@
         "sobressinal_m": 0.17,
         "tempo_subida_ate_99m_s": 33.1,
         "tempo_fase_decolar_s": 35.2,
-        "tempo_fase_pousar_s": 70.7,
-        "tempo_total_s": 116.9,
-        "vz_subida_max_m_s": 3.76,
+        "tempo_fase_pousar_s": 71,
+        "tempo_total_s": 117.2,
+        "vz_subida_max_m_s": 3.95,
         "vz_descida_max_m_s": 1.62,
-        "P_pico_demanda_kW": 462.3,
-        "P_pico_bateria_kW": 462.3,
+        "P_pico_demanda_kW": 470.6,
+        "P_pico_bateria_kW": 470.6,
         "C_max_obs": 8,
-        "T_bateria_max_C": 27.63,
-        "tempo_bateria_limitada_s": 0.76,
+        "T_bateria_max_C": 27.69,
+        "tempo_bateria_limitada_s": 0.09,
         "v_toque_m_s": 0.287,
-        "v_impacto_max_sim_m_s": 0.293,
+        "v_impacto_max_sim_m_s": 0.291,
         "dano": false,
         "pousou": true,
         "atitude_max_abaixo_3m_graus": 0.2,
-        "energia_subida_kWh": 3.503,
-        "energia_descida_kWh": 6.118,
-        "energia_total_kWh": 10.085,
+        "energia_subida_kWh": 3.592,
+        "energia_descida_kWh": 6.297,
+        "energia_total_kWh": 10.366,
         "fase_final": "concluido",
         "energia_fases": {
           "desdobrar": {
@@ -480,28 +480,28 @@
             "P_pico_kW": 1.5
           },
           "decolar": {
-            "energia_kWh": 3.503,
+            "energia_kWh": 3.592,
             "tempo_s": 35.2,
-            "P_media_kW": 358.3,
-            "P_pico_kW": 462.3
+            "P_media_kW": 367.4,
+            "P_pico_kW": 470.6
           },
           "pairar": {
-            "energia_kWh": 0.462,
+            "energia_kWh": 0.474,
             "tempo_s": 5,
-            "P_media_kW": 332.8,
-            "P_pico_kW": 345
+            "P_media_kW": 341.6,
+            "P_pico_kW": 354.1
           },
           "pousar": {
-            "energia_kWh": 6.118,
-            "tempo_s": 70.7,
-            "P_media_kW": 311.5,
-            "P_pico_kW": 358.4
+            "energia_kWh": 6.297,
+            "tempo_s": 71,
+            "P_media_kW": 319.1,
+            "P_pico_kW": 367.7
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.3,
-            "P_pico_kW": 6.3
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
           }
         },
         "eventos": [
@@ -513,8 +513,8 @@
           "46.2 s: Fim da fase pairar (5.0 s)",
           "46.2 s: Início da fase 4/4: pousar",
           "114.7 s: Toque no solo: v = 0.29 m/s",
-          "116.9 s: Fim da fase pousar (70.7 s)",
-          "116.9 s: Missão concluída"
+          "117.2 s: Fim da fase pousar (71.0 s)",
+          "117.2 s: Missão concluída"
         ]
       },
       "esperado": {
@@ -554,23 +554,23 @@
         "sobressinal_m": 0.19,
         "tempo_subida_ate_99m_s": 33.1,
         "tempo_fase_decolar_s": 35.2,
-        "tempo_fase_pousar_s": 70.8,
-        "tempo_total_s": 117,
-        "vz_subida_max_m_s": 3.85,
+        "tempo_fase_pousar_s": 71.1,
+        "tempo_total_s": 117.3,
+        "vz_subida_max_m_s": 3.92,
         "vz_descida_max_m_s": 1.62,
-        "P_pico_demanda_kW": 462.2,
-        "P_pico_bateria_kW": 462.2,
+        "P_pico_demanda_kW": 470.6,
+        "P_pico_bateria_kW": 470.6,
         "C_max_obs": 8,
-        "T_bateria_max_C": 27.58,
-        "tempo_bateria_limitada_s": 0.49,
+        "T_bateria_max_C": 27.65,
+        "tempo_bateria_limitada_s": 0.22,
         "v_toque_m_s": 0.287,
-        "v_impacto_max_sim_m_s": 0.295,
+        "v_impacto_max_sim_m_s": 0.292,
         "dano": false,
         "pousou": true,
         "atitude_max_abaixo_3m_graus": 0.8,
-        "energia_subida_kWh": 3.569,
-        "energia_descida_kWh": 5.986,
-        "energia_total_kWh": 10.006,
+        "energia_subida_kWh": 3.663,
+        "energia_descida_kWh": 6.172,
+        "energia_total_kWh": 10.299,
         "fase_final": "concluido",
         "energia_fases": {
           "desdobrar": {
@@ -580,28 +580,28 @@
             "P_pico_kW": 1.5
           },
           "decolar": {
-            "energia_kWh": 3.569,
+            "energia_kWh": 3.663,
             "tempo_s": 35.2,
-            "P_media_kW": 365.1,
-            "P_pico_kW": 462.2
+            "P_media_kW": 374.7,
+            "P_pico_kW": 470.6
           },
           "pairar": {
-            "energia_kWh": 0.448,
+            "energia_kWh": 0.461,
             "tempo_s": 5,
-            "P_media_kW": 322.6,
-            "P_pico_kW": 336.2
+            "P_media_kW": 332.1,
+            "P_pico_kW": 346.5
           },
           "pousar": {
-            "energia_kWh": 5.986,
-            "tempo_s": 70.8,
-            "P_media_kW": 304.3,
-            "P_pico_kW": 364.9
+            "energia_kWh": 6.172,
+            "tempo_s": 71.1,
+            "P_media_kW": 312.3,
+            "P_pico_kW": 374.2
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.4,
-            "P_pico_kW": 6.4
+            "P_media_kW": 6.5,
+            "P_pico_kW": 6.5
           }
         },
         "eventos": [
@@ -613,8 +613,8 @@
           "46.2 s: Fim da fase pairar (5.0 s)",
           "46.2 s: Início da fase 4/4: pousar",
           "114.8 s: Toque no solo: v = 0.29 m/s",
-          "117.0 s: Fim da fase pousar (70.8 s)",
-          "117.0 s: Missão concluída"
+          "117.3 s: Fim da fase pousar (71.1 s)",
+          "117.3 s: Missão concluída"
         ]
       },
       "esperado": {
@@ -650,66 +650,66 @@
       },
       "medido": {
         "pouso": "vertical",
-        "tempo_desaceleracao_s": 50.6,
-        "distancia_desaceleracao_m": 1481,
-        "tempo_ate_lei_pairar_s": 31.9,
+        "tempo_desaceleracao_s": 49.9,
+        "distancia_desaceleracao_m": 1482,
+        "tempo_ate_lei_pairar_s": 31.8,
         "perda_altitude_max_m": 1.59,
         "ganho_altitude_max_m": 0.13,
         "perda_altitude_metrica_piloto_m": 1.59,
-        "alfa_max_graus": 9.8,
+        "alfa_max_graus": 8.6,
         "tempo_estolado_s": 0,
-        "theta_max_graus": 19.2,
-        "theta_min_graus": -9.7,
+        "theta_max_graus": 12.9,
+        "theta_min_graus": -0.5,
         "tempo_bateria_limitada_na_transicao_s": 0,
-        "tempo_pouso_vertical_s": 111.7,
+        "tempo_pouso_vertical_s": 112,
         "tempo_pouso_corrido_s": null,
         "distancia_pouso_corrido_m": null,
         "v_toque_m_s": 0.287,
-        "v_impacto_max_sim_m_s": 0.292,
+        "v_impacto_max_sim_m_s": 0.29,
         "dano": false,
         "atitude_max_abaixo_3m_graus": 0.1,
-        "P_pico_demanda_kW": 365.5,
-        "C_max_obs": 6.65,
-        "T_bateria_max_C": 27.92,
-        "energia_total_kWh": 12.8,
-        "tempo_total_s": 180.3,
+        "P_pico_demanda_kW": 375,
+        "C_max_obs": 6.7,
+        "T_bateria_max_C": 27.96,
+        "energia_total_kWh": 13.074,
+        "tempo_total_s": 179.9,
         "fase_final": "concluido",
         "energia_fases": {
           "cruzeiro": {
-            "energia_kWh": 0.686,
+            "energia_kWh": 0.693,
             "tempo_s": 18,
-            "P_media_kW": 137.3,
-            "P_pico_kW": 150.9
+            "P_media_kW": 138.6,
+            "P_pico_kW": 152.6
           },
           "transicao_pairar": {
-            "energia_kWh": 1.713,
-            "tempo_s": 50.6,
-            "P_media_kW": 121.9,
-            "P_pico_kW": 356.9
+            "energia_kWh": 1.696,
+            "tempo_s": 49.9,
+            "P_media_kW": 122.3,
+            "P_pico_kW": 356
           },
           "pousar": {
-            "energia_kWh": 10.401,
-            "tempo_s": 111.7,
-            "P_media_kW": 335.2,
-            "P_pico_kW": 365.5
+            "energia_kWh": 10.685,
+            "tempo_s": 112,
+            "P_media_kW": 343.4,
+            "P_pico_kW": 375
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.3,
-            "P_pico_kW": 6.3
+            "P_media_kW": 6.4,
+            "P_pico_kW": 6.4
           }
         },
         "eventos": [
           "0.0 s: Início da fase 1/3: cruzeiro",
           "18.0 s: Fim da fase cruzeiro (18.0 s)",
           "18.0 s: Início da fase 2/3: transicao_pairar",
-          "49.9 s: Transição: lei de pairar assume (V_ar = 23.1 m/s)",
-          "68.6 s: Fim da fase transicao_pairar (50.6 s)",
-          "68.6 s: Início da fase 3/3: pousar",
-          "178.1 s: Toque no solo: v = 0.29 m/s",
-          "180.3 s: Fim da fase pousar (111.7 s)",
-          "180.3 s: Missão concluída"
+          "49.8 s: Transição: lei de pairar assume (V_ar = 23.3 m/s)",
+          "67.9 s: Fim da fase transicao_pairar (49.9 s)",
+          "67.9 s: Início da fase 3/3: pousar",
+          "177.4 s: Toque no solo: v = 0.29 m/s",
+          "179.9 s: Fim da fase pousar (112.0 s)",
+          "179.9 s: Missão concluída"
         ]
       },
       "esperado": {
@@ -726,7 +726,7 @@
         "resultados/corrigido/a11_t5_altitude.svg",
         "resultados/corrigido/a11_t5_inclinacao_rotores.svg"
       ],
-      "observacoes": "Pouso vertical; α máx 9.8°."
+      "observacoes": "Pouso vertical; α máx 8.6°."
     },
     {
       "id": "5.2",
@@ -747,66 +747,66 @@
       },
       "medido": {
         "pouso": "vertical",
-        "tempo_desaceleracao_s": 48.6,
-        "distancia_desaceleracao_m": 1516,
-        "tempo_ate_lei_pairar_s": 34.5,
+        "tempo_desaceleracao_s": 49.4,
+        "distancia_desaceleracao_m": 1526,
+        "tempo_ate_lei_pairar_s": 34.4,
         "perda_altitude_max_m": 1.03,
-        "ganho_altitude_max_m": 0.27,
-        "perda_altitude_metrica_piloto_m": 0.97,
-        "alfa_max_graus": 13.4,
+        "ganho_altitude_max_m": 0.26,
+        "perda_altitude_metrica_piloto_m": 0.98,
+        "alfa_max_graus": 9.8,
         "tempo_estolado_s": 0,
-        "theta_max_graus": 21.7,
-        "theta_min_graus": -0.7,
+        "theta_max_graus": 18.2,
+        "theta_min_graus": -0.8,
         "tempo_bateria_limitada_na_transicao_s": 0,
-        "tempo_pouso_vertical_s": 111,
+        "tempo_pouso_vertical_s": 113.3,
         "tempo_pouso_corrido_s": null,
         "distancia_pouso_corrido_m": null,
-        "v_toque_m_s": 0.408,
-        "v_impacto_max_sim_m_s": 2.306,
+        "v_toque_m_s": 0.279,
+        "v_impacto_max_sim_m_s": 0.285,
         "dano": false,
-        "atitude_max_abaixo_3m_graus": 16.3,
-        "P_pico_demanda_kW": 444.2,
-        "C_max_obs": 7.75,
-        "T_bateria_max_C": 27.69,
-        "energia_total_kWh": 12.288,
-        "tempo_total_s": 177.6,
+        "atitude_max_abaixo_3m_graus": 0.8,
+        "P_pico_demanda_kW": 447,
+        "C_max_obs": 7.67,
+        "T_bateria_max_C": 27.53,
+        "energia_total_kWh": 12.457,
+        "tempo_total_s": 180.6,
         "fase_final": "concluido",
         "energia_fases": {
           "cruzeiro": {
-            "energia_kWh": 0.697,
+            "energia_kWh": 0.704,
             "tempo_s": 17.9,
-            "P_media_kW": 140.2,
-            "P_pico_kW": 216.2
+            "P_media_kW": 141.6,
+            "P_pico_kW": 219.4
           },
           "transicao_pairar": {
-            "energia_kWh": 1.386,
-            "tempo_s": 48.6,
-            "P_media_kW": 102.6,
-            "P_pico_kW": 378.1
+            "energia_kWh": 1.525,
+            "tempo_s": 49.4,
+            "P_media_kW": 111.1,
+            "P_pico_kW": 387
           },
           "pousar": {
-            "energia_kWh": 10.205,
-            "tempo_s": 111,
-            "P_media_kW": 330.8,
-            "P_pico_kW": 444.2
+            "energia_kWh": 10.228,
+            "tempo_s": 113.3,
+            "P_media_kW": 325.1,
+            "P_pico_kW": 447
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.3,
-            "P_pico_kW": 6.3
+            "P_media_kW": 6.6,
+            "P_pico_kW": 6.6
           }
         },
         "eventos": [
           "0.0 s: Início da fase 1/3: cruzeiro",
           "17.9 s: Fim da fase cruzeiro (17.9 s)",
           "17.9 s: Início da fase 2/3: transicao_pairar",
-          "52.3 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
-          "66.5 s: Fim da fase transicao_pairar (48.6 s)",
-          "66.5 s: Início da fase 3/3: pousar",
-          "175.4 s: Toque no solo: v = 0.41 m/s",
-          "177.6 s: Fim da fase pousar (111.0 s)",
-          "177.6 s: Missão concluída"
+          "52.3 s: Transição: lei de pairar assume (V_ar = 23.2 m/s)",
+          "67.3 s: Fim da fase transicao_pairar (49.4 s)",
+          "67.3 s: Início da fase 3/3: pousar",
+          "178.0 s: Toque no solo: v = 0.28 m/s",
+          "180.6 s: Fim da fase pousar (113.3 s)",
+          "180.6 s: Missão concluída"
         ]
       },
       "esperado": {
@@ -816,14 +816,14 @@
         "v_toque_m_s": "≤ 1,5",
         "dano": false
       },
-      "aprovado": false,
+      "aprovado": true,
       "criterio": "Pouso vertical (sem recorrer ao pouso corrido), perda de altitude ≤ 10 m na desaceleração, sem estol com V_ar > 15 m/s, toque ≤ 1,5 m/s, sem dano.",
       "graficos": [
         "resultados/corrigido/a11_t5_velocidade.svg",
         "resultados/corrigido/a11_t5_altitude.svg",
         "resultados/corrigido/a11_t5_inclinacao_rotores.svg"
       ],
-      "observacoes": "Pouso vertical; α máx 13.4°."
+      "observacoes": "Pouso vertical; α máx 9.8°."
     },
     {
       "id": "5.3",
@@ -844,67 +844,66 @@
       },
       "medido": {
         "pouso": "vertical",
-        "tempo_desaceleracao_s": 55.7,
-        "distancia_desaceleracao_m": 1597,
+        "tempo_desaceleracao_s": 55.3,
+        "distancia_desaceleracao_m": 1598,
         "tempo_ate_lei_pairar_s": 38.2,
-        "perda_altitude_max_m": 0.65,
-        "ganho_altitude_max_m": 0.69,
-        "perda_altitude_metrica_piloto_m": 0.65,
-        "alfa_max_graus": 15.3,
-        "tempo_estolado_s": 0.12,
-        "theta_max_graus": 10.5,
-        "theta_min_graus": -3.8,
+        "perda_altitude_max_m": 0.64,
+        "ganho_altitude_max_m": 0.7,
+        "perda_altitude_metrica_piloto_m": 0.64,
+        "alfa_max_graus": 9.9,
+        "tempo_estolado_s": 0,
+        "theta_max_graus": 10.6,
+        "theta_min_graus": -3.9,
         "tempo_bateria_limitada_na_transicao_s": 0,
-        "tempo_pouso_vertical_s": 111.9,
+        "tempo_pouso_vertical_s": 112.3,
         "tempo_pouso_corrido_s": null,
         "distancia_pouso_corrido_m": null,
-        "v_toque_m_s": 0.282,
-        "v_impacto_max_sim_m_s": 0.3,
+        "v_toque_m_s": 0.286,
+        "v_impacto_max_sim_m_s": 0.286,
         "dano": false,
-        "atitude_max_abaixo_3m_graus": 3.6,
-        "P_pico_demanda_kW": 351.3,
-        "C_max_obs": 6.36,
-        "T_bateria_max_C": 27.28,
-        "energia_total_kWh": 12.097,
-        "tempo_total_s": 185.6,
+        "atitude_max_abaixo_3m_graus": 3.4,
+        "P_pico_demanda_kW": 365.7,
+        "C_max_obs": 6.51,
+        "T_bateria_max_C": 27.34,
+        "energia_total_kWh": 12.428,
+        "tempo_total_s": 185.5,
         "fase_final": "concluido",
         "energia_fases": {
           "cruzeiro": {
-            "energia_kWh": 0.701,
+            "energia_kWh": 0.708,
             "tempo_s": 17.9,
-            "P_media_kW": 140.5,
-            "P_pico_kW": 288.8
+            "P_media_kW": 141.9,
+            "P_pico_kW": 292.7
           },
           "transicao_pairar": {
-            "energia_kWh": 1.929,
-            "tempo_s": 55.7,
-            "P_media_kW": 124.7,
-            "P_pico_kW": 343.6
+            "energia_kWh": 1.978,
+            "tempo_s": 55.3,
+            "P_media_kW": 128.7,
+            "P_pico_kW": 353.6
           },
           "pousar": {
-            "energia_kWh": 9.467,
-            "tempo_s": 111.9,
-            "P_media_kW": 304.5,
-            "P_pico_kW": 351.3
+            "energia_kWh": 9.743,
+            "tempo_s": 112.3,
+            "P_media_kW": 312.4,
+            "P_pico_kW": 365.7
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 6.4,
-            "P_pico_kW": 6.4
+            "P_media_kW": 6.5,
+            "P_pico_kW": 6.5
           }
         },
         "eventos": [
           "0.0 s: Início da fase 1/3: cruzeiro",
           "17.9 s: Fim da fase cruzeiro (17.9 s)",
           "17.9 s: Início da fase 2/3: transicao_pairar",
-          "56.2 s: Transição: lei de pairar assume (V_ar = 23.0 m/s)",
-          "56.9 s: Aviso: asa estolada (α = 14.9°)",
-          "73.6 s: Fim da fase transicao_pairar (55.7 s)",
-          "73.6 s: Início da fase 3/3: pousar",
-          "183.4 s: Toque no solo: v = 0.28 m/s",
-          "185.6 s: Fim da fase pousar (111.9 s)",
-          "185.6 s: Missão concluída"
+          "56.1 s: Transição: lei de pairar assume (V_ar = 23.2 m/s)",
+          "73.3 s: Fim da fase transicao_pairar (55.3 s)",
+          "73.3 s: Início da fase 3/3: pousar",
+          "182.9 s: Toque no solo: v = 0.29 m/s",
+          "185.5 s: Fim da fase pousar (112.3 s)",
+          "185.5 s: Missão concluída"
         ]
       },
       "esperado": {
@@ -914,14 +913,14 @@
         "v_toque_m_s": "≤ 1,5",
         "dano": false
       },
-      "aprovado": false,
+      "aprovado": true,
       "criterio": "Pouso vertical (sem recorrer ao pouso corrido), perda de altitude ≤ 10 m na desaceleração, sem estol com V_ar > 15 m/s, toque ≤ 1,5 m/s, sem dano.",
       "graficos": [
         "resultados/corrigido/a11_t5_velocidade.svg",
         "resultados/corrigido/a11_t5_altitude.svg",
         "resultados/corrigido/a11_t5_inclinacao_rotores.svg"
       ],
-      "observacoes": "Pouso vertical; α máx 15.3°."
+      "observacoes": "Pouso vertical; α máx 9.9°."
     }
   ]
 }

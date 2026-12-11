@@ -2,16 +2,16 @@
   "agente": 19,
   "semente": 20261211,
   "versao_projeto": "original",
-  "data": "2026-12-11T18:38:55.118Z",
+  "data": "2026-12-11T19:29:27.012Z",
   "teste": "10 — modo estrada",
-  "cpu_s": 57.8,
+  "cpu_s": 68.7,
   "estabilidade": [
     {
       "nome": "acel/frenagem calmo",
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 3.42,
+      "max_theta_rel_graus": 3.41,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -20,7 +20,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -28,7 +28,7 @@
       "nome": "acel/frenagem lateral 5 m/s + turbulência leve",
       "nan": false,
       "dano": false,
-      "max_phi_graus": 0.52,
+      "max_phi_graus": 0.5,
       "max_theta_rel_graus": 3.43,
       "max_z_m": 0.24,
       "max_vy_rel_chao_m_s": 0.049
@@ -38,7 +38,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0.78,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0.43,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -46,7 +46,7 @@
       "nome": "acel/frenagem lateral 10 m/s + turbulência moderada",
       "nan": false,
       "dano": false,
-      "max_phi_graus": 1.11,
+      "max_phi_graus": 1.05,
       "max_theta_rel_graus": 3.44,
       "max_z_m": 0.5,
       "max_vy_rel_chao_m_s": 0.049
@@ -56,7 +56,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 1.99,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.89,
       "max_z_m": 0.92,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -65,7 +65,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 3.39,
+      "max_theta_rel_graus": 3.38,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -74,7 +74,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -83,7 +83,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -92,12 +92,12 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 4.59,
+      "max_theta_rel_graus": 4.63,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049,
       "quina_rampa": {
-        "max_vy_rel_m_s": 2.435,
-        "t_traseiras_no_ar_s": 0.271,
+        "max_vy_rel_m_s": 2.461,
+        "t_traseiras_no_ar_s": 0.275,
         "t_4_rodas_no_ar_s": 0
       }
     },
@@ -106,12 +106,12 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 4.68,
+      "max_theta_rel_graus": 4.66,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049,
       "quina_rampa": {
-        "max_vy_rel_m_s": 2.458,
-        "t_traseiras_no_ar_s": 0.267,
+        "max_vy_rel_m_s": 2.444,
+        "t_traseiras_no_ar_s": 0.271,
         "t_4_rodas_no_ar_s": 0
       }
     },
@@ -120,11 +120,11 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 3.84,
+      "max_theta_rel_graus": 3.83,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049,
       "quina_rampa": {
-        "max_vy_rel_m_s": 0.505,
+        "max_vy_rel_m_s": 0.507,
         "t_traseiras_no_ar_s": 0,
         "t_4_rodas_no_ar_s": 0
       }
@@ -133,12 +133,12 @@
       "nome": "rampa A lateral 10 m/s + turbulência moderada",
       "nan": false,
       "dano": false,
-      "max_phi_graus": 2.34,
-      "max_theta_rel_graus": 4.64,
-      "max_z_m": 1.3,
-      "max_vy_rel_chao_m_s": 0.054,
+      "max_phi_graus": 2.32,
+      "max_theta_rel_graus": 4.68,
+      "max_z_m": 1.28,
+      "max_vy_rel_chao_m_s": 0.053,
       "quina_rampa": {
-        "max_vy_rel_m_s": 2.438,
+        "max_vy_rel_m_s": 2.453,
         "t_traseiras_no_ar_s": 0.275,
         "t_4_rodas_no_ar_s": 0
       }
@@ -148,11 +148,11 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 1.85,
-      "max_theta_rel_graus": 4.66,
+      "max_theta_rel_graus": 4.63,
       "max_z_m": 0.85,
       "max_vy_rel_chao_m_s": 0.049,
       "quina_rampa": {
-        "max_vy_rel_m_s": 2.434,
+        "max_vy_rel_m_s": 2.417,
         "t_traseiras_no_ar_s": 0.254,
         "t_4_rodas_no_ar_s": 0
       }
@@ -162,11 +162,11 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 1.25,
-      "max_theta_rel_graus": 3.84,
+      "max_theta_rel_graus": 3.86,
       "max_z_m": 0.51,
       "max_vy_rel_chao_m_s": 0.049,
       "quina_rampa": {
-        "max_vy_rel_m_s": 0.504,
+        "max_vy_rel_m_s": 0.502,
         "t_traseiras_no_ar_s": 0,
         "t_4_rodas_no_ar_s": 0
       }
@@ -176,7 +176,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -185,7 +185,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -194,7 +194,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -203,7 +203,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -212,7 +212,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -221,7 +221,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -230,7 +230,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -239,7 +239,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -248,7 +248,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -257,7 +257,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     },
@@ -266,7 +266,7 @@
       "nan": false,
       "dano": false,
       "max_phi_graus": 0,
-      "max_theta_rel_graus": 1.92,
+      "max_theta_rel_graus": 1.88,
       "max_z_m": 0,
       "max_vy_rel_chao_m_s": 0.049
     }
@@ -323,22 +323,22 @@
       },
       "medido": {
         "t_0_100_s": {
-          "calmo": 7.85,
-          "lateral 5 m/s + turbulência leve": 7.83,
-          "lateral 10 m/s + turbulência moderada": 7.8,
-          "proa 10 m/s": 8.07
+          "calmo": 7.86,
+          "lateral 5 m/s + turbulência leve": 7.86,
+          "lateral 10 m/s + turbulência moderada": 7.85,
+          "proa 10 m/s": 8.09
         },
         "t_0_60_s": {
-          "calmo": 3.44,
-          "lateral 5 m/s + turbulência leve": 3.43,
-          "lateral 10 m/s + turbulência moderada": 3.43,
-          "proa 10 m/s": 3.47
+          "calmo": 3.45,
+          "lateral 5 m/s + turbulência leve": 3.45,
+          "lateral 10 m/s + turbulência moderada": 3.45,
+          "proa 10 m/s": 3.48
         },
         "P_eletrica_pico_kW": {
-          "calmo": 95.71,
+          "calmo": 95.7,
           "lateral 5 m/s + turbulência leve": 95.7,
           "lateral 10 m/s + turbulência moderada": 95.7,
-          "proa 10 m/s": 95.7
+          "proa 10 m/s": 95.71
         }
       },
       "esperado": {
@@ -350,7 +350,7 @@
       "graficos": [
         "resultados/a19_t10a_aceleracao.svg"
       ],
-      "observacoes": "Calmo: 7.85 s. Limite de 2×40 kW de eixo (P/η + 1,5 kW aux. ≈ 95.7 kW elétricos). O ideal de 6 s (½mV²/P) supõe 80 kW desde V=0; na prática o limite de torque (2×1100 N·m / r) restringe abaixo de ~43 km/h, e rolagem + arrasto consomem parte da potência.",
+      "observacoes": "Calmo: 7.86 s. Limite de 2×40 kW de eixo (P/η + 1,5 kW aux. ≈ 95.7 kW elétricos). O ideal de 6 s (½mV²/P) supõe 80 kW desde V=0; na prática o limite de torque (2×1100 N·m / r) restringe abaixo de ~43 km/h, e rolagem + arrasto consomem parte da potência.",
       "semente": 20261211
     },
     {
@@ -405,55 +405,55 @@
       },
       "medido": {
         "calmo": {
-          "distancia_m": 40.17,
-          "tempo_s": 2.9,
-          "desaceleracao_media_m_s2": 9.57,
-          "desaceleracao_media_g": 0.975,
-          "desaceleracao_pico_m_s2": 10.06,
-          "regeneracao_motores_Wh": 8.12,
-          "regeneracao_bateria_Wh": 6.96,
-          "energia_liquida_bateria_Wh": -6.91,
-          "energia_cinetica_inicial_Wh": 128.7,
-          "fracao_regenerada": 0.063,
+          "distancia_m": 40.29,
+          "tempo_s": 2.91,
+          "desaceleracao_media_m_s2": 9.54,
+          "desaceleracao_media_g": 0.972,
+          "desaceleracao_pico_m_s2": 10.03,
+          "regeneracao_motores_Wh": 8.19,
+          "regeneracao_bateria_Wh": 7.03,
+          "energia_liquida_bateria_Wh": -6.98,
+          "energia_cinetica_inicial_Wh": 128.6,
+          "fracao_regenerada": 0.064,
           "P_regen_pico_kW": 41.1
         },
         "lateral 5 m/s + turbulência leve": {
-          "distancia_m": 40.42,
+          "distancia_m": 40.52,
           "tempo_s": 2.92,
-          "desaceleracao_media_m_s2": 9.53,
-          "desaceleracao_media_g": 0.971,
-          "desaceleracao_pico_m_s2": 10.03,
-          "regeneracao_motores_Wh": 8.07,
-          "regeneracao_bateria_Wh": 6.9,
-          "energia_liquida_bateria_Wh": -6.85,
+          "desaceleracao_media_m_s2": 9.5,
+          "desaceleracao_media_g": 0.968,
+          "desaceleracao_pico_m_s2": 9.99,
+          "regeneracao_motores_Wh": 8.14,
+          "regeneracao_bateria_Wh": 6.97,
+          "energia_liquida_bateria_Wh": -6.92,
           "energia_cinetica_inicial_Wh": 128.6,
           "fracao_regenerada": 0.063,
           "P_regen_pico_kW": 40.9
         },
         "lateral 10 m/s + turbulência moderada": {
-          "distancia_m": 40.73,
-          "tempo_s": 2.93,
-          "desaceleracao_media_m_s2": 9.47,
-          "desaceleracao_media_g": 0.966,
-          "desaceleracao_pico_m_s2": 10.07,
-          "regeneracao_motores_Wh": 8,
-          "regeneracao_bateria_Wh": 6.83,
-          "energia_liquida_bateria_Wh": -6.77,
-          "energia_cinetica_inicial_Wh": 128.7,
-          "fracao_regenerada": 0.062,
+          "distancia_m": 40.77,
+          "tempo_s": 2.94,
+          "desaceleracao_media_m_s2": 9.46,
+          "desaceleracao_media_g": 0.964,
+          "desaceleracao_pico_m_s2": 9.98,
+          "regeneracao_motores_Wh": 8.06,
+          "regeneracao_bateria_Wh": 6.89,
+          "energia_liquida_bateria_Wh": -6.84,
+          "energia_cinetica_inicial_Wh": 128.6,
+          "fracao_regenerada": 0.063,
           "P_regen_pico_kW": 40.7
         },
         "proa 10 m/s": {
-          "distancia_m": 39.53,
+          "distancia_m": 39.67,
           "tempo_s": 2.87,
-          "desaceleracao_media_m_s2": 9.69,
-          "desaceleracao_media_g": 0.988,
-          "desaceleracao_pico_m_s2": 10.29,
-          "regeneracao_motores_Wh": 8.23,
-          "regeneracao_bateria_Wh": 7.09,
-          "energia_liquida_bateria_Wh": -7.03,
+          "desaceleracao_media_m_s2": 9.66,
+          "desaceleracao_media_g": 0.985,
+          "desaceleracao_pico_m_s2": 10.26,
+          "regeneracao_motores_Wh": 8.31,
+          "regeneracao_bateria_Wh": 7.16,
+          "energia_liquida_bateria_Wh": -7.11,
           "energia_cinetica_inicial_Wh": 128.6,
-          "fracao_regenerada": 0.064,
+          "fracao_regenerada": 0.065,
           "P_regen_pico_kW": 41.5
         }
       },
@@ -466,7 +466,7 @@
       "graficos": [
         "resultados/a19_t10b_frenagem.svg"
       ],
-      "observacoes": "Regeneração no calmo: 8.1 Wh nos motores de roda (6.3 % da energia cinética de 129 Wh). Em frenagem total a regeneração fica limitada pelo torque disponível do motor (P_max/Ω) e pela fração 0,6 do freio TRASEIRO; o resto vira calor nos freios. Os auxiliares (1,5 kW) continuam consumindo durante a frenagem, por isso o saldo líquido da bateria pode ser menor que a regeneração.",
+      "observacoes": "Regeneração no calmo: 8.2 Wh nos motores de roda (6.4 % da energia cinética de 129 Wh). Em frenagem total a regeneração fica limitada pelo torque disponível do motor (P_max/Ω) e pela fração 0,6 do freio TRASEIRO; o resto vira calor nos freios. Os auxiliares (1,5 kW) continuam consumindo durante a frenagem, por isso o saldo líquido da bateria pode ser menor que a regeneração.",
       "semente": 20261211
     },
     {
@@ -533,22 +533,22 @@
         "lateral 5 m/s + turbulência leve": {
           "V_media_kmh": 100,
           "V_desvio_kmh": 0.07,
-          "Wh_km_bateria_com_aux": 161.1,
-          "Wh_km_bateria_sem_aux": 146.1,
-          "Wh_km_quimico_com_aux": 161.4,
-          "Wh_km_motores_roda": 146.1,
-          "P_media_bateria_kW": 16.11,
-          "P_media_motores_roda_kW": 14.61
+          "Wh_km_bateria_com_aux": 164.8,
+          "Wh_km_bateria_sem_aux": 149.8,
+          "Wh_km_quimico_com_aux": 165.1,
+          "Wh_km_motores_roda": 149.8,
+          "P_media_bateria_kW": 16.48,
+          "P_media_motores_roda_kW": 14.98
         },
         "lateral 10 m/s + turbulência moderada": {
           "V_media_kmh": 100,
           "V_desvio_kmh": 0.15,
-          "Wh_km_bateria_com_aux": 153.6,
-          "Wh_km_bateria_sem_aux": 138.6,
-          "Wh_km_quimico_com_aux": 153.8,
-          "Wh_km_motores_roda": 138.6,
-          "P_media_bateria_kW": 15.36,
-          "P_media_motores_roda_kW": 13.86
+          "Wh_km_bateria_com_aux": 165.9,
+          "Wh_km_bateria_sem_aux": 150.9,
+          "Wh_km_quimico_com_aux": 166.1,
+          "Wh_km_motores_roda": 150.9,
+          "P_media_bateria_kW": 16.59,
+          "P_media_motores_roda_kW": 15.09
         },
         "proa 10 m/s": {
           "V_media_kmh": 100,
@@ -570,7 +570,7 @@
       "graficos": [
         "resultados/a19_t10f_consumo_velocidade.svg"
       ],
-      "observacoes": "Calmo: 164.3 Wh/km com auxiliares, 149.3 Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s). ATENÇÃO (limitação do modelo aero/): com vento LATERAL o consumo CAI (153.6 Wh/km a 10 m/s vs 164.3 calmo). Isolando Aerodinamica.calcular a 100 km/h com asa recolhida: F_x = −313 N (calmo) e −267 N com 10 m/s lateral — o arrasto frontal do corpo usa só ½ρCdA|w_x|w_x (não cresce com a derrapagem β, ao contrário de carros reais, cujo Cd sobe 20–40 % a ~20°) e a deriva vertical da empenagem a β≈20° gera sustentação com componente para a FRENTE (efeito vela). Resultado otimista para vento lateral.",
+      "observacoes": "Calmo: 164.3 Wh/km com auxiliares, 149.3 Wh/km sem. Diferença terminal × químico = perdas I²R internas da bateria. Vento de proa de 10 m/s aumenta o arrasto (V_ar = 37,8 m/s). ATENÇÃO (limitação do modelo aero/): com vento LATERAL o consumo CAI (165.9 Wh/km a 10 m/s vs 164.3 calmo). Isolando Aerodinamica.calcular a 100 km/h com asa recolhida: F_x = −313 N (calmo) e −267 N com 10 m/s lateral — o arrasto frontal do corpo usa só ½ρCdA|w_x|w_x (não cresce com a derrapagem β, ao contrário de carros reais, cujo Cd sobe 20–40 % a ~20°) e a deriva vertical da empenagem a β≈20° gera sustentação com componente para a FRENTE (efeito vela). Resultado otimista para vento lateral.",
       "semente": 20261211
     },
     {
@@ -632,8 +632,8 @@
         "T_bateria_fim_C": 15.3,
         "extrapolado_de_10km_km": {
           "calmo": 220.1,
-          "lateral 5 m/s + turbulência leve": 224.5,
-          "lateral 10 m/s + turbulência moderada": 235.6,
+          "lateral 5 m/s + turbulência leve": 219.5,
+          "lateral 10 m/s + turbulência moderada": 218.1,
           "proa 10 m/s": 169.8
         }
       },
@@ -714,29 +714,29 @@
             "Wh_km_com_aux": 554
           },
           "partida_parada": {
-            "deriva_freado_4s_m": 0.0001,
+            "deriva_freado_4s_m": 0.0003,
             "recuo_na_partida_m": 0,
-            "t_0_50_kmh_s": 3.35,
-            "t_0_100_kmh_s": 11.69
+            "t_0_50_kmh_s": 3.37,
+            "t_0_100_kmh_s": 11.71
           }
         },
         "lateral 10 m/s + turbulência moderada": {
-          "V_max_sustentada_kmh": 145.8,
-          "dVdt_fim_m_s2": -0.008,
+          "V_max_sustentada_kmh": 144.4,
+          "dVdt_fim_m_s2": -0.012,
           "regime_estimado_kmh": 147.2,
           "P_bateria_acelerador_total_kW": 95.6,
           "P_motores_acelerador_total_kW": 94.1,
           "a_100_kmh": {
             "V_media_kmh": 100,
-            "P_bateria_kW": 54.2,
-            "P_motores_roda_kW": 52.7,
-            "Wh_km_com_aux": 542
+            "P_bateria_kW": 55.4,
+            "P_motores_roda_kW": 53.9,
+            "Wh_km_com_aux": 554
           },
           "partida_parada": {
-            "deriva_freado_4s_m": 0.0001,
+            "deriva_freado_4s_m": 0.0002,
             "recuo_na_partida_m": 0,
-            "t_0_50_kmh_s": 3.35,
-            "t_0_100_kmh_s": 11.45
+            "t_0_50_kmh_s": 3.38,
+            "t_0_100_kmh_s": 11.62
           }
         }
       },
@@ -749,7 +749,7 @@
       "graficos": [
         "resultados/a19_t10e_rampa.svg"
       ],
-      "observacoes": "V ao fim de 4 km de rampa (calmo) 144.5 km/h com dV/dt = 0.004 m/s² (se ainda > 0, o regime é a estimativa P/(mg(sinθ+Crr)+½ρCdAV²) = 147.2 km/h). A 100 km/h na rampa a potência elétrica é 55.4 kW. Partida: freio total segura o carro (deriva 0.1 mm em 4 s); soltando o freio e acelerando no mesmo passo o recuo é 0.0 mm. A quina da rampa (degrau de declividade 0→10 % sem curva de concordância, terreno.js) a ~104 km/h faz as rodas traseiras perderem contato por 271 ms e o nariz subir ~8°; é transitório físico de quina ideal, não instabilidade (amortece em < 1 s).",
+      "observacoes": "V ao fim de 4 km de rampa (calmo) 144.5 km/h com dV/dt = 0.004 m/s² (se ainda > 0, o regime é a estimativa P/(mg(sinθ+Crr)+½ρCdAV²) = 147.2 km/h). A 100 km/h na rampa a potência elétrica é 55.4 kW. Partida: freio total segura o carro (deriva 0.3 mm em 4 s); soltando o freio e acelerando no mesmo passo o recuo é 0.0 mm. A quina da rampa (degrau de declividade 0→10 % sem curva de concordância, terreno.js) a ~104 km/h faz as rodas traseiras perderem contato por 275 ms e o nariz subir ~8°; é transitório físico de quina ideal, não instabilidade (amortece em < 1 s).",
       "semente": 20261211
     },
     {

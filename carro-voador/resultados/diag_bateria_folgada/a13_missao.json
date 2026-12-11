@@ -2,7 +2,7 @@
   "agente": 13,
   "semente": 20261211,
   "versao_projeto": "diag_bateria_folgada",
-  "data": "2026-12-11T19:06:38.920Z",
+  "data": "2026-12-11T19:20:06.688Z",
   "testes": [
     {
       "id": "6.1a",
@@ -70,13 +70,13 @@
           "transicao_pairar",
           "pouso_emergencia"
         ],
-        "tempo_total_s": 806.49,
-        "energia_total_kWh": 39.349,
+        "tempo_total_s": 701.04,
+        "energia_total_kWh": 35.823,
         "energia_util_inicial_kWh": 36.395,
         "reserva_kWh": 0,
         "reserva_pct_util": 0,
         "soc_inicial": 0.9,
-        "soc_final": 0,
+        "soc_final": 0.09,
         "energia_por_fase": {
           "desdobrar": {
             "energia_kWh": 0.002,
@@ -91,68 +91,65 @@
             "P_pico_kW": 486.28
           },
           "subir": {
-            "energia_kWh": 10.301,
-            "tempo_s": 76.95,
-            "P_media_kW": 481.91,
+            "energia_kWh": 10.361,
+            "tempo_s": 77.43,
+            "P_media_kW": 481.69,
             "P_pico_kW": 486.56
           },
           "transicao_cruzeiro": {
-            "energia_kWh": 3.826,
+            "energia_kWh": 3.825,
             "tempo_s": 44,
-            "P_media_kW": 313.09,
+            "P_media_kW": 312.94,
             "P_pico_kW": 465.21
           },
           "cruzeiro": {
-            "energia_kWh": 22.54,
-            "tempo_s": 539.73,
-            "P_media_kW": 150.34,
-            "P_pico_kW": 275.64
+            "energia_kWh": 19.75,
+            "tempo_s": 485.75,
+            "P_media_kW": 146.37,
+            "P_pico_kW": 275.65
           },
           "pouso_emergencia": {
-            "energia_kWh": 1.616,
-            "tempo_s": 131.18,
-            "P_media_kW": 44.34,
-            "P_pico_kW": 149.7
+            "energia_kWh": 0.823,
+            "tempo_s": 79.24,
+            "P_media_kW": 37.37,
+            "P_pico_kW": 106.49
           },
           "concluido": {
             "energia_kWh": 0,
             "tempo_s": 0,
-            "P_media_kW": 0,
-            "P_pico_kW": 0
+            "P_media_kW": 1.5,
+            "P_pico_kW": 1.5
           }
         },
-        "energia_fases_pairar_kWh": 11.363,
-        "tempo_fases_pairar_s": 85.57,
-        "energia_transicoes_kWh": 3.826,
-        "energia_cruzeiro_kWh": 22.54,
-        "energia_pouso_emergencia_kWh": 1.616,
-        "tempo_pairar_efetivo_s": 114.31,
-        "energia_pairar_efetivo_kWh": 14.3,
-        "distancia_horizontal_final_m": 36328.04,
-        "caminho_horizontal_m": 36328.64,
+        "energia_fases_pairar_kWh": 11.423,
+        "tempo_fases_pairar_s": 86.05,
+        "energia_transicoes_kWh": 3.825,
+        "energia_cruzeiro_kWh": 19.75,
+        "energia_pouso_emergencia_kWh": 0.823,
+        "tempo_pairar_efetivo_s": 114.79,
+        "energia_pairar_efetivo_kWh": 14.359,
+        "distancia_horizontal_final_m": 31161.52,
+        "caminho_horizontal_m": 31162.1,
         "altitude_max_m": 300.98,
         "V_ar_max_m_s": 57.4,
         "P_max_kW": 486.56,
-        "T_bateria_max_C": 34.03,
+        "T_bateria_max_C": 34.06,
         "C_max": 10.94,
         "C_max_permitido": 12,
         "Ah_nominal": 64.93,
         "limite_bateria": {
-          "bateu": true,
-          "primeiro_t_s": 796.01,
-          "fase_primeiro": "pouso_emergencia",
-          "tempo_total_s": 10.48,
-          "por_fase_s": {
-            "pouso_emergencia": 10.48,
-            "concluido": 0
-          }
+          "bateu": false,
+          "primeiro_t_s": null,
+          "fase_primeiro": null,
+          "tempo_total_s": 0,
+          "por_fase_s": {}
         },
-        "bateria_esgotada_t_s": 796.01,
+        "bateria_esgotada_t_s": null,
         "voltou_ao_chao_t_s": null,
         "execucao_encerrada": null,
         "pouso_final": "corrido",
-        "v_toque_m_s": 0.82,
-        "v_impacto_max_m_s": 1.87,
+        "v_toque_m_s": 0.22,
+        "v_impacto_max_m_s": 1.68,
         "dano": false,
         "eventos": [
           "0 s Início da fase 1/8: desdobrar",
@@ -160,23 +157,25 @@
           "6 s Início da fase 2/8: decolar",
           "14.62 s Fim da fase decolar (8.6 s)",
           "14.62 s Início da fase 3/8: subir",
-          "91.58 s Fim da fase subir (77.0 s)",
-          "91.58 s Início da fase 4/8: transicao_cruzeiro",
-          "99.42 s Asa aberta: início da aceleração",
-          "135.57 s Fim da fase transicao_cruzeiro (44.0 s)",
-          "135.57 s Início da fase 5/8: cruzeiro",
-          "675.3 s Fim da fase cruzeiro (539.7 s)",
-          "675.3 s Início da fase 6/8: transicao_pairar",
-          "675.3 s Pairar inviável: precisa ~440 kW, bateria dá 379 kW → pouso corrido com a asa",
-          "675.3 s Fim da fase transicao_pairar (0.0 s)",
-          "675.3 s Início da fase 7/7: pouso_emergencia",
-          "797.26 s Toque (pouso corrido): v vertical = 0.82 m/s, V solo = 36.8 m/s",
-          "806.48 s Fim da fase pouso_emergencia (131.2 s)",
-          "806.48 s Missão concluída"
+          "92.05 s Fim da fase subir (77.4 s)",
+          "92.05 s Início da fase 4/8: transicao_cruzeiro",
+          "99.9 s Asa aberta: início da aceleração",
+          "136.05 s Fim da fase transicao_cruzeiro (44.0 s)",
+          "136.05 s Início da fase 5/8: cruzeiro",
+          "577.1 s Cruzeiro descendente: 300 → 31 m antes da volta a pairar",
+          "621.8 s SoC no mínimo (11.0 %): pouso imediato",
+          "621.8 s Fim da fase cruzeiro (485.7 s)",
+          "621.8 s Início da fase 6/7: transicao_pairar",
+          "621.8 s Energia insuficiente para pousar pairando: precisa ~11.2 kWh, restam 0.5 kWh → pouso corrido com a asa",
+          "621.8 s Fim da fase transicao_pairar (0.0 s)",
+          "621.8 s Início da fase 7/7: pouso_emergencia",
+          "691.79 s Toque (pouso corrido): v vertical = 0.22 m/s, V solo = 36.7 m/s",
+          "701.04 s Fim da fase pouso_emergencia (79.2 s)",
+          "701.04 s Missão concluída"
         ],
-        "desvio_energia_total_pct": 29.86,
-        "desvio_pairar_pct": -37.91,
-        "desvio_cruzeiro_pct": 87.83
+        "desvio_energia_total_pct": 18.23,
+        "desvio_pairar_pct": -37.58,
+        "desvio_cruzeiro_pct": 64.58
       },
       "esperado": {
         "energia_total_kWh": 30.3,
@@ -196,7 +195,7 @@
         "resultados/diag_bateria_folgada/a13_t6_calmo_chao_potencia.svg",
         "resultados/diag_bateria_folgada/a13_t6_calmo_chao_soc_energia.svg"
       ],
-      "observacoes": "DIAGNÓSTICO: cópia do original com bateria.C_max = 12 (só separa o limite de corrente de outros problemas). Pouso final CORRIDO (pouso_emergencia com a asa): o piloto julgou o pairar inviável ao fim do cruzeiro; a fase \"dobrar\" não roda. Bateu no limite da bateria pela 1ª vez em t = 796.01 s (fase pouso_emergencia), total 10.48 s. Bateria esgotada (abaixo do mínimo) em t = 796.01 s."
+      "observacoes": "DIAGNÓSTICO: cópia do original com bateria.C_max = 12 (só separa o limite de corrente de outros problemas). Pouso final CORRIDO (pouso_emergencia com a asa): o piloto julgou o pairar inviável ao fim do cruzeiro; a fase \"dobrar\" não roda."
     },
     {
       "id": "6.1c",
@@ -272,13 +271,13 @@
           "transicao_pairar",
           "pouso_emergencia"
         ],
-        "tempo_total_s": 721.63,
-        "energia_total_kWh": 37.201,
+        "tempo_total_s": 735.46,
+        "energia_total_kWh": 36.497,
         "energia_util_inicial_kWh": 36.395,
         "reserva_kWh": 0,
         "reserva_pct_util": 0,
         "soc_inicial": 0.9,
-        "soc_final": 0.056,
+        "soc_final": 0.074,
         "energia_por_fase": {
           "desdobrar": {
             "energia_kWh": 0.002,
@@ -293,28 +292,28 @@
             "P_pico_kW": 486.28
           },
           "subir": {
-            "energia_kWh": 10.301,
-            "tempo_s": 76.95,
-            "P_media_kW": 481.91,
+            "energia_kWh": 10.361,
+            "tempo_s": 77.43,
+            "P_media_kW": 481.69,
             "P_pico_kW": 486.56
           },
           "transicao_cruzeiro": {
-            "energia_kWh": 3.826,
+            "energia_kWh": 3.825,
             "tempo_s": 44,
-            "P_media_kW": 313.09,
+            "P_media_kW": 312.94,
             "P_pico_kW": 465.21
           },
           "cruzeiro": {
-            "energia_kWh": 21.672,
-            "tempo_s": 539.73,
-            "P_media_kW": 144.55,
-            "P_pico_kW": 275.64
+            "energia_kWh": 19.744,
+            "tempo_s": 474.41,
+            "P_media_kW": 149.83,
+            "P_pico_kW": 275.65
           },
           "pouso_emergencia": {
-            "energia_kWh": 0.337,
-            "tempo_s": 46.32,
-            "P_media_kW": 26.18,
-            "P_pico_kW": 107.26
+            "energia_kWh": 1.502,
+            "tempo_s": 125,
+            "P_media_kW": 43.25,
+            "P_pico_kW": 104.2
           },
           "concluido": {
             "energia_kWh": 0,
@@ -323,19 +322,19 @@
             "P_pico_kW": 1.5
           }
         },
-        "energia_fases_pairar_kWh": 11.363,
-        "tempo_fases_pairar_s": 85.57,
-        "energia_transicoes_kWh": 3.826,
-        "energia_cruzeiro_kWh": 21.672,
-        "energia_pouso_emergencia_kWh": 0.337,
-        "tempo_pairar_efetivo_s": 114.31,
-        "energia_pairar_efetivo_kWh": 14.3,
-        "distancia_horizontal_final_m": 32801.66,
-        "caminho_horizontal_m": 32802.26,
+        "energia_fases_pairar_kWh": 11.423,
+        "tempo_fases_pairar_s": 86.05,
+        "energia_transicoes_kWh": 3.825,
+        "energia_cruzeiro_kWh": 19.744,
+        "energia_pouso_emergencia_kWh": 1.502,
+        "tempo_pairar_efetivo_s": 114.79,
+        "energia_pairar_efetivo_kWh": 14.359,
+        "distancia_horizontal_final_m": 32430.66,
+        "caminho_horizontal_m": 32431.23,
         "altitude_max_m": 300.98,
         "V_ar_max_m_s": 57.4,
         "P_max_kW": 486.56,
-        "T_bateria_max_C": 34.03,
+        "T_bateria_max_C": 34.06,
         "C_max": 10.94,
         "C_max_permitido": 12,
         "Ah_nominal": 64.93,
@@ -350,8 +349,8 @@
         "voltou_ao_chao_t_s": null,
         "execucao_encerrada": null,
         "pouso_final": "corrido",
-        "v_toque_m_s": 0.34,
-        "v_impacto_max_m_s": 1.67,
+        "v_toque_m_s": 0.23,
+        "v_impacto_max_m_s": 1.68,
         "dano": false,
         "eventos": [
           "0 s Início da fase 1/9: desdobrar",
@@ -359,25 +358,26 @@
           "6 s Início da fase 2/9: decolar",
           "14.62 s Fim da fase decolar (8.6 s)",
           "14.62 s Início da fase 3/9: subir",
-          "91.58 s Fim da fase subir (77.0 s)",
-          "91.58 s Início da fase 4/9: transicao_cruzeiro",
-          "99.42 s Asa aberta: início da aceleração",
-          "135.57 s Fim da fase transicao_cruzeiro (44.0 s)",
-          "135.57 s Início da fase 5/9: cruzeiro",
-          "603.3 s Fim da fase cruzeiro (467.7 s)",
-          "603.3 s Início da fase 6/9: cruzeiro",
-          "675.3 s Fim da fase cruzeiro (72.0 s)",
-          "675.3 s Início da fase 7/9: transicao_pairar",
-          "675.3 s Pairar inviável: precisa ~436 kW, bateria dá 447 kW → pouso corrido com a asa",
-          "675.3 s Fim da fase transicao_pairar (0.0 s)",
-          "675.3 s Início da fase 8/8: pouso_emergencia",
-          "712.35 s Toque (pouso corrido): v vertical = 0.34 m/s, V solo = 36.8 m/s",
-          "721.63 s Fim da fase pouso_emergencia (46.3 s)",
-          "721.63 s Missão concluída"
+          "92.05 s Fim da fase subir (77.4 s)",
+          "92.05 s Início da fase 4/9: transicao_cruzeiro",
+          "99.9 s Asa aberta: início da aceleração",
+          "136.05 s Fim da fase transicao_cruzeiro (44.0 s)",
+          "136.05 s Início da fase 5/9: cruzeiro",
+          "603.79 s Fim da fase cruzeiro (467.7 s)",
+          "603.79 s Início da fase 6/9: cruzeiro",
+          "610.46 s SoC no mínimo (11.0 %): pouso imediato",
+          "610.46 s Fim da fase cruzeiro (6.7 s)",
+          "610.46 s Início da fase 7/8: transicao_pairar",
+          "610.46 s Energia insuficiente para pousar pairando: precisa ~16.8 kWh, restam 0.5 kWh → pouso corrido com a asa",
+          "610.46 s Fim da fase transicao_pairar (0.0 s)",
+          "610.46 s Início da fase 8/8: pouso_emergencia",
+          "726.21 s Toque (pouso corrido): v vertical = 0.23 m/s, V solo = 36.7 m/s",
+          "735.46 s Fim da fase pouso_emergencia (125.0 s)",
+          "735.46 s Missão concluída"
         ],
-        "desvio_energia_total_pct": 22.78,
-        "desvio_pairar_pct": -37.91,
-        "desvio_cruzeiro_pct": 80.6
+        "desvio_energia_total_pct": 20.45,
+        "desvio_pairar_pct": -37.58,
+        "desvio_cruzeiro_pct": 64.53
       },
       "esperado": {
         "energia_total_kWh": 30.3,
@@ -465,13 +465,13 @@
           "transicao_pairar",
           "pouso_emergencia"
         ],
-        "tempo_total_s": 806.29,
-        "energia_total_kWh": 38.71,
+        "tempo_total_s": 695.23,
+        "energia_total_kWh": 35.459,
         "energia_util_inicial_kWh": 36.395,
         "reserva_kWh": 0,
         "reserva_pct_util": 0,
         "soc_inicial": 0.9,
-        "soc_final": 0.018,
+        "soc_final": 0.1,
         "energia_por_fase": {
           "desdobrar": {
             "energia_kWh": 0.002,
@@ -483,31 +483,31 @@
             "energia_kWh": 1.052,
             "tempo_s": 8.61,
             "P_media_kW": 440.06,
-            "P_pico_kW": 485.08
+            "P_pico_kW": 485.05
           },
           "subir": {
             "energia_kWh": 9.709,
-            "tempo_s": 73.85,
-            "P_media_kW": 473.25,
-            "P_pico_kW": 484.45
+            "tempo_s": 73.86,
+            "P_media_kW": 473.24,
+            "P_pico_kW": 484.33
           },
           "transicao_cruzeiro": {
-            "energia_kWh": 3.735,
-            "tempo_s": 44.4,
-            "P_media_kW": 302.84,
-            "P_pico_kW": 448.04
+            "energia_kWh": 3.734,
+            "tempo_s": 44.39,
+            "P_media_kW": 302.85,
+            "P_pico_kW": 448.29
           },
           "cruzeiro": {
-            "energia_kWh": 22.584,
-            "tempo_s": 541.56,
-            "P_media_kW": 150.13,
-            "P_pico_kW": 307.42
+            "energia_kWh": 20.529,
+            "tempo_s": 512.73,
+            "P_media_kW": 144.14,
+            "P_pico_kW": 307.62
           },
           "pouso_emergencia": {
-            "energia_kWh": 1.628,
-            "tempo_s": 131.87,
-            "P_media_kW": 44.43,
-            "P_pico_kW": 192.02
+            "energia_kWh": 0.432,
+            "tempo_s": 49.64,
+            "P_media_kW": 31.35,
+            "P_pico_kW": 167.36
           },
           "concluido": {
             "energia_kWh": 0,
@@ -517,17 +517,17 @@
           }
         },
         "energia_fases_pairar_kWh": 10.761,
-        "tempo_fases_pairar_s": 82.46,
-        "energia_transicoes_kWh": 3.735,
-        "energia_cruzeiro_kWh": 22.584,
-        "energia_pouso_emergencia_kWh": 1.628,
-        "tempo_pairar_efetivo_s": 112.33,
-        "energia_pairar_efetivo_kWh": 13.652,
-        "distancia_horizontal_final_m": 36315.1,
-        "caminho_horizontal_m": 36316.2,
+        "tempo_fases_pairar_s": 82.47,
+        "energia_transicoes_kWh": 3.734,
+        "energia_cruzeiro_kWh": 20.529,
+        "energia_pouso_emergencia_kWh": 0.432,
+        "tempo_pairar_efetivo_s": 112.27,
+        "energia_pairar_efetivo_kWh": 13.651,
+        "distancia_horizontal_final_m": 31380.59,
+        "caminho_horizontal_m": 31381.66,
         "altitude_max_m": 300.95,
         "V_ar_max_m_s": 58.1,
-        "P_max_kW": 485.08,
+        "P_max_kW": 485.05,
         "T_bateria_max_C": 33.42,
         "C_max": 10.75,
         "C_max_permitido": 12,
@@ -543,8 +543,8 @@
         "voltou_ao_chao_t_s": null,
         "execucao_encerrada": null,
         "pouso_final": "corrido",
-        "v_toque_m_s": 0.32,
-        "v_impacto_max_m_s": 1.83,
+        "v_toque_m_s": 0.66,
+        "v_impacto_max_m_s": 1.65,
         "dano": false,
         "eventos": [
           "0 s Início da fase 1/8: desdobrar",
@@ -557,18 +557,20 @@
           "96.3 s Asa aberta: início da aceleração",
           "132.85 s Fim da fase transicao_cruzeiro (44.4 s)",
           "132.85 s Início da fase 5/8: cruzeiro",
-          "674.41 s Fim da fase cruzeiro (541.6 s)",
-          "674.41 s Início da fase 6/8: transicao_pairar",
-          "674.41 s Pairar inviável: precisa ~430 kW, bateria dá 443 kW → pouso corrido com a asa",
-          "674.41 s Fim da fase transicao_pairar (0.0 s)",
-          "674.41 s Início da fase 7/7: pouso_emergencia",
-          "797.09 s Toque (pouso corrido): v vertical = 0.32 m/s, V solo = 36.4 m/s",
-          "806.28 s Fim da fase pouso_emergencia (131.9 s)",
-          "806.28 s Missão concluída"
+          "575.23 s Cruzeiro descendente: 300 → 31 m antes da volta a pairar",
+          "645.59 s SoC no mínimo (11.0 %): pouso imediato",
+          "645.59 s Fim da fase cruzeiro (512.7 s)",
+          "645.59 s Início da fase 6/7: transicao_pairar",
+          "645.59 s Energia insuficiente para pousar pairando: precisa ~7.3 kWh, restam 0.5 kWh → pouso corrido com a asa",
+          "645.59 s Fim da fase transicao_pairar (0.0 s)",
+          "645.59 s Início da fase 7/7: pouso_emergencia",
+          "685.76 s Toque (pouso corrido): v vertical = 0.66 m/s, V solo = 37.5 m/s",
+          "695.23 s Fim da fase pouso_emergencia (49.6 s)",
+          "695.23 s Missão concluída"
         ],
-        "desvio_energia_total_pct": 27.76,
+        "desvio_energia_total_pct": 17.03,
         "desvio_pairar_pct": -41.2,
-        "desvio_cruzeiro_pct": 88.2
+        "desvio_cruzeiro_pct": 71.08
       },
       "esperado": {
         "energia_total_kWh": 30.3,
@@ -664,13 +666,13 @@
           "transicao_pairar",
           "pouso_emergencia"
         ],
-        "tempo_total_s": 721.95,
-        "energia_total_kWh": 36.631,
+        "tempo_total_s": 728.82,
+        "energia_total_kWh": 36.142,
         "energia_util_inicial_kWh": 36.395,
         "reserva_kWh": 0,
         "reserva_pct_util": 0,
         "soc_inicial": 0.9,
-        "soc_final": 0.071,
+        "soc_final": 0.083,
         "energia_por_fase": {
           "desdobrar": {
             "energia_kWh": 0.002,
@@ -682,31 +684,31 @@
             "energia_kWh": 1.052,
             "tempo_s": 8.61,
             "P_media_kW": 440.06,
-            "P_pico_kW": 485.08
+            "P_pico_kW": 485.05
           },
           "subir": {
             "energia_kWh": 9.709,
-            "tempo_s": 73.85,
-            "P_media_kW": 473.25,
-            "P_pico_kW": 484.45
+            "tempo_s": 73.86,
+            "P_media_kW": 473.24,
+            "P_pico_kW": 484.33
           },
           "transicao_cruzeiro": {
-            "energia_kWh": 3.735,
-            "tempo_s": 44.4,
-            "P_media_kW": 302.84,
-            "P_pico_kW": 448.04
+            "energia_kWh": 3.734,
+            "tempo_s": 44.39,
+            "P_media_kW": 302.85,
+            "P_pico_kW": 448.29
           },
           "cruzeiro": {
-            "energia_kWh": 21.711,
-            "tempo_s": 541.57,
-            "P_media_kW": 144.32,
-            "P_pico_kW": 307.42
+            "energia_kWh": 20.524,
+            "tempo_s": 502.66,
+            "P_media_kW": 146.99,
+            "P_pico_kW": 307.62
           },
           "pouso_emergencia": {
-            "energia_kWh": 0.421,
-            "tempo_s": 47.52,
-            "P_media_kW": 31.91,
-            "P_pico_kW": 204.08
+            "energia_kWh": 1.119,
+            "tempo_s": 93.3,
+            "P_media_kW": 43.19,
+            "P_pico_kW": 170.09
           },
           "concluido": {
             "energia_kWh": 0,
@@ -716,17 +718,17 @@
           }
         },
         "energia_fases_pairar_kWh": 10.761,
-        "tempo_fases_pairar_s": 82.46,
-        "energia_transicoes_kWh": 3.735,
-        "energia_cruzeiro_kWh": 21.711,
-        "energia_pouso_emergencia_kWh": 0.421,
-        "tempo_pairar_efetivo_s": 112.29,
-        "energia_pairar_efetivo_kWh": 13.651,
-        "distancia_horizontal_final_m": 32877.58,
-        "caminho_horizontal_m": 32878.67,
+        "tempo_fases_pairar_s": 82.47,
+        "energia_transicoes_kWh": 3.734,
+        "energia_cruzeiro_kWh": 20.524,
+        "energia_pouso_emergencia_kWh": 1.119,
+        "tempo_pairar_efetivo_s": 112.34,
+        "energia_pairar_efetivo_kWh": 13.652,
+        "distancia_horizontal_final_m": 32596.72,
+        "caminho_horizontal_m": 32597.8,
         "altitude_max_m": 300.95,
         "V_ar_max_m_s": 58.1,
-        "P_max_kW": 485.08,
+        "P_max_kW": 485.05,
         "T_bateria_max_C": 33.42,
         "C_max": 10.75,
         "C_max_permitido": 12,
@@ -742,8 +744,8 @@
         "voltou_ao_chao_t_s": null,
         "execucao_encerrada": null,
         "pouso_final": "corrido",
-        "v_toque_m_s": 0.37,
-        "v_impacto_max_m_s": 1.79,
+        "v_toque_m_s": 0.8,
+        "v_impacto_max_m_s": 1.91,
         "dano": false,
         "eventos": [
           "0 s Início da fase 1/9: desdobrar",
@@ -758,18 +760,19 @@
           "132.85 s Início da fase 5/9: cruzeiro",
           "602.02 s Fim da fase cruzeiro (469.2 s)",
           "602.02 s Início da fase 6/9: cruzeiro",
-          "674.43 s Fim da fase cruzeiro (72.4 s)",
-          "674.43 s Início da fase 7/9: transicao_pairar",
-          "674.43 s Energia insuficiente para pousar pairando: precisa ~7.0 kWh, restam -0.9 kWh → pouso corrido com a asa",
-          "674.43 s Fim da fase transicao_pairar (0.0 s)",
-          "674.43 s Início da fase 8/8: pouso_emergencia",
-          "712.7 s Toque (pouso corrido): v vertical = 0.37 m/s, V solo = 36.8 m/s",
-          "721.95 s Fim da fase pouso_emergencia (47.5 s)",
-          "721.95 s Missão concluída"
+          "635.52 s SoC no mínimo (11.0 %): pouso imediato",
+          "635.52 s Fim da fase cruzeiro (33.5 s)",
+          "635.52 s Início da fase 7/8: transicao_pairar",
+          "635.52 s Energia insuficiente para pousar pairando: precisa ~12.5 kWh, restam 0.5 kWh → pouso corrido com a asa",
+          "635.52 s Fim da fase transicao_pairar (0.0 s)",
+          "635.52 s Início da fase 8/8: pouso_emergencia",
+          "719.71 s Toque (pouso corrido): v vertical = 0.80 m/s, V solo = 36.5 m/s",
+          "728.81 s Fim da fase pouso_emergencia (93.3 s)",
+          "728.81 s Missão concluída"
         ],
-        "desvio_energia_total_pct": 20.89,
+        "desvio_energia_total_pct": 19.28,
         "desvio_pairar_pct": -41.2,
-        "desvio_cruzeiro_pct": 80.92
+        "desvio_cruzeiro_pct": 71.03
       },
       "esperado": {
         "energia_total_kWh": 30.3,
@@ -857,13 +860,13 @@
           "transicao_pairar",
           "pouso_emergencia"
         ],
-        "tempo_total_s": 813.03,
-        "energia_total_kWh": 38.362,
+        "tempo_total_s": 699.12,
+        "energia_total_kWh": 35.289,
         "energia_util_inicial_kWh": 36.395,
-        "reserva_kWh": 0,
-        "reserva_pct_util": 0,
+        "reserva_kWh": 0.181,
+        "reserva_pct_util": 0.5,
         "soc_inicial": 0.9,
-        "soc_final": 0.027,
+        "soc_final": 0.104,
         "energia_por_fase": {
           "desdobrar": {
             "energia_kWh": 0.002,
@@ -875,31 +878,31 @@
             "energia_kWh": 1.029,
             "tempo_s": 8.65,
             "P_media_kW": 428.4,
-            "P_pico_kW": 487.25
+            "P_pico_kW": 487.08
           },
           "subir": {
             "energia_kWh": 9.056,
             "tempo_s": 73.92,
-            "P_media_kW": 441.04,
-            "P_pico_kW": 477.8
+            "P_media_kW": 441.02,
+            "P_pico_kW": 477.71
           },
           "transicao_cruzeiro": {
             "energia_kWh": 3.641,
             "tempo_s": 44.75,
-            "P_media_kW": 292.89,
-            "P_pico_kW": 428.01
+            "P_media_kW": 292.88,
+            "P_pico_kW": 428
           },
           "cruzeiro": {
-            "energia_kWh": 22.967,
-            "tempo_s": 547.92,
-            "P_media_kW": 150.9,
-            "P_pico_kW": 355.57
+            "energia_kWh": 21.323,
+            "tempo_s": 537.37,
+            "P_media_kW": 142.85,
+            "P_pico_kW": 355.5
           },
           "pouso_emergencia": {
-            "energia_kWh": 1.666,
-            "tempo_s": 131.78,
-            "P_media_kW": 45.5,
-            "P_pico_kW": 200.14
+            "energia_kWh": 0.237,
+            "tempo_s": 28.42,
+            "P_media_kW": 30.06,
+            "P_pico_kW": 235.87
           },
           "concluido": {
             "energia_kWh": 0,
@@ -911,17 +914,17 @@
         "energia_fases_pairar_kWh": 10.085,
         "tempo_fases_pairar_s": 82.57,
         "energia_transicoes_kWh": 3.641,
-        "energia_cruzeiro_kWh": 22.967,
-        "energia_pouso_emergencia_kWh": 1.666,
-        "tempo_pairar_efetivo_s": 114.16,
-        "energia_pairar_efetivo_kWh": 12.938,
-        "distancia_horizontal_final_m": 36242.09,
-        "caminho_horizontal_m": 36245.07,
+        "energia_cruzeiro_kWh": 21.323,
+        "energia_pouso_emergencia_kWh": 0.237,
+        "tempo_pairar_efetivo_s": 114.14,
+        "energia_pairar_efetivo_kWh": 12.937,
+        "distancia_horizontal_final_m": 31513.66,
+        "caminho_horizontal_m": 31516.66,
         "altitude_max_m": 300.85,
-        "V_ar_max_m_s": 58.76,
-        "P_max_kW": 487.25,
+        "V_ar_max_m_s": 59.42,
+        "P_max_kW": 487.08,
         "T_bateria_max_C": 32.43,
-        "C_max": 10.32,
+        "C_max": 10.31,
         "C_max_permitido": 12,
         "Ah_nominal": 64.93,
         "limite_bateria": {
@@ -935,8 +938,8 @@
         "voltou_ao_chao_t_s": null,
         "execucao_encerrada": null,
         "pouso_final": "corrido",
-        "v_toque_m_s": 0.37,
-        "v_impacto_max_m_s": 1.59,
+        "v_toque_m_s": 0.81,
+        "v_impacto_max_m_s": 1.7,
         "dano": false,
         "eventos": [
           "0 s Início da fase 1/8: desdobrar",
@@ -949,19 +952,20 @@
           "96.4 s Asa aberta: início da aceleração",
           "133.32 s Fim da fase transicao_cruzeiro (44.8 s)",
           "133.32 s Início da fase 5/8: cruzeiro",
-          "681.24 s Fim da fase cruzeiro (547.9 s)",
-          "681.24 s Início da fase 6/8: transicao_pairar",
-          "681.24 s Energia insuficiente para pousar pairando: precisa ~17.3 kWh, restam -1.4 kWh → pouso corrido com a asa",
-          "681.24 s Fim da fase transicao_pairar (0.0 s)",
-          "681.24 s Início da fase 7/7: pouso_emergencia",
-          "797.96 s Aviso: asa estolada (α = 14.8°)",
-          "803.35 s Toque (pouso corrido): v vertical = 0.37 m/s, V solo = 38.2 m/s",
-          "813.02 s Fim da fase pouso_emergencia (131.8 s)",
-          "813.02 s Missão concluída"
+          "580.99 s Cruzeiro descendente: 300 → 31 m antes da volta a pairar",
+          "670.69 s SoC no mínimo (11.0 %): pouso imediato",
+          "670.69 s Fim da fase cruzeiro (537.4 s)",
+          "670.69 s Início da fase 6/7: transicao_pairar",
+          "670.69 s Energia insuficiente para pousar pairando: precisa ~4.8 kWh, restam 0.5 kWh → pouso corrido com a asa",
+          "670.69 s Fim da fase transicao_pairar (0.0 s)",
+          "670.69 s Início da fase 7/7: pouso_emergencia",
+          "688.42 s Toque (pouso corrido): v vertical = 0.81 m/s, V solo = 41.1 m/s",
+          "699.11 s Fim da fase pouso_emergencia (28.4 s)",
+          "699.11 s Missão concluída"
         ],
-        "desvio_energia_total_pct": 26.61,
+        "desvio_energia_total_pct": 16.47,
         "desvio_pairar_pct": -44.89,
-        "desvio_cruzeiro_pct": 91.39
+        "desvio_cruzeiro_pct": 77.69
       },
       "esperado": {
         "energia_total_kWh": 30.3,
@@ -1057,13 +1061,13 @@
           "transicao_pairar",
           "pouso_emergencia"
         ],
-        "tempo_total_s": 727.12,
-        "energia_total_kWh": 36.238,
+        "tempo_total_s": 732.11,
+        "energia_total_kWh": 35.977,
         "energia_util_inicial_kWh": 36.395,
         "reserva_kWh": 0,
         "reserva_pct_util": 0,
         "soc_inicial": 0.9,
-        "soc_final": 0.081,
+        "soc_final": 0.088,
         "energia_por_fase": {
           "desdobrar": {
             "energia_kWh": 0.002,
@@ -1075,31 +1079,31 @@
             "energia_kWh": 1.029,
             "tempo_s": 8.65,
             "P_media_kW": 428.4,
-            "P_pico_kW": 487.25
+            "P_pico_kW": 487.08
           },
           "subir": {
             "energia_kWh": 9.056,
             "tempo_s": 73.92,
-            "P_media_kW": 441.04,
-            "P_pico_kW": 477.8
+            "P_media_kW": 441.02,
+            "P_pico_kW": 477.71
           },
           "transicao_cruzeiro": {
             "energia_kWh": 3.641,
             "tempo_s": 44.75,
-            "P_media_kW": 292.89,
-            "P_pico_kW": 428.01
+            "P_media_kW": 292.88,
+            "P_pico_kW": 428
           },
           "cruzeiro": {
-            "energia_kWh": 22.073,
-            "tempo_s": 547.9,
-            "P_media_kW": 145.03,
-            "P_pico_kW": 355.57
+            "energia_kWh": 21.322,
+            "tempo_s": 527.59,
+            "P_media_kW": 145.49,
+            "P_pico_kW": 355.5
           },
           "pouso_emergencia": {
-            "energia_kWh": 0.436,
-            "tempo_s": 45.9,
-            "P_media_kW": 34.2,
-            "P_pico_kW": 238.59
+            "energia_kWh": 0.926,
+            "tempo_s": 71.2,
+            "P_media_kW": 46.83,
+            "P_pico_kW": 283.56
           },
           "concluido": {
             "energia_kWh": 0,
@@ -1111,17 +1115,17 @@
         "energia_fases_pairar_kWh": 10.085,
         "tempo_fases_pairar_s": 82.57,
         "energia_transicoes_kWh": 3.641,
-        "energia_cruzeiro_kWh": 22.073,
-        "energia_pouso_emergencia_kWh": 0.436,
-        "tempo_pairar_efetivo_s": 114.16,
-        "energia_pairar_efetivo_kWh": 12.938,
-        "distancia_horizontal_final_m": 32827.19,
-        "caminho_horizontal_m": 32830.25,
+        "energia_cruzeiro_kWh": 21.322,
+        "energia_pouso_emergencia_kWh": 0.926,
+        "tempo_pairar_efetivo_s": 114.14,
+        "energia_pairar_efetivo_kWh": 12.937,
+        "distancia_horizontal_final_m": 32694.79,
+        "caminho_horizontal_m": 32697.77,
         "altitude_max_m": 300.85,
-        "V_ar_max_m_s": 59.18,
-        "P_max_kW": 487.25,
+        "V_ar_max_m_s": 58.81,
+        "P_max_kW": 487.08,
         "T_bateria_max_C": 32.43,
-        "C_max": 10.32,
+        "C_max": 10.31,
         "C_max_permitido": 12,
         "Ah_nominal": 64.93,
         "limite_bateria": {
@@ -1135,8 +1139,8 @@
         "voltou_ao_chao_t_s": null,
         "execucao_encerrada": null,
         "pouso_final": "corrido",
-        "v_toque_m_s": 1.3,
-        "v_impacto_max_m_s": 1.41,
+        "v_toque_m_s": 0.36,
+        "v_impacto_max_m_s": 2.08,
         "dano": false,
         "eventos": [
           "0 s Início da fase 1/9: desdobrar",
@@ -1151,19 +1155,19 @@
           "133.32 s Início da fase 5/9: cruzeiro",
           "608.03 s Fim da fase cruzeiro (474.7 s)",
           "608.03 s Início da fase 6/9: cruzeiro",
-          "681.21 s Fim da fase cruzeiro (73.2 s)",
-          "681.21 s Início da fase 7/9: transicao_pairar",
-          "681.21 s Energia insuficiente para pousar pairando: precisa ~7.0 kWh, restam -0.4 kWh → pouso corrido com a asa",
-          "681.21 s Fim da fase transicao_pairar (0.0 s)",
-          "681.21 s Início da fase 8/8: pouso_emergencia",
-          "716.08 s Aviso: asa estolada (α = 15.6°)",
-          "716.84 s Toque (pouso corrido): v vertical = 1.30 m/s, V solo = 39.8 m/s",
-          "727.12 s Fim da fase pouso_emergencia (45.9 s)",
-          "727.12 s Missão concluída"
+          "660.9 s SoC no mínimo (11.0 %): pouso imediato",
+          "660.9 s Fim da fase cruzeiro (52.9 s)",
+          "660.9 s Início da fase 7/8: transicao_pairar",
+          "660.9 s Energia insuficiente para pousar pairando: precisa ~9.8 kWh, restam 0.5 kWh → pouso corrido com a asa",
+          "660.9 s Fim da fase transicao_pairar (0.0 s)",
+          "660.9 s Início da fase 8/8: pouso_emergencia",
+          "722.96 s Toque (pouso corrido): v vertical = 0.36 m/s, V solo = 36.3 m/s",
+          "732.1 s Fim da fase pouso_emergencia (71.2 s)",
+          "732.1 s Missão concluída"
         ],
-        "desvio_energia_total_pct": 19.6,
+        "desvio_energia_total_pct": 18.74,
         "desvio_pairar_pct": -44.89,
-        "desvio_cruzeiro_pct": 83.94
+        "desvio_cruzeiro_pct": 77.68
       },
       "esperado": {
         "energia_total_kWh": 30.3,
