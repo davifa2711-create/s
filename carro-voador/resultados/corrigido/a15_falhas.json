@@ -2,7 +2,7 @@
   "agente": 15,
   "semente": 20261215,
   "versao_projeto": "corrigido",
-  "data": "2026-12-11T19:33:13.272Z",
+  "data": "2026-12-11T19:36:03.413Z",
   "limite_trem_pouso_m_s": 3,
   "observacoes": "Teste 8 (falha de motor). Original não paira (bateria 8C ≈ 382 kW < ~435 kW): começa no ar e já desce antes da falha (ver medido.na_falha). ",
   "testes": [

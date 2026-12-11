@@ -2,7 +2,7 @@
   "agente": 15,
   "semente": 20261215,
   "versao_projeto": "diag_bateria_folgada",
-  "data": "2026-12-11T19:21:54.937Z",
+  "data": "2026-12-11T19:35:29.460Z",
   "limite_trem_pouso_m_s": 3,
   "observacoes": "Teste 8 (falha de motor). Original não paira (bateria 8C ≈ 382 kW < ~435 kW): começa no ar e já desce antes da falha (ver medido.na_falha). VERSÃO DE DIAGNÓSTICO: C_max = 12, só para separar o limite da bateria.",
   "testes": [

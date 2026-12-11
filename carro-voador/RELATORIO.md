@@ -63,7 +63,8 @@ Com essas mudanças:
 - faz a missão de 30 km com 33,3 a 34,3 kWh e 22 a 24 % de reserva;
 - pousa na vertical a 0,27 m/s;
 - paira a 2.000 m em ISA+20;
-- tem margem estática de +9,6 %.
+- tem margem estática de +9,6 %;
+- pousa com segurança em 24 de 24 falhas de um motor (pairar, subida e cruzeiro).
 
 O que continua acima da referência é o cruzeiro: 138 kW a 200 km/h e 114 kW a 180 km/h, contra 80 kW. Esse valor
 não fecha com um carro de rua de 2,1 m² de área frontal. Detalhes na seção 3.
@@ -74,7 +75,7 @@ não fecha com um carro de rua de 2,1 m² de área frontal. Detalhes na seção 
 | Testes 3 e 4: transição e cruzeiro (a12) | 3/13 | 8/13 | **10/13** |
 | Teste 6: missão completa (a13) | 0/6 | 0/6 | **3/3** |
 | Teste 7: rajadas (a14) | 9/36 | 33/36 | **34/36** |
-| Teste 8: falha de motor (a15) | 6/25 | 6/25 | ver §1.8 |
+| Teste 8: falha de motor (a15) | 6/25 | 6/25 | **24/25** |
 | Teste 9: estol (a16) | 27/54 | 37/54 | **50/54** |
 | Teste 10: estrada (a19) | 5/6 | — | ver §1.10 |
 | Testes 11 e 12: cargas e altitude (a20) | 0/38 | 0/38 | **26/38** |
@@ -352,7 +353,27 @@ pairando. A correção de projeto é dar **2 motores independentes por rotor** (
 - O agente 23 mediu com comandos fixos: margem de empuxo de **1,052·W** com um motor parado (a_y = +0,51 m/s²).
 - Desequilíbrio de guinada: 355 N·m, compensado pela inclinação diferencial dos rotores.
 
-PENDENTE_A15
+Ao detectar a falha, o piloto automático faz um **pouso de precaução imediato**:
+- em pairar ou subida, pousa na vertical no lugar;
+- em cruzeiro, desce com a asa até cerca de 30 m, volta a pairar e pousa na vertical.
+
+Resultado do corrigido: **24/25**.
+
+| Caso (rotor 1 ou 3 com um motor parado) | Tempo até tocar | Toque vertical (c / 5 / 10) | Dano | Resultado |
+|---|---:|---|---|---|
+| Pairar a 10 m | 8,0 a 9,4 s | 0,28 / 0,27 / 0,45–0,50 m/s | não | 6 ✅ |
+| Pairar a 30 m | 21,9 a 22,8 s | 0,28 / 0,28 / 0,27–0,28 m/s | não | 6 ✅ |
+| Subida a 4 m/s, falha a 50 m | 35,9 a 36,3 s | 0,28 / 0,28 / 0,30 m/s | não | 6 ✅ |
+| Cruzeiro a 300 m | 162 a 195 s | 0,27 / 0,28 / 0,22–0,60 m/s | não | 6 ✅ |
+| 8.T: perda de um rotor **inteiro** (teoria) | — | razão T_máx/W = 0,65 | — | ❌ |
+
+- O 8.T continua reprovado de propósito: ele mede a perda do rotor inteiro (hélice ou braço), que a redundância de
+  motores não cobre.
+- Para sobreviver à perda de um rotor inteiro seria preciso passar a 6 ou 8 rotores. O agente 23 não fez esse
+  dimensionamento. Fica como ponto aberto para a análise de segurança (FHA).
+
+Gráficos: `resultados/corrigido/a15_t8_pairar10_altitude.svg`, `resultados/corrigido/a15_t8_subida50_vz.svg`,
+`resultados/corrigido/a15_t8_cruzeiro300_altitude.svg`, `resultados/a15_t8_pairar10_vz.svg` (original, queda).
 
 ### 1.9 Teste 9: estol e recuperação (agente 16, semente 20261216)
 
@@ -651,7 +672,7 @@ O projeto fecha com as mudanças abaixo, a um custo de **+104 kg de MTOW (1.304 
 - **Resultado.**
   - Margem de **1,052·W** com um motor parado, medida na simulação com comandos fixos.
   - T/W normal de 1,30 (era 1,21).
-  - O resultado do teste 8 com o piloto está na §1.8.
+  - Teste 8 com o piloto: 24 de 24 falhas de motor terminam em pouso vertical a 0,22–0,60 m/s, sem dano (§1.8).
 
 ### 3.5 Estabilidade longitudinal e direcional
 
