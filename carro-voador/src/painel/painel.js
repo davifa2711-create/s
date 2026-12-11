@@ -29,7 +29,7 @@ const COR = {
   azul: '#6cb6ff', verde: '#7ee787', ambar: '#f0b45a', violeta: '#d2a8ff',
   vermelho: '#ff7b72', cinza: '#c9d1d9', ciano: '#56d4dd',
 };
-const COR_MOTOR = [COR.azul, COR.verde, COR.ambar, COR.violeta];
+const COR_MOTOR = [COR.azul, COR.verde, COR.violeta, COR.ciano]; // âmbar fica para "saturado"
 
 // Instâncias vivas (para a função exportada alternarVisivel())
 const instancias = new Set();
@@ -158,7 +158,7 @@ class Grafico {
     if (!(op.incluirZero && hi === 0)) hi += folga;
     const p = passoBonito(hi - lo, 4);
     const alvo = [Math.floor(lo / p) * p, Math.ceil(hi / p) * p];
-    if (op.incluirZero && mn >= 0) alvo[0] = Math.max(alvo[0], 0);
+    if (mn >= 0) alvo[0] = Math.max(alvo[0], 0); // grandezas positivas não descem abaixo de zero
 
     if (!this.escala) { this.escala = alvo; return; }
     const [elo, ehi] = this.escala;
@@ -178,7 +178,7 @@ class Grafico {
     const { ctx, L, A, op } = this;
     this.atualizarEscala(tAgora);
     ctx.clearRect(0, 0, L, A);
-    const esq = 34, dir = 6, topo = 15, base = 13;
+    const esq = 34, dir = 6, topo = 20, base = 14;
     const w = L - esq - dir, h = A - topo - base;
 
     // legenda (título + séries) e valor atual da 1ª série
@@ -215,7 +215,8 @@ class Grafico {
 
     // grade horizontal e rótulos do eixo y
     const passo = passoBonito(hi - lo, 4);
-    const decY = passo < 1 ? (passo < 0.1 ? 2 : 1) : 0;
+    // casas decimais suficientes para o passo (2,5 → 1 casa; 0,25 → 2 casas)
+    const decY = Math.abs(passo - Math.round(passo)) < 1e-9 ? 0 : Math.abs(passo * 10 - Math.round(passo * 10)) < 1e-9 ? 1 : 2;
     ctx.textAlign = 'right';
     ctx.lineWidth = 1;
     for (let v = Math.ceil(lo / passo) * passo; v <= hi + 1e-9; v += passo) {
@@ -243,7 +244,8 @@ class Grafico {
       const xx = Math.round(esq + w - (s / JANELA_S) * w) + 0.5;
       ctx.strokeStyle = 'rgba(255,255,255,0.06)';
       ctx.beginPath(); ctx.moveTo(xx, topo); ctx.lineTo(xx, topo + h); ctx.stroke();
-      ctx.fillText(s === 0 ? '0 s' : `−${s}`, Math.min(xx, esq + w - 10), A - 6);
+      ctx.textAlign = s === 0 ? 'right' : s === JANELA_S ? 'left' : 'center';
+      ctx.fillText(s === 0 ? '0 s' : `−${s} s`, xx, A - 6);
     }
 
     // séries (recortadas na área)
@@ -411,26 +413,29 @@ export function criarPainel(container, projeto = {}, opcoes = {}) {
   gVoo.style.marginTop = '4px';
 
   // ---- motores
-  const bMot = bloco(esq, 'Motores (kW eixo)', el('span', null, `limite ${fmt(Pmax_kW)} kW`));
+  const bMot = bloco(esq, 'Motores', el('span', null, `limite ${fmt(Pmax_kW)} kW`));
   const motores = [];
+  const cabMot = el('div', 'pnl-motor pnl-cab-motor');
+  cabMot.append(el('span'), el('span', null, 'potência de eixo'), el('span', 'pnl-kw', 'kW'), el('span', 'pnl-kw', 'incl.'), el('span'));
+  bMot.append(cabMot);
   for (let i = 0; i < 4; i++) {
     const linha = el('div', 'pnl-motor');
     const barra = el('div', 'pnl-barra');
     const ench = el('div', 'pnl-barra-enchida');
-    ench.style.background = COR_MOTOR[i];
+    ench.style.setProperty('--pnl-cor-motor', COR_MOTOR[i]);
     const lim = el('div', 'pnl-barra-limite');
     lim.style.left = (100 * Pmax_kW / ESCALA_MOTOR_kW) + '%';
     barra.append(ench, lim);
     const kw = el('span', 'pnl-kw', '—');
+    const delta = el('span', 'pnl-kw', '—');
     const estado = el('span', 'pnl-estado', '');
-    linha.append(el('span', 'pnl-num', String(i + 1)), barra, kw, estado);
+    linha.append(el('span', 'pnl-num', String(i + 1)), barra, kw, delta, estado);
     bMot.append(linha);
-    motores.push({ linha, ench, kw, estado });
+    motores.push({ linha, ench, kw, delta, estado });
   }
   const rodMot = el('div', 'pnl-rodape-motores');
-  const txtIncl = el('span', null, 'incl. —');
   const txtPtot = el('span', null, '');
-  rodMot.append(txtIncl, txtPtot);
+  rodMot.append(el('span', null, 'potência elétrica total'), txtPtot);
   bMot.append(rodMot);
 
   // ---- bateria
@@ -455,7 +460,9 @@ export function criarPainel(container, projeto = {}, opcoes = {}) {
   ]);
 
   // ---- gráficos (coluna direita)
-  const LG = 300, AG = 104;
+  // altura dos gráficos ajustada à janela para que 5 gráficos + eventos caibam sem rolagem
+  const LG = 300;
+  const AG = Math.max(72, Math.min(120, Math.floor((window.innerHeight - 172) / 5) - 10));
   const kmh = 3.6;
   const graficos = [];
   const mkG = (titulo, series, op) => {
@@ -522,6 +529,9 @@ export function criarPainel(container, projeto = {}, opcoes = {}) {
     if (!e) return;
     e.textContent = typeof v === 'string' ? v : fmt(v, dec);
     e.className = classe;
+    // esconde a unidade quando o valor está ausente
+    const un = e.nextSibling;
+    if (un) un.style.visibility = e.textContent === '—' ? 'hidden' : '';
   }
 
   function desenhar() {
@@ -557,7 +567,6 @@ export function criarPainel(container, projeto = {}, opcoes = {}) {
 
     // motores
     const rot = Array.isArray(tele.rotores) ? tele.rotores : [];
-    const incl = [];
     let somaBraco = 0, nBraco = 0;
     for (let i = 0; i < 4; i++) {
       const r = rot[i] || {};
@@ -568,12 +577,11 @@ export function criarPainel(container, projeto = {}, opcoes = {}) {
       const cl = r.falho ? ' pnl-falho' : r.saturado ? ' pnl-saturado' : '';
       m.linha.className = 'pnl-motor' + cl;
       m.estado.textContent = r.falho ? 'FALHO' : r.saturado ? 'SAT' : '';
-      incl.push(fmt(r.delta_rad * GRAU, 0));
+      m.delta.textContent = fmt(r.delta_rad * GRAU, 0) + '°';
       if (finito(r.abertura_braco)) { somaBraco += r.abertura_braco; nBraco++; }
     }
-    txtIncl.textContent = `incl. ${incl.join(' / ')}°`;
     txtPtot.innerHTML = '';
-    txtPtot.append('total ', el('b', null, fmt(tele.P_total_eletrica_W / 1000, 0)), ' kW el.');
+    txtPtot.append(el('b', null, fmt(tele.P_total_eletrica_W / 1000, 0)), ' kW');
 
     // bateria
     const b = tele.bateria || {};
@@ -606,6 +614,7 @@ export function criarPainel(container, projeto = {}, opcoes = {}) {
       estolTxt.textContent = estolada ? 'ESTOL' : '—';
     }
     estolTxt.className = 'pnl-estol-texto' + (estolada ? ' pnl-piscar' : '');
+    estol.style.background = estolada ? 'rgba(255,107,97,0.45)' : '';
     definir('CL', pegar(tele, 'aero', 'CL_asa'), 2);
     definir('flap', tele.flap_rad * GRAU, 0);
     definir('abAsa', abAsa * 100, 0);

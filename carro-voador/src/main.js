@@ -24,7 +24,7 @@ const MISSOES = {
 const raiz = document.getElementById('app');
 const cena = criarCena(THREE, raiz, { rampas: RAMPAS, projeto });
 const cams = criarCameras(THREE, cena.renderer, { projeto, alturaTerreno: (x, z) => terreno.altura(x, z) });
-const painel = criarPainel(document.getElementById('painel'), projeto);
+const painel = criarPainel(document.getElementById('painel'), projeto, { teclaH: false });
 const ajuda = document.getElementById('ajuda');
 
 let sim, manual;
