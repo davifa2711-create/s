@@ -1,0 +1,223 @@
+   0    0.12  Nesta
+   1    0.36  cidade,
+   2    0.92  é
+   3    1.04  proibido
+   4    1.52  sorrir.   <- sentence ends
+   5    1.90  Porque
+   6    2.10  quem
+   7    2.26  sorri
+   8    2.72  sai
+   9    2.86  flutuando.   <- sentence ends
+  10    3.44  E
+  11    3.50  ninguém
+  12    3.86  nunca
+  13    4.12  voltou.   <- sentence ends
+  14    4.62  Seu
+  15    4.78  Dário
+  16    5.00  ganhou
+  17    5.16  um
+  18    5.26  cachorrinho.   <- sentence ends
+  19    5.92  Sumiu.   <- sentence ends
+  20    6.32  O
+  21    6.38  cachorrinho
+  22    6.76  também
+  23    7.00  ficou
+  24    7.18  feliz.   <- sentence ends
+  25    7.72  Sumiu
+  26    7.96  também.   <- sentence ends
+  27    8.32  Por
+  28    8.48  isso,
+  29    8.84  toda
+  30    9.04  manhã,
+  31    9.42  o
+  32    9.50  guarda
+  33    9.74  Severo
+  34   10.04  confere
+  35   10.40  nossos
+  36   10.66  rostos.   <- sentence ends
+  37   11.18  Ele
+  38   11.30  usa
+  39   11.48  botas
+  40   11.72  de
+  41   11.84  ferro
+  42   12.02  enormes.   <- sentence ends
+  43   12.68  Ninguém
+  44   12.98  sabe
+  45   13.18  por
+  46   13.30  quê.   <- sentence ends
+  47   13.58  Minha
+  48   13.74  mãe
+  49   13.88  sorriu
+  50   14.20  quando
+  51   14.32  eu
+  52   14.40  aprendi
+  53   14.64  a
+  54   14.68  andar
+  55   14.86  de
+  56   14.92  bicicleta.   <- sentence ends
+  57   15.54  Só
+  58   15.64  me
+  59   15.72  sobrou
+  60   15.94  o
+  61   16.02  sapato
+  62   16.28  esquerdo
+  63   16.66  dela.   <- sentence ends
+  64   17.02  Minha
+  65   17.12  irmãzinha
+  66   17.58  Ivy
+  67   17.82  acha
+  68   17.98  graça
+  69   18.24  de
+  70   18.46  tudo.   <- sentence ends
+  71   18.84  Colher.   <- sentence ends
+  72   19.42  Joelho.   <- sentence ends
+  73   19.98  Hoje,
+  74   20.38  o
+  75   20.46  guarda
+  76   20.70  chegou
+  77   21.02  bem
+  78   21.20  perto
+  79   21.46  dela.   <- sentence ends
+  80   21.84  E
+  81   21.90  a
+  82   21.98  bota
+  83   22.18  dele
+  84   22.36  rangeu.   <- sentence ends
+  85   22.88  Não
+  86   22.98  pareceu
+  87   23.34  barulho
+  88   23.58  de
+  89   23.66  bota.   <- sentence ends
+  90   24.04  "Pensa
+  91   24.24  em
+  92   24.36  brócolis",
+  93   24.96  eu
+  94   25.06  cochichei.   <- sentence ends
+  95   25.56  Rangeu
+  96   25.84  de
+  97   25.94  novo.   <- sentence ends
+  98   26.30  Ivy
+  99   26.50  riu
+ 100   26.76  tanto
+ 101   27.00  que
+ 102   27.14  saiu
+ 103   27.36  do
+ 104   27.48  chão.   <- sentence ends
+ 105   27.86  Agarrei
+ 106   28.12  o
+ 107   28.18  sapato
+ 108   28.46  dela.   <- sentence ends
+ 109   28.82  O
+ 110   28.88  sapato
+ 111   29.16  saiu.   <- sentence ends
+ 112   29.56  "Deixa
+ 113   29.74  ela
+ 114   29.92  ir",
+ 115   30.18  disse
+ 116   30.32  o
+ 117   30.38  guarda.   <- sentence ends
+ 118   30.78  "Ninguém
+ 119   31.18  nunca
+ 120   31.48  volta."   <- sentence ends
+ 121   31.90  Mas
+ 122   32.02  minha
+ 123   32.10  irmã
+ 124   32.30  estava
+ 125   32.54  lá
+ 126   32.60  em
+ 127   32.74  cima,
+ 128   33.18  sozinha.   <- sentence ends
+ 129   33.76  Então
+ 130   33.96  olhei
+ 131   34.24  bem
+ 132   34.38  na
+ 133   34.50  cara
+ 134   34.72  dele.   <- sentence ends
+ 135   35.08  E
+ 136   35.16  sorri.   <- sentence ends
+ 137   35.52  Passei
+ 138   35.82  dos
+ 139   35.96  telhados.   <- sentence ends
+ 140   36.56  Passei
+ 141   36.78  de
+ 142   36.84  um
+ 143   36.90  passarinho
+ 144   37.34  muito
+ 145   37.58  surpreso.   <- sentence ends
+ 146   38.12  Peguei
+ 147   38.34  a
+ 148   38.40  mão
+ 149   38.54  dela.   <- sentence ends
+ 150   39.02  E,
+ 151   39.26  devagarinho,
+ 152   40.02  nós
+ 153   40.16  descemos.   <- sentence ends
+ 154   40.78  Ainda
+ 155   41.00  sorrindo.   <- sentence ends
+ 156   41.54  Só
+ 157   41.68  vai
+ 158   41.80  embora
+ 159   42.18  quem
+ 160   42.32  flutua
+ 161   42.64  sozinho.   <- sentence ends
+ 162   43.18  Ninguém
+ 163   43.44  voltava
+ 164   43.88  porque
+ 165   44.08  ninguém
+ 166   44.40  ia
+ 167   44.52  buscar.   <- sentence ends
+ 168   44.98  O
+ 169   45.08  queixo
+ 170   45.30  do
+ 171   45.38  guarda
+ 172   45.64  tremeu.   <- sentence ends
+ 173   46.08  "Minha
+ 174   46.20  esposa
+ 175   46.50  está
+ 176   46.66  lá
+ 177   46.72  em
+ 178   46.86  cima."   <- sentence ends
+ 179   47.30  Ele
+ 180   47.44  tirou
+ 181   47.64  as
+ 182   47.74  botas
+ 183   47.96  de
+ 184   48.08  ferro.   <- sentence ends
+ 185   48.48  E
+ 186   48.56  sorriu.   <- sentence ends
+ 187   49.02  Aí
+ 188   49.16  meu
+ 189   49.28  pai
+ 190   49.44  sorriu
+ 191   49.68  também.   <- sentence ends
+ 192   50.08  Naquela
+ 193   50.36  noite,
+ 194   50.78  ele
+ 195   50.92  desceu
+ 196   51.18  de
+ 197   51.28  mãos
+ 198   51.50  dadas
+ 199   51.74  com
+ 200   51.80  a
+ 201   51.86  mamãe.   <- sentence ends
+ 202   52.30  Ela
+ 203   52.38  estava
+ 204   52.66  com
+ 205   52.76  um
+ 206   52.88  sapato
+ 207   53.26  só.   <- sentence ends
+ 208   53.56  Nesta
+ 209   53.78  cidade,
+ 210   54.36  ainda
+ 211   54.60  é
+ 212   54.66  proibido
+ 213   55.02  sorrir.   <- sentence ends
+ 214   55.42  A
+ 215   55.48  não
+ 216   55.66  ser
+ 217   55.88  que
+ 218   55.94  alguém
+ 219   56.16  segure
+ 220   56.40  a
+ 221   56.46  sua
+ 222   56.58  mão.   <- sentence ends

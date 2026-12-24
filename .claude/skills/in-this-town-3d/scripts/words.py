@@ -3,14 +3,14 @@
    python3 scripts/words.py <story_dir>
 whisper.cpp hears the timings; the words themselves are the story's own (whisper writes "20" for "twenty",
 the captions must not). Shots are timed with w(i) = start of word i from words.txt."""
-import difflib, json, os, re, subprocess, sys
+import difflib, json, os, re, subprocess, sys, unicodedata
 
 story = os.path.abspath(sys.argv[1]); vd = os.path.join(story, 'voice')
 wav = os.path.join(vd, 'narration.wav')
 model = os.environ.get('WHISPER_MODEL', os.path.expanduser('~/.cache/in-this-town-3d/models/ggml-large-v3-turbo-q5_0.bin'))
 if not os.path.exists(model): sys.exit(f'No whisper model at {model}: set WHISPER_MODEL (any ggml model works, large-v3-turbo is best)')
 base = os.path.join(vd, 'whisper')
-subprocess.run(['whisper-cli', '-m', model, '-f', wav, '-l', 'en', '-ml', '1', '-sow', '-oj', '-of', base, '-np', '-t', '8'],
+subprocess.run(['whisper-cli', '-m', model, '-f', wav, '-l', os.environ.get('STORY_LANG', 'en'), '-ml', '1', '-sow', '-oj', '-of', base, '-np', '-t', '8'],
                check=True, capture_output=True)
 toks = []
 for s in json.load(open(base + '.json'))['transcription']:
@@ -20,7 +20,8 @@ for s in json.load(open(base + '.json'))['transcription']:
     else: toks.append([a, b, tx.strip()])
 
 script = open(os.path.join(story, 'story.txt')).read().split()
-norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower().replace('’', "'"))
+_plain = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))  # accents off: "é" -> "e"
+norm = lambda s: re.sub(r"[^a-z0-9']", '', _plain(s).lower().replace('’', "'"))
 A = [norm(x) for x in script]; B = [norm(t[2]) for t in toks]
 times = [None] * len(A); matched = 0
 for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=A, b=B, autojunk=False).get_opcodes():

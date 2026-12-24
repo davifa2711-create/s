@@ -6,7 +6,7 @@ median and up to 0.44 s, so captions jumped ahead or lagged. Forced alignment kn
 it on the audio. Billed like ElevenLabs Speech to Text (per second of audio, small). Writes voice/words.json
 and voice/words.txt in the same format as words.py; the old ones are kept as words_whisper.json/.txt.
 The key is read from ~/.config/elevenlabs/key (or $ELEVENLABS_API_KEY), passed to curl on stdin, never printed."""
-import difflib, json, os, re, shutil, subprocess, sys
+import difflib, json, os, re, shutil, subprocess, sys, unicodedata
 
 story = os.path.abspath(sys.argv[1]); vd = os.path.join(story, 'voice')
 wav = os.path.join(vd, 'narration.wav')
@@ -40,8 +40,9 @@ if 'words' not in res: sys.exit('alignment failed: ' + json.dumps(res)[:400])
 json.dump(res, open(os.path.join(vd, 'align.json'), 'w'))
 c1 = credits()
 
-al = [w for w in res['words'] if re.search(r'[A-Za-z0-9]', w['text'])]
-norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower().replace('’', "'"))
+al = [w for w in res['words'] if re.search(r'\w', w['text'])]
+_plain = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))  # accents off: "é" -> "e"
+norm = lambda s: re.sub(r"[^a-z0-9']", '', _plain(s).lower().replace('’', "'"))
 A = [norm(x) for x in script]; B = [norm(w['text']) for w in al]
 times = [None] * len(A); matched = 0
 for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=A, b=B, autojunk=False).get_opcodes():
