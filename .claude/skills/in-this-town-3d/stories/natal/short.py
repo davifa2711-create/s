@@ -148,6 +148,9 @@ for _j, _c in enumerate((_red, _green, _red)): box(f'r_so{_j}', (0.55, 0.3, 1.2)
 for _j in range(14): ellipsoid(f'r_l{_j}', (0.17,) * 3, (RX - 9 + _j * 1.4, -6.4, 11.0 - 0.6 * abs(math.sin(_j * 0.8))), _bulb[_j % 4])
 _rd = bpy.data.lights.new('roomL', 'POINT'); _rd.energy = 3200; _rd.color = (1.0, 0.78, 0.52); _rd.shadow_soft_size = 1.5; _ro = bpy.data.objects.new('roomL', _rd); _ro.location = (RX + 4, 7, 9.5); link(_ro)
 
+for _m in bpy.data.materials:      # bulbs and flakes glow but are not sampled as lamps (halves the Cycles time)
+    try: _m.cycles.emission_sampling = 'NONE'
+    except Exception: pass
 _DAY = (sun.energy, tuple(sun.color), wt.nodes['Background'].inputs['Strength'].default_value)
 BF = {}; READY = []
 def dress():
