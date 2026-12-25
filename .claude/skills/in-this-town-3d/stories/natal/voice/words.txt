@@ -1,0 +1,204 @@
+   0    0.10  Nesta
+   1    0.36  cidade,
+   2    0.90  é
+   3    1.06  proibido
+   4    1.58  olhar
+   5    1.78  pro
+   6    1.88  Papai
+   7    2.10  Noel.   <- sentence ends
+   8    2.50  Porque
+   9    2.74  quem
+  10    2.96  olha
+  11    3.34  vira
+  12    3.52  boneco
+  13    3.80  de
+  14    3.92  neve.   <- sentence ends
+  15    4.34  E
+  16    4.40  ninguém
+  17    4.84  nunca
+  18    5.14  descongelou.   <- sentence ends
+  19    5.86  Seu
+  20    6.00  Dário
+  21    6.24  quis
+  22    6.38  tirar
+  23    6.58  uma
+  24    6.78  selfie.   <- sentence ends
+  25    7.28  Boneco
+  26    7.56  de
+  27    7.68  neve.   <- sentence ends
+  28    8.08  O
+  29    8.14  cachorrinho
+  30    8.54  dele
+  31    8.78  só
+  32    8.98  foi
+  33    9.12  cheirar.   <- sentence ends
+  34    9.62  Boneco
+  35    9.94  de
+  36   10.06  neve
+  37   10.30  com
+  38   10.44  orelha.   <- sentence ends
+  39   10.98  Por
+  40   11.14  isso,
+  41   11.48  na
+  42   11.60  noite
+  43   11.84  de
+  44   11.92  Natal,
+  45   12.40  todo
+  46   12.70  mundo
+  47   12.92  usa
+  48   13.14  venda
+  49   13.34  nos
+  50   13.54  olhos.   <- sentence ends
+  51   14.00  Até
+  52   14.22  o
+  53   14.36  peixe.   <- sentence ends
+  54   14.84  Meu
+  55   14.98  avô
+  56   15.16  espiou
+  57   15.48  uma
+  58   15.66  vez,
+  59   16.10  só
+  60   16.22  pra
+  61   16.34  ver
+  62   16.44  se
+  63   16.50  era
+  64   16.62  verdade.   <- sentence ends
+  65   17.24  Era.   <- sentence ends
+  66   17.56  Todo
+  67   17.90  ano,
+  68   18.16  eu
+  69   18.28  arrumo
+  70   18.48  o
+  71   18.54  cachecol
+  72   18.92  dele.   <- sentence ends
+  73   19.30  Naquela
+  74   19.60  noite,
+  75   19.98  minha
+  76   20.06  irmãzinha
+  77   20.54  Ivy
+  78   20.76  ouviu
+  79   20.94  um
+  80   21.02  barulho
+  81   21.32  lá
+  82   21.50  fora.   <- sentence ends
+  83   21.94  Não
+  84   22.14  era
+  85   22.36  ho,
+  86   22.52  ho,
+  87   22.70  ho.   <- sentence ends
+  88   23.08  Era
+  89   23.32  choro.   <- sentence ends
+  90   23.76  "Alguém
+  91   24.02  precisa
+  92   24.30  ir
+  93   24.42  lá",
+  94   24.74  ela
+  95   24.90  cochichou.   <- sentence ends
+  96   25.48  Então
+  97   25.72  botei
+  98   25.98  a
+  99   26.08  venda
+ 100   26.50  e
+ 101   26.64  fui.   <- sentence ends
+ 102   26.98  Bati
+ 103   27.20  no
+ 104   27.34  poste.   <- sentence ends
+ 105   27.86  Bati
+ 106   28.10  no
+ 107   28.20  trenó.   <- sentence ends
+ 108   28.72  Bati
+ 109   28.98  numa
+ 110   29.16  barriga
+ 111   29.48  enorme.   <- sentence ends
+ 112   30.18  "Não
+ 113   30.36  olha
+ 114   30.50  pra
+ 115   30.64  mim",
+ 116   31.00  disse
+ 117   31.16  o
+ 118   31.20  Papai
+ 119   31.42  Noel.   <- sentence ends
+ 120   31.78  "Eu
+ 121   31.92  congelo
+ 122   32.44  todo
+ 123   32.70  mundo."   <- sentence ends
+ 124   33.14  A
+ 125   33.22  mão
+ 126   33.40  dele
+ 127   33.58  estava
+ 128   33.88  gelada.   <- sentence ends
+ 129   34.52  "Faz
+ 130   34.70  trezentos
+ 131   35.34  anos
+ 132   35.50  que
+ 133   35.56  eu
+ 134   35.62  entrego
+ 135   35.90  presente.   <- sentence ends
+ 136   36.46  E
+ 137   36.54  ninguém
+ 138   36.88  nunca
+ 139   37.12  me
+ 140   37.24  deu
+ 141   37.40  um."   <- sentence ends
+ 142   37.74  Eu
+ 143   37.82  não
+ 144   37.94  tinha
+ 145   38.12  presente
+ 146   38.52  nenhum.   <- sentence ends
+ 147   39.04  Então
+ 148   39.26  dei
+ 149   39.36  um
+ 150   39.46  abraço.   <- sentence ends
+ 151   40.02  E
+ 152   40.08  a
+ 153   40.14  minha
+ 154   40.34  venda
+ 155   40.62  caiu.   <- sentence ends
+ 156   41.08  Olhei
+ 157   41.42  bem
+ 158   41.56  na
+ 159   41.72  cara
+ 160   41.94  dele.   <- sentence ends
+ 161   42.34  E
+ 162   42.44  não
+ 163   42.58  virei
+ 164   42.80  neve.   <- sentence ends
+ 165   43.16  Ele
+ 166   43.30  nunca
+ 167   43.52  foi
+ 168   43.68  mau.   <- sentence ends
+ 169   44.02  Ele
+ 170   44.16  só
+ 171   44.24  estava
+ 172   44.50  com
+ 173   44.66  frio.   <- sentence ends
+ 174   45.10  Aí
+ 175   45.44  pingou
+ 176   45.66  uma
+ 177   45.84  gota.   <- sentence ends
+ 178   46.30  Um
+ 179   46.38  nariz
+ 180   46.64  de
+ 181   46.76  cenoura
+ 182   47.14  caiu
+ 183   47.32  no
+ 184   47.44  chão.   <- sentence ends
+ 185   47.82  E
+ 186   47.88  o
+ 187   47.94  meu
+ 188   48.10  avô
+ 189   48.32  espirrou.   <- sentence ends
+ 190   48.94  Nesta
+ 191   49.18  cidade,
+ 192   49.78  ainda
+ 193   50.04  é
+ 194   50.12  proibido
+ 195   50.52  olhar
+ 196   50.72  pro
+ 197   50.82  Papai
+ 198   51.02  Noel.   <- sentence ends
+ 199   51.54  Sem
+ 200   51.72  dar
+ 201   51.90  um
+ 202   51.98  abraço
+ 203   52.32  primeiro.   <- sentence ends
