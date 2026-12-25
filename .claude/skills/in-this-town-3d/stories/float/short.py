@@ -218,7 +218,10 @@ def shot(t):
         hide_all_but(['cop']); place(cop, 0, 0, 0.25); stand(cop, t, 'cry', head=(-0.3 * ramp(t, w(176)), 0), arms=((0.05, 0.1), (2.7 * ramp(t, w(176)), -0.3))); aim(P((-2.2, 10.5, 3.4), (-1.8, 9.2, 3.0)), (0, 0, 4.3), lens=27, fstop=3)
     elif i == 38:   # Ele tirou as botas de ferro.
         hide_all_but(['cop']); u = ramp(t, w(182), 0.4); place(cop, 0.6, -2.6, 0.15); stand(cop, t, 'determined'); cop.root.location.z = 0.3 + 0.7 * u
-        for b, x, r, a in ((BOOTS[0], -0.1, 0.55, w(180)), (BOOTS[1], 1.8, 0.1, w(182))): q = ramp(t, a, 0.25); put(b, (x, 1.2, 2.3 + 1.6 * (1 - q) * (1 if t > a else 0)) if t > a else AWAY, (0, 0, r))
+        bpy.context.view_layer.update(); order = sorted((0, 1), key=lambda k: cop.legs[k].matrix_world.translation.x)
+        for b, k, x, r, a in ((BOOTS[0], order[0], -0.1, 0.55, w(180)), (BOOTS[1], order[1], 1.8, 0.1, w(182))):  # each boot leaves its own foot
+            q = ramp(t, a, 0.3); on = t <= a; WORN[k].scale = (1, 1, 1) if on else (0.0001,) * 3; h = cop.legs[k].matrix_world.translation
+            put(b, AWAY if on else (h.x + (x - h.x) * q, h.y + (1.2 - h.y) * q, h.z + (2.3 - h.z) * q + 1.3 * math.sin(math.pi * q)), (0, 0, 0.15 + (r - 0.15) * q))
         aim(P((-1.6, 13.0, 2.4), (-1.2, 11.6, 2.1)), (0.7, 0, 2.9), lens=25, fstop=6)
     elif i == 39:   # E sorriu.
         hide_all_but(['cop']); u = ramp(t, w(186), 0.6); fly(cop, t, 0, -1.6, 0.6 + 7 * u * u, face='happy', arms=((3.0, -0.55), (3.0, -0.55))); put(BOOTS[0], (-0.8, 1.0, 2.3), (0, 0, 0.3)); put(BOOTS[1], (0.9, 1.0, 2.3), (0, 0, -0.2)); aim(P((-0.6, 11.5, 2.4), (-0.6, 11, 2.4)), (0, 0, 4.0 + 3.5 * u * u), lens=24, fstop=4)
